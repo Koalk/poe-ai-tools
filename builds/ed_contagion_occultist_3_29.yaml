@@ -1,0 +1,350 @@
+# Essence Drain / Contagion Occultist — league starter, HC
+#
+# Source: https://maxroll.gg/poe/build-guides/essence-drain-contagion-occultist-league-starter
+#
+# IMPORTANT — HasExplicitMod placeholders:
+# NeverSink's `HasExplicitMod` conditions match the item's in-game affix
+# *name* (e.g. "Tacati's", "of the Underground"), not the stat description.
+# Every rule below that needs an identified-mod condition ships with a
+# clearly-marked TODO placeholder string instead of a guessed affix name —
+# an unresolved placeholder can never match a real affix, so the rule is a
+# safe no-op until someone fills in the correct name against the live
+# 3.29 filter (or a mod database) at actual application time. Do not resolve
+# these from memory; verify against the real game/filter when 3.29 ships.
+#
+# AreaLevel brackets:
+# NeverSink's own leveling wand progression ([5304]) already gates Normal
+# wand bases at AreaLevel <= 24 / 50 / 67. We reuse that scale: the task's
+# "1-28" bracket is capped at AreaLevel <= 28 (the build's own stated
+# milestone), and the "28+ until endgame conversion" bracket is capped at
+# AreaLevel <= 67 (NeverSink's own last leveling-wand gate before endgame
+# rare gear takes over).
+
+name: "ED/Contagion Occultist 3.29"
+league: "Curse of the Allflame"
+source_build_guide: "https://maxroll.gg/poe/build-guides/essence-drain-contagion-occultist-league-starter"
+
+layers:
+  leveling:
+    - id: wand_flat_elemental_early
+      anchor_section: "5304"
+      area_level_max: 28
+      mode: insert
+      block_text: |
+        Show
+            Rarity Magic Rare
+            Class == "Wands"
+            HasExplicitMod "TODO-AFFIX-flat-elemental-wand-damage"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 0 200 255 255
+            SetBackgroundColor 90 30 0 255
+            PlayAlertSound 6 300
+            PlayEffect Cyan
+            MinimapIcon 0 Cyan Star
+      notes: >
+        Elevates magic/rare wands with high flat elemental damage during the
+        early (1-28) leveling bracket, before the Spellslinger transition.
+        Dex/Str gear otherwise unaffected — only the wand slot needs a
+        dedicated rule since NeverSink's own wand progression only covers
+        Normal-rarity bases.
+
+    - id: wand_chaos_gems_dot_multi
+      anchor_section: "5304"
+      area_level_max: 67
+      mode: insert
+      block_text: |
+        Show
+            Rarity Magic Rare
+            Class == "Wands"
+            HasExplicitMod "TODO-AFFIX-plus1-chaos-skill-gems"
+            HasExplicitMod "TODO-AFFIX-chaos-dot-multiplier"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 0 255 255
+            SetBackgroundColor 90 0 90 255
+            PlayAlertSound 6 300
+            PlayEffect Purple
+            MinimapIcon 0 Purple Star
+      notes: >
+        Elevates the "+1 to Level of Chaos Skill Gems" / chaos damage over
+        time multiplier wand — the Spellslinger-era upgrade target (28+
+        until the endgame Cane of Unravelling / Battery Staff switch).
+        Maxroll vendor tip: check vendors early, these rolls are much more
+        common at low levels than later.
+
+    - id: honourhome_check
+      anchor_section: "4701"
+      mode: verify_or_insert
+      base_type_check: "Soldier Helmet"
+      block_text: |
+        Show
+            Rarity Unique
+            BaseType == "Soldier Helmet"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 215 0 255
+            SetBackgroundColor 90 60 0 255
+            PlayAlertSound 2 300
+            PlayEffect Gold
+            MinimapIcon 0 Yellow Star
+      notes: >
+        Honourhome (BaseType: Soldier Helmet) is the build's leveling helmet,
+        good until endgame. Confirmed already covered by NeverSink's own
+        unique tiering in prior test runs, but kept as verify_or_insert so a
+        future NeverSink release that changes its tiering is caught rather
+        than silently trusted.
+
+    - id: allelopathy_check
+      anchor_section: "4701"
+      mode: verify_or_insert
+      base_type_check: "Sorcerer Gloves"
+      block_text: |
+        Show
+            Rarity Unique
+            BaseType == "Sorcerer Gloves"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 215 0 255
+            SetBackgroundColor 90 60 0 255
+            PlayAlertSound 2 300
+            PlayEffect Gold
+            MinimapIcon 0 Yellow Star
+      notes: >
+        Allelopathy (BaseType: Sorcerer Gloves), usable from level 41+ for
+        single-target Blight. verify_or_insert requires Rarity Unique in the
+        matched block so this doesn't false-positive against a generic rare
+        Sorcerer Gloves rule.
+
+    - id: citrine_amulet_highlight
+      anchor_section: "5302"
+      area_level_max: 28
+      mode: insert
+      block_text: |
+        Show
+            Class == "Amulets"
+            BaseType == "Citrine Amulet"
+            SetFontSize 42
+            SetTextColor 255 255 255 255
+            SetBorderColor 0 200 255 255
+            SetBackgroundColor 20 20 60 200
+            PlayAlertSound 6 300
+            MinimapIcon 1 Cyan Circle
+      notes: >
+        Citrine Amulet base highlighted during early leveling (implicit
+        chaos resistance is the draw here, not a specific mod roll).
+
+  endgame:
+    - id: body_armour_es_tiering
+      anchor_section: "1600"
+      mode: insert
+      block_text: |
+        Show
+            Class == "Body Armours"
+            HasExplicitMod "TODO-AFFIX-high-tier-energy-shield"
+            SetFontSize 40
+            SetTextColor 255 255 255 255
+            SetBorderColor 149 0 255 255
+            SetBackgroundColor 40 0 60 255
+            PlayAlertSound 2 300
+            PlayEffect White
+            MinimapIcon 0 White Star
+      notes: >
+        Raises visibility of high energy-shield-roll Body Armours ahead of
+        NeverSink's generic rare-gear tiering, for the Chaos Inoculation /
+        stack-ES conversion.
+
+    - id: hybrid_armour_es_mastery_gear
+      anchor_section: "1600"
+      mode: insert
+      block_text: |
+        Show
+            Class == "Gloves" "Boots" "Helmets"
+            HasExplicitMod "TODO-AFFIX-hybrid-armour-energy-shield-mastery"
+            SetFontSize 40
+            SetTextColor 255 255 255 255
+            SetBorderColor 149 0 255 255
+            SetBackgroundColor 40 0 60 255
+            PlayAlertSound 2 300
+            PlayEffect White
+            MinimapIcon 0 White Star
+      notes: >
+        Base-tiering alone won't catch hybrid Armour/ES Gloves, Boots, and
+        Helmet with the Armour and Energy Shield Mastery mod — needs an
+        identified-mod rule since any base can roll it.
+
+    - id: staff_general_visibility
+      anchor_section: "1600"
+      mode: insert
+      block_text: |
+        Show
+            Class == "Staves" "Warstaves"
+            SetFontSize 42
+            SetTextColor 255 255 255 255
+            SetBorderColor 0 255 100 255
+            SetBackgroundColor 0 40 20 255
+            PlayAlertSound 2 300
+            MinimapIcon 0 Green Circle
+      notes: >
+        General visibility boost for all rare Staves/Warstaves — the
+        Battery Staff upgrade path is easy to miss under NeverSink's default
+        generic weapon tiering.
+
+    - id: battery_staff_spell_gems_mod
+      anchor_section: "1600"
+      mode: insert
+      block_text: |
+        Show
+            BaseType == "Battery Staff"
+            HasExplicitMod "TODO-AFFIX-plus-chaos-spell-gems"
+            HasExplicitMod "TODO-AFFIX-plus-all-spell-gems"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 0 0 255
+            SetBackgroundColor 90 0 0 255
+            PlayAlertSound 2 300
+            PlayEffect Red
+            MinimapIcon 0 Red Star
+      notes: >
+        Battery Staff is a rare/craftable base (not a unique) — the
+        endgame weapon upgrade from Cane of Unravelling once "+4 Chaos
+        Spell Gems / +3 All Spell Gems" + %spell damage + block rolls are
+        found. Switching off Cane of Unravelling loses its mana-spend Power
+        Charge generation — needs Disciple of the Forbidden + Power Charge
+        on Channelling Caster Mastery + Power Charge on Block (Whirling
+        Barrier) to compensate, per Maxroll notes.
+
+    - id: endgame_jewelry_chaos_dot_castspeed
+      anchor_section: "2100"
+      mode: insert
+      block_text: |
+        Show
+            Class == "Rings" "Amulets"
+            HasExplicitMod "TODO-AFFIX-chaos-dot-multiplier"
+            HasExplicitMod "TODO-AFFIX-spell-damage"
+            HasExplicitMod "TODO-AFFIX-cast-speed"
+            SetFontSize 42
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 0 255 255
+            SetBackgroundColor 60 0 60 255
+            PlayAlertSound 2 300
+            MinimapIcon 0 Purple Circle
+      notes: >
+        Chaos DoT multiplier / spell damage / cast speed rolls on rings and
+        amulet. Gloves with the same mod pool are covered separately by
+        hybrid_armour_es_mastery_gear's section since Gloves live under
+        [1600] rather than [2100].
+
+    - id: moonstone_ring_highlight
+      anchor_section: "2100"
+      mode: insert
+      block_text: |
+        Show
+            Class == "Rings"
+            BaseType == "Moonstone Ring"
+            SetFontSize 42
+            SetTextColor 255 255 255 255
+            SetBorderColor 0 200 255 255
+            SetBackgroundColor 20 20 60 200
+            PlayAlertSound 2 300
+            MinimapIcon 0 Cyan Circle
+      notes: >
+        Moonstone Ring base has high implicit cast speed (rare base, needed
+        in quantity per Maxroll notes). This BaseType is shared with the
+        unique Anathema (extra curse without Whispers of Doom, synergizes
+        Bane/Contagion+Essence Drain) — the rule surfaces both, since the
+        filter format can't tell a rare Moonstone Ring apart from Anathema
+        by BaseType alone; check the item panel to know which you picked up.
+
+    - id: cane_of_unravelling_check
+      anchor_section: "4701"
+      mode: verify_or_insert
+      base_type_check: "Ezomyte Staff"
+      block_text: |
+        Show
+            Rarity Unique
+            BaseType == "Ezomyte Staff"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 215 0 255
+            SetBackgroundColor 90 60 0 255
+            PlayAlertSound 2 300
+            PlayEffect Gold
+            MinimapIcon 0 Yellow Star
+      notes: >
+        Cane of Unravelling (BaseType: Ezomyte Staff) — main weapon from the
+        Spellslinger transition through most of the endgame, before an
+        optional Battery Staff swap.
+
+    - id: ralakesh_impatience_check
+      anchor_section: "4701"
+      mode: verify_or_insert
+      base_type_check: "Riveted Boots"
+      block_text: |
+        Show
+            Rarity Unique
+            BaseType == "Riveted Boots"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 215 0 255
+            SetBackgroundColor 90 60 0 255
+            PlayAlertSound 2 300
+            PlayEffect Gold
+            MinimapIcon 0 Yellow Star
+      notes: >
+        Ralakesh's Impatience, Frenzy variant (BaseType: Riveted Boots) —
+        near-permanent Frenzy Charge uptime for the Power Charge stacking
+        plan.
+
+    - id: badge_of_brotherhood_check
+      anchor_section: "4701"
+      mode: verify_or_insert
+      base_type_check: "Turquoise Amulet"
+      block_text: |
+        Show
+            Rarity Unique
+            BaseType == "Turquoise Amulet"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 215 0 255
+            SetBackgroundColor 90 60 0 255
+            PlayAlertSound 2 300
+            PlayEffect Gold
+            MinimapIcon 0 Yellow Star
+      notes: >
+        Badge of the Brotherhood (BaseType: Turquoise Amulet, NOT a ring —
+        corrects an initial assumption made during research) ties Max
+        Frenzy Charges to Max Power Charges. Do not confuse with its
+        "Replica" variant, which ties Endurance to Frenzy instead.
+
+    - id: militant_faith_jewel
+      anchor_section: "2800"
+      mode: insert
+      block_text: |
+        Show
+            Rarity Unique
+            BaseType == "Timeless Jewel"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 0 100 255
+            SetBackgroundColor 60 0 30 255
+            PlayAlertSound 2 300
+            PlayEffect Pink
+            MinimapIcon 0 Pink Star
+      notes: >
+        KNOWN LIMITATION: Militant Faith is a Timeless Jewel, and PoE
+        filters can only match uniques by BaseType — all 5 Timeless Jewel
+        variants (Militant Faith, Brutal Restraint, Elegant Hubris, Lethal
+        Pride, Glorious Vanity) share the identical BaseType string, so this
+        rule elevates all of them indiscriminately. There is no filter-level
+        way to isolate Militant Faith specifically; check the item panel.
+        Used for Inner Conviction (3% more Spell Damage per Power Charge),
+        socketed near Witch by Minion Instability per the build guide.
+
+vendor_tips:
+  - "Check vendors early and often for '+1 to Level of Chaos Skill Gems' and 'chaos damage over time multiplier' wand rolls — much more common to see at low levels than later."
+  - "The Red Nightmare (BaseType: Crimson Jewel) grants extra block and a Templar jewel socket, but Crimson Jewel is an extremely common shared base for unrelated jewels — not worth a dedicated filter rule, it would just add noise. Identify jewels manually."
+
+hardcore_notes:
+  - "All new Show rules are inserted immediately before their target section's first existing rule block, so they win first-match priority without touching or reordering any existing block — including NeverSink's own HC leveling safety catches (resist/life/ES flask upgrades, etc.), which stay completely intact."
+  - "No existing rule is ever hidden, deleted, or demoted by this overlay — only additive Show insertions."

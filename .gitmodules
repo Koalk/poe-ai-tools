@@ -1,0 +1,3 @@
+[submodule "vendor/neversink-filter"]
+	path = vendor/neversink-filter
+	url = https://github.com/NeverSinkDev/NeverSink-Filter.git

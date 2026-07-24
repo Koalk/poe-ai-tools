@@ -1,0 +1,85 @@
+#===============================================================================================================
+#   Sample filter mirroring NeverSink's structural conventions, for tests only.
+#===============================================================================================================
+
+#===============================================================================================================
+# [[0100]] Global overriding rules
+# [[4700]] Uniques
+#   [4701] Exceptions #1
+# [[5300]] Leveling - Useful magic and normal items
+#   [5302] Normals
+#   [5304] Attack Wand Progression
+#===============================================================================================================
+
+#===============================================================================================================
+# [[0100]] Global overriding rules
+#===============================================================================================================
+
+Show # %D8 $type->override $tier->hightier
+	Rarity Unique
+	BaseType == "Onyx Amulet"
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 0 0 255
+
+#===============================================================================================================
+# [[4700]] Uniques
+#===============================================================================================================
+
+#------------------------------------
+#   [4701] Exceptions #1
+#------------------------------------
+
+Show # $type->uniques $tier->soldierhelmet
+	Rarity Unique
+	BaseType == "Soldier Helmet"
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 215 0 255
+
+#===============================================================================================================
+# [[5300]] Leveling - Useful magic and normal items
+#===============================================================================================================
+
+#------------------------------------
+#   [5302] Normals
+#------------------------------------
+
+Show # %H2 $type->leveling->normals $tier->n1
+	Rarity Normal
+	Class == "Amulets"
+	SetTextColor 180 180 180
+	SetBorderColor 0 0 0
+
+#------------------------------------
+#   [5304] Attack Wand Progression
+#------------------------------------
+
+Show # %H2 $type->leveling->wandprogression $tier->w1
+	Rarity Normal
+	Class == "Wands"
+	BaseType == "Somatic Wand"
+	AreaLevel <= 24
+	SetTextColor 180 180 180
+	SetBorderColor 0 0 0
+	SetBackgroundColor 20 20 0 180
+
+Show # %H2 $type->leveling->wandprogression $tier->w2
+	Rarity Normal
+	Class == "Wands"
+	BaseType == "Blasting Wand"
+	AreaLevel <= 50
+	SetTextColor 180 180 180
+	SetBorderColor 0 0 0
+	SetBackgroundColor 20 20 0 180
+
+#===============================================================================================================
+# [[5307]] Show All unknown Section
+#===============================================================================================================
+
+Show # $type->anyremaining $tier->restex
+	SetFontSize 45
+	SetTextColor 255 0 255 255
+	SetBorderColor 255 0 255 255
+	SetBackgroundColor 100 0 100 255
+	PlayAlertSound 3 300
