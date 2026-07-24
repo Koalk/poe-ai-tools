@@ -5,12 +5,32 @@
 # IMPORTANT — HasExplicitMod placeholders:
 # NeverSink's `HasExplicitMod` conditions match the item's in-game affix
 # *name* (e.g. "Tacati's", "of the Underground"), not the stat description.
-# Every rule below that needs an identified-mod condition ships with a
-# clearly-marked TODO placeholder string instead of a guessed affix name —
-# an unresolved placeholder can never match a real affix, so the rule is a
-# safe no-op until someone fills in the correct name against the live
-# 3.29 filter (or a mod database) at actual application time. Do not resolve
-# these from memory; verify against the real game/filter when 3.29 ships.
+# Every rule below that needs an identified-mod condition either ships with
+# a real, sourced affix name/list, or a clearly-marked TODO placeholder
+# string instead of a guessed one — an unresolved placeholder can never
+# match a real affix, so the rule is a safe no-op until someone fills in the
+# correct name. Do not resolve these from memory; verify against the real
+# game/filter or a mod database.
+#
+# Resolution status as of NeverSink 8.20.0 (the 3.29 "Curse of the
+# Allflame" release):
+# - flat-elemental-wand-damage: RESOLVED. Full affix-name list copied
+#   directly from NeverSink's own vendored [0602] Elemental section
+#   (applies to Wands) — high confidence, zero external dependency.
+# - chaos-dot-multiplier: RESOLVED as "of Disintegrating", sourced from
+#   poedb.tw's per-mod hover cache (confirms the "Name" field directly).
+#   Moderate confidence: only one wand-mod tier was checked, and some
+#   Chaos DoT Multiplier tiers on other item types are Betrayal-unveiled/
+#   crafted-only mods that may use a different name — revisit if this
+#   under-matches in testing.
+# - plus1-chaos-skill-gems, plus-chaos-spell-gems, plus-all-spell-gems,
+#   high-tier-energy-shield, hybrid-armour-energy-shield-mastery,
+#   spell-damage, cast-speed: STILL TODO. These are either generic stats
+#   with large per-tier name pools (a single guessed name would only catch
+#   a fraction of matching items — false confidence) or vendor-recipe mods
+#   I could not confirm against a primary source (poedb Name field or
+#   NeverSink's own file) with enough certainty to commit to. Left as safe
+#   no-op placeholders rather than guessed.
 #
 # AreaLevel brackets:
 # NeverSink's own leveling wand progression ([5304]) already gates Normal
@@ -34,7 +54,7 @@ layers:
         Show
             Rarity Magic Rare
             Class == "Wands"
-            HasExplicitMod "TODO-AFFIX-flat-elemental-wand-damage"
+            HasExplicitMod "Carbonising" "Cremating" "Blasting" "Crystalising" "Entombing" "Polar" "Vapourising" "Electrocuting" "Discharging" "Matatl's" "Tacati" "Topotante's" "of the Underground" "Subterranean" "of Many"
             SetFontSize 45
             SetTextColor 255 255 255 255
             SetBorderColor 0 200 255 255
@@ -58,7 +78,7 @@ layers:
             Rarity Magic Rare
             Class == "Wands"
             HasExplicitMod "TODO-AFFIX-plus1-chaos-skill-gems"
-            HasExplicitMod "TODO-AFFIX-chaos-dot-multiplier"
+            HasExplicitMod "of Disintegrating"
             SetFontSize 45
             SetTextColor 255 255 255 255
             SetBorderColor 255 0 255 255
@@ -220,7 +240,7 @@ layers:
       block_text: |
         Show
             Class == "Rings" "Amulets"
-            HasExplicitMod "TODO-AFFIX-chaos-dot-multiplier"
+            HasExplicitMod "of Disintegrating"
             HasExplicitMod "TODO-AFFIX-spell-damage"
             HasExplicitMod "TODO-AFFIX-cast-speed"
             SetFontSize 42
