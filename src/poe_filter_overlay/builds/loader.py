@@ -58,4 +58,8 @@ def load_build(path: str | Path) -> BuildConfig:
         endgame_rules=endgame_rules,
         vendor_tips=raw.get("vendor_tips", []),
         hardcore_notes=raw.get("hardcore_notes", []),
+        platform=raw.get("platform", "PC"),
+        game_type=raw.get("game_type", "Path of Exile"),
+        public=raw.get("public", False),
+        description=raw.get("description"),
     )

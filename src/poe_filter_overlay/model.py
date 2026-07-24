@@ -102,6 +102,10 @@ class BuildConfig:
     endgame_rules: list[OverlayRule] = field(default_factory=list)
     vendor_tips: list[str] = field(default_factory=list)
     hardcore_notes: list[str] = field(default_factory=list)
+    platform: str = "PC"
+    game_type: str = "Path of Exile"
+    public: bool = False
+    description: str | None = None
 
     def all_rules(self) -> list[OverlayRule]:
         return [*self.leveling_rules, *self.endgame_rules]

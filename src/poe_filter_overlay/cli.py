@@ -12,11 +12,12 @@ before committing to a real personalized filter.
 from __future__ import annotations
 
 import argparse
+import subprocess
 import sys
 from pathlib import Path
 
 from .builds.loader import load_build
-from .model import OverlayResult
+from .model import BuildConfig, OverlayResult
 from .overlay import apply_rules
 from .parser import parse_filter
 
@@ -29,6 +30,60 @@ _STRICTNESS_FILENAMES = {
     "uber_strict": "NeverSink's filter - 5-UBER-STRICT.filter",
     "uber_plus_strict": "NeverSink's filter - 6-UBER-PLUS-STRICT.filter",
 }
+
+_STRICTNESS_LABELS = {
+    "soft": "Soft",
+    "regular": "Regular",
+    "semi_strict": "Semi-Strict",
+    "strict": "Strict",
+    "very_strict": "Very Strict",
+    "uber_strict": "Uber Strict",
+    "uber_plus_strict": "Uber Plus Strict",
+}
+
+
+def _detect_neversink_version(neversink_path: Path) -> str:
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(neversink_path), "describe", "--tags", "--always"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        version = result.stdout.strip()
+        if version:
+            return version
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    return "unknown"
+
+
+def _render_account_header(build: BuildConfig, strictness: str, neversink_path: Path) -> str:
+    """Render the 7-field block pathofexile.com's "create filter" form asks for.
+
+    Placed at the top of every generated filter so it can be copy-pasted
+    straight into the account upload form.
+    """
+    strictness_label = _STRICTNESS_LABELS.get(strictness, strictness)
+    neversink_version = _detect_neversink_version(neversink_path)
+    filter_version = f"{build.league} — NeverSink {neversink_version} — {strictness_label}"
+    description = build.description or f"{build.name} ({build.league})"
+
+    fields = [
+        ("Filter Name", build.name),
+        ("Platform", build.platform),
+        ("Game Type", build.game_type),
+        ("Public", "Yes" if build.public else "No"),
+        ("Description", description),
+        ("Filter Version", filter_version),
+        ("Validate Current Game Version", "Yes"),
+    ]
+
+    lines = ["# --- Account upload fields (copy-paste into pathofexile.com/item-filter) ---"]
+    for label, value in fields:
+        lines.append(f"# {label}: {value}")
+    lines.append("# ---------------------------------------------------------------------")
+    return "\n".join(lines) + "\n\n"
 
 
 def _format_summary(build_name: str, result: OverlayResult) -> str:
@@ -71,9 +126,11 @@ def apply_command(args: argparse.Namespace) -> int:
     if not args.output:
         raise SystemExit("--output is required unless --check is passed")
 
+    header = _render_account_header(build, args.strictness, Path(args.neversink_path))
+
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(result.document.render(), encoding="utf-8")
+    output_path.write_text(header + result.document.render(), encoding="utf-8")
     print(f"\nWrote personalized filter to {output_path}")
     return 0
 

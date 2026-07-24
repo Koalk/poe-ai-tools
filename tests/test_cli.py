@@ -54,6 +54,35 @@ def test_apply_writes_output_file(tmp_path):
     assert "wand_flat_elemental_early" in content
 
 
+@pytest.mark.skipif(not _vendor_available(), reason="submodule not checked out")
+def test_apply_writes_account_header(tmp_path):
+    output_path = tmp_path / "personalized.filter"
+    exit_code = main(
+        [
+            "apply",
+            "--build",
+            "ed_contagion_occultist_3_29",
+            "--strictness",
+            "semi_strict",
+            "--neversink-path",
+            str(VENDOR_PATH),
+            "--output",
+            str(output_path),
+        ]
+    )
+    assert exit_code == 0
+    content = output_path.read_text(encoding="utf-8")
+    lines = content.splitlines()
+    assert lines[0] == "# --- Account upload fields (copy-paste into pathofexile.com/item-filter) ---"
+    assert any(line.startswith("# Filter Name: ED/Contagion Occultist 3.29") for line in lines)
+    assert any(line.startswith("# Platform: PC") for line in lines)
+    assert any(line.startswith("# Game Type: Path of Exile") for line in lines)
+    assert any(line.startswith("# Public: No") for line in lines)
+    assert any(line.startswith("# Description:") for line in lines)
+    assert any(line.startswith("# Filter Version:") and "Semi-Strict" in line for line in lines)
+    assert any(line.startswith("# Validate Current Game Version: Yes") for line in lines)
+
+
 def test_apply_requires_output_or_check():
     with pytest.raises(SystemExit):
         main(
