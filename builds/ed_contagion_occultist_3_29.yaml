@@ -12,7 +12,7 @@
 # correct name. Do not resolve these from memory; verify against the real
 # game/filter or a mod database.
 #
-# Resolution status as of NeverSink 8.20.0 (the 3.29 "Curse of the
+# Resolution status as of NeverSink 8.20.0b (the 3.29 "Curse of the
 # Allflame" release):
 # - flat-elemental-wand-damage: RESOLVED. Full affix-name list copied
 #   directly from NeverSink's own vendored [0602] Elemental section
@@ -23,14 +23,35 @@
 #   Chaos DoT Multiplier tiers on other item types are Betrayal-unveiled/
 #   crafted-only mods that may use a different name — revisit if this
 #   under-matches in testing.
+# - high-tier-energy-shield: RESOLVED — replaced the HasExplicitMod
+#   placeholder with `ItemLevel >= 84` + `BaseDefencePercentile >= 99`,
+#   copied verbatim from NeverSink's own (disabled-by-default) "crafting
+#   perfection" template in the vendored 1-REGULAR.filter (~line 2245).
+#   BaseDefencePercentile is a native condition that scores an item's own
+#   defence roll(s) against its base's possible range, so it correctly
+#   reflects ES on ES/hybrid bases without hardcoding a base-type list —
+#   no affix name needed at all for this one.
 # - plus1-chaos-skill-gems, plus-chaos-spell-gems, plus-all-spell-gems,
-#   high-tier-energy-shield, hybrid-armour-energy-shield-mastery,
-#   spell-damage, cast-speed: STILL TODO. These are either generic stats
-#   with large per-tier name pools (a single guessed name would only catch
-#   a fraction of matching items — false confidence) or vendor-recipe mods
-#   I could not confirm against a primary source (poedb Name field or
-#   NeverSink's own file) with enough certainty to commit to. Left as safe
-#   no-op placeholders rather than guessed.
+#   hybrid-armour-energy-shield-mastery, spell-damage, cast-speed:
+#   REMOVED (2026-07-24). These are generic stats with large per-tier
+#   name pools; every affix-name lookup attempted (poedb.tw, poeaffix.net)
+#   either had no reliable match or returned a name a second lookup could
+#   not corroborate — the project's own rule is "do not resolve from
+#   memory; verify against the real game/filter or a mod database," and a
+#   low-confidence single-source scrape doesn't clear that bar. Rather
+#   than ship an unresolved TODO string (which pathofexile.com's "Validate
+#   Current Game Version" check correctly rejects — this was never a
+#   3.28-vs-3.29 versioning artifact) or a guessed name (which could
+#   silently under/over-match), the HasExplicitMod condition was dropped
+#   from each rule, keeping whatever other real condition still narrows
+#   it (BaseType/Class/the resolved "of Disintegrating" check). The one
+#   rule with *no* other narrowing condition
+#   (hybrid_armour_es_mastery_gear) was removed outright rather than left
+#   as a blanket Gloves/Boots/Helmets catch-all, since that would elevate
+#   every rare item of those classes — a real behavior change, not a safe
+#   simplification. Revisit with a live in-game mod lookup (item tooltip,
+#   Awakened PoE Trade) or a corroborated primary source if the extra
+#   precision is wanted later.
 #
 # AreaLevel brackets:
 # NeverSink's own leveling wand progression ([5304]) already gates Normal
@@ -77,7 +98,6 @@ layers:
         Show
             Rarity Magic Rare
             Class == "Wands"
-            HasExplicitMod "TODO-AFFIX-plus1-chaos-skill-gems"
             HasExplicitMod "of Disintegrating"
             SetFontSize 45
             SetTextColor 255 255 255 255
@@ -87,11 +107,14 @@ layers:
             PlayEffect Purple
             MinimapIcon 0 Purple Star
       notes: >
-        Elevates the "+1 to Level of Chaos Skill Gems" / chaos damage over
-        time multiplier wand — the Spellslinger-era upgrade target (28+
-        until the endgame Cane of Unravelling / Battery Staff switch).
-        Maxroll vendor tip: check vendors early, these rolls are much more
-        common at low levels than later.
+        Elevates chaos damage over time multiplier wands — the
+        Spellslinger-era upgrade target (28+ until the endgame Cane of
+        Unravelling / Battery Staff switch). Originally also required the
+        "+1 to Level of Chaos Skill Gems" mod, but that affix name is
+        unresolved (see file header) so the condition was dropped rather
+        than left as a broken TODO string; this rule now matches on chaos
+        DoT multiplier alone. Maxroll vendor tip: check vendors early,
+        these rolls are much more common at low levels than later.
 
     - id: honourhome_check
       anchor_section: "4701"
@@ -161,7 +184,8 @@ layers:
       block_text: |
         Show
             Class == "Body Armours"
-            HasExplicitMod "TODO-AFFIX-high-tier-energy-shield"
+            ItemLevel >= 84
+            BaseDefencePercentile >= 99
             SetFontSize 40
             SetTextColor 255 255 255 255
             SetBorderColor 149 0 255 255
@@ -172,26 +196,19 @@ layers:
       notes: >
         Raises visibility of high energy-shield-roll Body Armours ahead of
         NeverSink's generic rare-gear tiering, for the Chaos Inoculation /
-        stack-ES conversion.
+        stack-ES conversion. Uses `BaseDefencePercentile >= 99` (item's own
+        defence roll vs. its base's possible range) instead of a guessed
+        HasExplicitMod affix name — copied from NeverSink's own disabled
+        "crafting perfection" template in the vendored filter, so it
+        naturally reflects ES on ES/hybrid bases with no base-type list to
+        maintain.
 
-    - id: hybrid_armour_es_mastery_gear
-      anchor_section: "1600"
-      mode: insert
-      block_text: |
-        Show
-            Class == "Gloves" "Boots" "Helmets"
-            HasExplicitMod "TODO-AFFIX-hybrid-armour-energy-shield-mastery"
-            SetFontSize 40
-            SetTextColor 255 255 255 255
-            SetBorderColor 149 0 255 255
-            SetBackgroundColor 40 0 60 255
-            PlayAlertSound 2 300
-            PlayEffect White
-            MinimapIcon 0 White Star
-      notes: >
-        Base-tiering alone won't catch hybrid Armour/ES Gloves, Boots, and
-        Helmet with the Armour and Energy Shield Mastery mod — needs an
-        identified-mod rule since any base can roll it.
+    # hybrid_armour_es_mastery_gear (Gloves/Boots/Helmets with the Armour
+    # and Energy Shield Mastery mod) was removed: its only condition was an
+    # unresolved HasExplicitMod affix name, and dropping that would leave a
+    # bare Class filter that elevates every rare Glove/Boot/Helmet — a real
+    # behavior change, not a safe simplification. Revisit once the real
+    # affix name is confirmed against a live mod lookup.
 
     - id: staff_general_visibility
       anchor_section: "1600"
@@ -216,8 +233,6 @@ layers:
       block_text: |
         Show
             BaseType == "Battery Staff"
-            HasExplicitMod "TODO-AFFIX-plus-chaos-spell-gems"
-            HasExplicitMod "TODO-AFFIX-plus-all-spell-gems"
             SetFontSize 45
             SetTextColor 255 255 255 255
             SetBorderColor 255 0 0 255
@@ -229,10 +244,15 @@ layers:
         Battery Staff is a rare/craftable base (not a unique) — the
         endgame weapon upgrade from Cane of Unravelling once "+4 Chaos
         Spell Gems / +3 All Spell Gems" + %spell damage + block rolls are
-        found. Switching off Cane of Unravelling loses its mana-spend Power
-        Charge generation — needs Disciple of the Forbidden + Power Charge
-        on Channelling Caster Mastery + Power Charge on Block (Whirling
-        Barrier) to compensate, per Maxroll notes.
+        found. Originally also gated on those two gem-level HasExplicitMod
+        affixes, but neither name could be confirmed (see file header), so
+        this now surfaces any rare Battery Staff — still a meaningfully
+        narrow highlight since it's an uncommon base, just without the
+        extra mod-roll precision. Switching off Cane of Unravelling loses
+        its mana-spend Power Charge generation — needs Disciple of the
+        Forbidden + Power Charge on Channelling Caster Mastery + Power
+        Charge on Block (Whirling Barrier) to compensate, per Maxroll
+        notes.
 
     - id: endgame_jewelry_chaos_dot_castspeed
       anchor_section: "2100"
@@ -241,8 +261,6 @@ layers:
         Show
             Class == "Rings" "Amulets"
             HasExplicitMod "of Disintegrating"
-            HasExplicitMod "TODO-AFFIX-spell-damage"
-            HasExplicitMod "TODO-AFFIX-cast-speed"
             SetFontSize 42
             SetTextColor 255 255 255 255
             SetBorderColor 255 0 255 255
@@ -250,10 +268,11 @@ layers:
             PlayAlertSound 2 300
             MinimapIcon 0 Purple Circle
       notes: >
-        Chaos DoT multiplier / spell damage / cast speed rolls on rings and
-        amulet. Gloves with the same mod pool are covered separately by
-        hybrid_armour_es_mastery_gear's section since Gloves live under
-        [1600] rather than [2100].
+        Chaos DoT multiplier rolls on rings and amulets. Originally also
+        gated on spell damage / cast speed HasExplicitMod affixes, but
+        neither name pool could be confirmed with confidence (see file
+        header) — dropped rather than guessed; "of Disintegrating" alone
+        still narrows meaningfully.
 
     - id: moonstone_ring_highlight
       anchor_section: "2100"
