@@ -210,22 +210,18 @@ layers:
     # behavior change, not a safe simplification. Revisit once the real
     # affix name is confirmed against a live mod lookup.
 
-    - id: staff_general_visibility
-      anchor_section: "1600"
-      mode: insert
-      block_text: |
-        Show
-            Class == "Staves" "Warstaves"
-            SetFontSize 42
-            SetTextColor 255 255 255 255
-            SetBorderColor 0 255 100 255
-            SetBackgroundColor 0 40 20 255
-            PlayAlertSound 2 300
-            MinimapIcon 0 Green Circle
-      notes: >
-        General visibility boost for all rare Staves/Warstaves — the
-        Battery Staff upgrade path is easy to miss under NeverSink's default
-        generic weapon tiering.
+    # staff_general_visibility (Class == "Staves" "Warstaves", no other
+    # condition) was removed (2026-07-25): per the Maxroll guide, the wand ->
+    # staff swap only happens once the build can automate spell-casting
+    # instead of relying on Spellslinger, so staves are irrelevant for the
+    # entire campaign. With no AreaLevel/mod/rarity condition, this rule fired
+    # from Act 1 onward and boosted visibility of every random rare
+    # Staff/Warstaff (including cheap early leveling bases) long before the
+    # character could use one -- reported as filter spam during leveling. The
+    # two staves that actually matter already have dedicated, properly-scoped
+    # rules: battery_staff_spell_gems_mod (specific rare base) and
+    # cane_of_unravelling_check (the unique transition weapon) below/above --
+    # nothing is lost by dropping the generic catch-all.
 
     - id: battery_staff_spell_gems_mod
       anchor_section: "1600"
