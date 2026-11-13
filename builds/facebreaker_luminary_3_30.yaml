@@ -1,0 +1,405 @@
+# Facebreaker Luminary (Earthshatter, Scion) — league starter, 3.30 Covens of Umbra
+#
+# Source:  https://maxroll.gg/poe/build-guides/facebreaker-luminary-league-starter
+# PoB:     https://maxroll.gg/poe/pob/j8114400
+# NeverSink base: 8.21.0a (3.30)
+#
+# STAGES (all in one overlay so you never have to re-generate mid-league):
+#   1. Campaign (Ascendant)  -> Sunder -> Earthshatter after Kitava (Act 10)
+#   2. Early mapping         -> Ascendant -> Slayer/Saboteur, Hematophagy/Admonisher
+#   3. Luminary swap         -> Living Lightning, Mercenary (Swiftblade) gear
+#   4. Endgame               -> Facebreakers (no weapon), Runegraft of the Warp, Recombinators
+#   5. Echoes of Creation    -> Royal Plate + Heat-attuned Tower Shield, Cord Belt
+#
+# Design notes:
+# - No HasExplicitMod rules at all. Affix *names* cannot be verified from memory
+#   (see the ED/Contagion build header), and the PoB only exposes mod IDs
+#   (e.g. AddedPhysicalDamage9), not the in-game names the filter matches on. Rules
+#   use only verifiable conditions: BaseType, Class, ItemLevel, Rarity, influence,
+#   BaseDefencePercentile and cluster-enchant conditions copied from NeverSink.
+# - The build is weaponless (Facebreakers gloves forbid weapons), so there is no
+#   weapon-progression rule for you. The Mercenary's weapon (Karui Chopper) is the
+#   only weapon base that matters, plus a 2H axe while Ascendant in the campaign.
+# - Rules are intentionally narrow: the previous build had to drop a generic rule
+#   for spamming staves. Everything here is gated on a specific base and/or
+#   ilvl/percentile.
+# - Unique rules use verify_or_insert: if NeverSink already elevates the BaseType
+#   as a Unique, nothing is inserted. Many of this build's uniques share bases
+#   with unrelated items (see per-rule notes).
+
+name: "Facebreaker Luminary 3.30"
+league: "Covens of Umbra"
+source_build_guide: "https://maxroll.gg/poe/build-guides/facebreaker-luminary-league-starter"
+
+layers:
+  leveling:
+    - id: facebreakers_check
+      anchor_section: "4701"
+      mode: verify_or_insert
+      base_type_check: "Ironscale Gauntlets"
+      block_text: |
+        Show
+            Rarity Unique
+            BaseType == "Ironscale Gauntlets"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 215 0 255
+            SetBackgroundColor 90 60 0 255
+            PlayAlertSound 2 300
+            PlayEffect Gold
+            MinimapIcon 0 Yellow Star
+      notes: >
+        Facebreakers (BaseType: Ironscale Gauntlets) — the build-defining
+        gloves (up to 1000% more melee physical damage, no weapon allowed).
+        Normal, Foulborn and Vestigial variants all share this BaseType.
+
+    - id: campaign_mana_leech_jewel
+      anchor_section: "2702"
+      area_level_max: 67
+      mode: insert
+      block_text: |
+        Show
+            Rarity Magic
+            BaseType == "Viridian Jewel"
+            SetFontSize 40
+            SetTextColor 255 255 255 255
+            SetBorderColor 0 200 255 255
+            SetBackgroundColor 20 20 60 220
+            MinimapIcon 2 Cyan Circle
+      notes: >
+        Campaign Mana Leech jewel ("Physical Attack Damage Leeched as Mana")
+        is Alteration-rolled on a Viridian Jewel. A magic Viridian is the
+        right starting item to check/roll. Filters cannot see the mod name
+        (unverified affix), so this just keeps magic Viridians visible
+        through the campaign/early maps — it is area-capped so it expires.
+
+  endgame:
+    # ---- Stage 5: Echoes of Creation / Stage 4 endgame body armour ----
+    - id: royal_plate_recombinator_base
+      anchor_section: "1600"
+      mode: insert
+      block_text: |
+        Show
+            Rarity Rare
+            BaseType == "Royal Plate"
+            ItemLevel >= 84
+            BaseDefencePercentile >= 95
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 140 0 255
+            SetBackgroundColor 60 30 0 255
+            PlayAlertSound 2 300
+            PlayEffect Orange
+            MinimapIcon 0 Orange Star
+      notes: >
+        Endgame/Echoes body armour (Royal Plate, ilvl 84, high armour roll;
+        Endgame variant also gets Searing Exarch / Eater implicits).
+        Intended as recombinator fodder or a direct base. Echoes variant
+        wants the "40% reduced attribute requirements" enchant (Tailoring
+        Orb) on top — not filterable.
+
+    - id: tower_shield_endgame_base
+      anchor_section: "1600"
+      mode: insert
+      block_text: |
+        Show
+            Rarity Rare
+            BaseType == "Heat-attuned Tower Shield" "Pinnacle Tower Shield"
+            ItemLevel >= 84
+            BaseDefencePercentile >= 90
+            SetFontSize 42
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 140 0 255
+            SetBackgroundColor 60 30 0 255
+            PlayAlertSound 2 300
+            MinimapIcon 0 Orange Square
+      notes: >
+        Echoes shield base is Heat-attuned Tower Shield (highest base block;
+        Scorch is irrelevant). Luminary Swap uses Pinnacle Tower Shield.
+        Needs Chance to Block, Life, reduced crit damage, and "Recover 5%
+        Life when you Block" — gated here on base + ilvl + defence roll since
+        affix names are unverified. Shield is also a recombinator target.
+
+    - id: hunter_belt_phys_pen
+      anchor_section: "1600"
+      mode: insert
+      block_text: |
+        Show
+            Rarity Rare
+            Class == "Belts"
+            BaseType == "Stygian Vise" "Cord Belt"
+            HasInfluence Hunter
+            ItemLevel >= 82
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 0 200 120 255
+            SetBackgroundColor 0 60 40 255
+            PlayAlertSound 2 300
+            PlayEffect Green
+            MinimapIcon 0 Green Star
+      notes: >
+        Endgame belt (Stygian Vise) and Echoes belt (Cord Belt, extra
+        anoint) both need the Hunter "Hits have 50% chance to ignore Enemy
+        Physical Damage Reduction" suffix. Hunter influence is a sound
+        proxy (no other source of that mod); exact tier is unverifiable
+        here, so check the item.
+
+    - id: turquoise_amulet_endgame
+      anchor_section: "2000"
+      mode: insert
+      block_text: |
+        Show
+            Rarity Rare
+            Class == "Amulets"
+            BaseType == "Turquoise Amulet" "Onyx Amulet"
+            ItemLevel >= 82
+            SetFontSize 42
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 140 0 255
+            SetBackgroundColor 40 20 0 255
+            PlayAlertSound 2 300
+            MinimapIcon 0 Orange Circle
+      notes: >
+        Endgame amulet base is Turquoise Amulet (Dex/Int implicit; +Adds
+        Physical Damage to Attacks, life, all attributes) — recombinator
+        target, and the anoint slot for Admonisher. Onyx Amulet is the
+        corrupted "+1 additional curse" rare alternative. Both share bases
+        with lots of junk rares, so gated at ilvl 82+.
+
+    - id: amethyst_ring_endgame
+      anchor_section: "2000"
+      mode: insert
+      block_text: |
+        Show
+            Rarity Rare
+            Class == "Rings"
+            BaseType == "Amethyst Ring"
+            ItemLevel >= 84
+            SetFontSize 42
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 140 0 255
+            SetBackgroundColor 40 20 0 255
+            PlayAlertSound 2 300
+            MinimapIcon 0 Orange Circle
+      notes: >
+        Endgame ring base is Amethyst Ring (chaos resistance implicit) —
+        life, resistances and "Adds Lightning Damage to Attacks" (needed for
+        Living Lightning Support on the Luminary swap), plus the
+        "-X to Total Mana Cost" bench craft. ilvl 84 for top life/res tiers.
+
+    - id: karui_chopper_mercenary
+      anchor_section: "1600"
+      mode: insert
+      block_text: |
+        Show
+            Rarity Rare
+            BaseType == "Karui Chopper"
+            ItemLevel >= 83
+            SetFontSize 42
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 0 0 255
+            SetBackgroundColor 60 0 0 255
+            PlayAlertSound 2 300
+            PlayEffect Red
+            MinimapIcon 0 Red Square
+      notes: >
+        Karui Chopper is the best Mercenary (Swiftblade) weapon base per the
+        guide — only min/max physical matters. Recombinator material for the
+        endgame Mercenary weapon. Do not search by pDPS.
+
+    - id: large_cluster_physical
+      anchor_section: "2705"
+      mode: insert
+      block_text: |
+        Show
+            ItemLevel >= 84
+            Rarity Rare
+            BaseType == "Large Cluster Jewel"
+            EnchantmentPassiveNode == "Physical Damage"
+            EnchantmentPassiveNum >= 8
+            SetFontSize 45
+            SetTextColor 150 0 255 255
+            SetBorderColor 255 140 0 255
+            SetBackgroundColor 255 255 255 255
+            PlayAlertSound 1 300
+            PlayEffect Orange
+            MinimapIcon 0 Orange Star
+      notes: >
+        Endgame Large Cluster Jewel: Furious Assault + Iron Breaker + Master
+        the Fundamentals on the "Increased Physical Damage" enchant (guide
+        was corrected to this on Nov 13). Uses the same
+        EnchantmentPassiveNode condition NeverSink's own cluster tiering
+        uses. Cheap alternative: Mob Mentality + Lead on a Medium Cluster.
+
+    - id: murderous_eye_rare
+      anchor_section: "2703"
+      mode: insert
+      block_text: |
+        Show
+            Rarity Rare
+            BaseType == "Murderous Eye Jewel"
+            ItemLevel >= 84
+            SetFontSize 40
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 140 0 255
+            SetBackgroundColor 40 20 0 255
+            MinimapIcon 2 Orange Circle
+      notes: >
+        Murderous Eye abyss jewels are used in the Endgame/Echoes belt
+        socket and Luminary swap (Ghastly Eye). Weak rule by design —
+        keeps top-ilvl Murderous Eyes visible; NeverSink's own abyss
+        section handles known-good mod combos.
+
+    # ---- Uniques (verify_or_insert) ----
+    - id: breathstealer_check
+      anchor_section: "4701"
+      mode: verify_or_insert
+      base_type_check: "Hydrascale Gauntlets"
+      block_text: |
+        Show
+            Rarity Unique
+            BaseType == "Hydrascale Gauntlets"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 215 0 255
+            SetBackgroundColor 90 60 0 255
+            PlayAlertSound 2 300
+            PlayEffect Gold
+            MinimapIcon 0 Yellow Star
+      notes: >
+        Breathstealer (BaseType: Hydrascale Gauntlets, Blight league) —
+        mandatory Mercenary gloves, anointed with Deep Breaths/Roaring
+        Challenge.
+
+    - id: kaoms_binding_check
+      anchor_section: "4701"
+      mode: verify_or_insert
+      base_type_check: "Heavy Belt"
+      block_text: |
+        Show
+            Rarity Unique
+            BaseType == "Heavy Belt"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 215 0 255
+            SetBackgroundColor 90 60 0 255
+            PlayAlertSound 2 300
+            PlayEffect Gold
+            MinimapIcon 0 Yellow Star
+      notes: >
+        Kaom's Binding (BaseType: Heavy Belt) — Mercenary belt, never
+        replaced; wanted corrupted with Skill Effect Duration/Area of Effect
+        implicits. Shares base with other Heavy Belt uniques.
+
+    - id: echoes_of_creation_check
+      anchor_section: "4701"
+      mode: verify_or_insert
+      base_type_check: "Royal Burgonet"
+      block_text: |
+        Show
+            Rarity Unique
+            BaseType == "Royal Burgonet"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 215 0 255
+            SetBackgroundColor 90 60 0 255
+            PlayAlertSound 2 300
+            PlayEffect Gold
+            MinimapIcon 0 Yellow Star
+      notes: >
+        Echoes of Creation (BaseType: Royal Burgonet; the "shield" in the
+        guide summary is actually a helmet) — ~75% more damage at the cost of
+        self-hits per exerting Warcry. Stage 5 pivot.
+
+    - id: stranglegasp_check
+      anchor_section: "4701"
+      mode: verify_or_insert
+      base_type_check: "Onyx Amulet"
+      block_text: |
+        Show
+            Rarity Unique
+            BaseType == "Onyx Amulet"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 215 0 255
+            SetBackgroundColor 90 60 0 255
+            PlayAlertSound 2 300
+            PlayEffect Gold
+            MinimapIcon 0 Yellow Star
+      notes: >
+        Stranglegasp (BaseType: Onyx Amulet) — Mercenary amulet in the
+        Echoes setup (4 anoints: Whispers of Doom, Natural Authority,
+        Roaring Challenge, Deep Breaths). Shares base with Onyx uniques.
+
+    - id: glorious_vanity_check
+      anchor_section: "4701"
+      mode: verify_or_insert
+      base_type_check: "Timeless Jewel"
+      block_text: |
+        Show
+            Rarity Unique
+            BaseType == "Timeless Jewel"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 0 100 255
+            SetBackgroundColor 60 0 30 255
+            PlayAlertSound 2 300
+            PlayEffect Pink
+            MinimapIcon 0 Pink Star
+      notes: >
+        KNOWN LIMITATION: Glorious Vanity (Doryani; "Arsenal of Vengeance"
+        seed 5637, though any seed works with the right small nodes) is a
+        Timeless Jewel, and all Timeless Jewel types share one BaseType, so
+        this cannot isolate it. Check the item panel — it must say Doryani.
+
+    - id: stormshroud_unnatural_instinct_check
+      anchor_section: "4701"
+      mode: verify_or_insert
+      base_type_check: "Viridian Jewel"
+      block_text: |
+        Show
+            Rarity Unique
+            BaseType == "Viridian Jewel"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 215 0 255
+            SetBackgroundColor 90 60 0 255
+            PlayAlertSound 2 300
+            PlayEffect Gold
+            MinimapIcon 0 Yellow Star
+      notes: >
+        Stormshroud and Unnatural Instinct are both Viridian Jewels (unique
+        BaseType not unique to them). Stormshroud lets you swap pantheon to
+        Soul of Lunaris; Unnatural Instinct (with The Light of Meaning) gives
+        a free implicit for the 50% ignore-physical-reduction requirement.
+
+    - id: rational_doctrine_check
+      anchor_section: "4701"
+      mode: verify_or_insert
+      base_type_check: "Cobalt Jewel"
+      block_text: |
+        Show
+            Rarity Unique
+            BaseType == "Cobalt Jewel"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 255 215 0 255
+            SetBackgroundColor 90 60 0 255
+            PlayAlertSound 2 300
+            PlayEffect Gold
+            MinimapIcon 0 Yellow Star
+      notes: >
+        Rational Doctrine (BaseType: Cobalt Jewel) — Consecrated Ground
+        (Strength highest) for 5% life regen and curse effect reduction.
+
+vendor_tips:
+  - "Campaign: buy/Alt-roll a Viridian Jewel with 'Physical Attack Damage Leeched as Mana' (Campaign Mana Leech) — needed for the Enduring Eternal Mana Flask of the Remedy plan by level 65."
+  - "Body Armour must have NO life modifiers (Life Mastery). Pure Armour, Armour/Evasion or Armour/ES bases only — filters can't enforce 'no life mod', check manually."
+  - "Early Mapping: craft 'Non-Channelling Skills have -X to Total Mana Cost' on rings/amulet to drop the mana flask (recipe drops in high-tier red maps)."
+  - "Luminary swap: at least one gear piece with 'Adds Lightning Damage to Attacks' (rings best) for Living Lightning Support; Mercenary Swiftblade gear needs Timeclasp + Breathstealer + capped resistances (mercs have -60% ele res)."
+  - "Facebreakers: Foulborn is best (30% area of effect); Vaal Orb outcomes of +1 Frenzy Charge or 10% attack speed are the targets."
+  - "Map mods to avoid with this build: less Cooldown Recovery, less recovery rate, buffs expire faster, reduced block chance, less Armour, monsters cannot be leeched from. Stash regex from guide: !te of|rate$|ur$|^buffs|from$"
+
+hardcore_notes:
+  - "All Show rules are inserted before their anchor section's first existing rule, so they only add visibility — nothing in NeverSink's own safety rules is hidden or reordered."
+  - "SSF viable (played HCSSF in 3.26/3.29). Runegraft of the Warp is the hardest piece to get; Timeclasps bridge the gap."
