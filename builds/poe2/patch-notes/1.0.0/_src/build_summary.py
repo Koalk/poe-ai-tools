@@ -20,22 +20,22 @@ EN = {
  'search':'An infographic summary of the Path of Exile 2 1.0.0 Full Release patch notes by class and ascendancy. Each change is a short colour-coded row, green for buffs, red for nerfs, yellow for mixed, with the before and after value. Styled like an in-game codex with stone, gold frames and a crest per class.',
  'h1':'Path of Exile 2 · 1.0 ascendancy changes',
  'sub':'From the <a href="https://pathofexile2.com/community/post/683">official 1.0.0 patch notes</a> (incl. 8 Dec update). Tap a sign to filter.',
- 'global':'Every class','newcls':'New class','newasc':'New',
+ 'global':'Every class','gcol':{'up':'Buffs','mix':'Mixed','down':'Nerfs'},'collapse':'Collapse all','expand':'Expand all','newcls':'New class','newasc':'New',
  'names':{'up':'Buff','down':'Nerf','mix':'Mixed','q':'New'},
  'foot':'Values are old → new. Master at Arms omitted: no details published.',
  'G':[
-  ['down','Crit chance on tree','removed'],
-  ['down','Max-charge notables','+2→+1'],
-  ['mix','Bleed / Poison / Impale on tree','removed'],
-  ['up','Poison duration','2→4s'],
-  ['up','Bleed magnitude','15→30%'],
-  ['up','Flask recovery & charges','×2–2.5'],
-  ['up','Charm slots','3→6'],
-  ['down','Volatility','removed'],
+  ['down','Crit chance','Removed from the passive tree'],
+  ['down','Max charges','Tree notables +2 → +1'],
+  ['mix','Bleed · Poison · Impale','Sources removed from the tree'],
+  ['up','Poison','Base duration 2 → 4s'],
+  ['up','Bleed','Magnitude 15 → 30% of the hit'],
+  ['up','Flasks','Recovery & charges ×2–2.5'],
+  ['up','Charm slots','Up to 6 (was 3)'],
+  ['down','Volatility','Removed from the game'],
  ],
  'D':[
   ('warrior','Warrior',[
-   ('Titan',0,[['up','Earthbreaker extra Aftershock','25→35%'],['up','Mace attack-speed penalty','removed']]),
+   ('Titan',0,[['up','Earthbreaker extra Aftershock','25→35%'],['up','Mace attack speed penalty','removed']]),
    ('Warbringer',0,[['up','Wooden Wall totem soak','20→30%'],['up','Turtle Charm blocked dmg taken','20→15%'],['mix','Ancestral Boost','2 ancestors · 50% less dmg']]),
    ('Smith of Kitava',0,[['up','Manifest Weapon','50% more dmg'],['up','Fire Spell on Hit','20–400% inc. dmg'],['down','Molten Fissure aftershocks','70% less dmg']]),
   ]),
@@ -66,7 +66,7 @@ EN = {
   ]),
   ('monk','Monk',[
    ('Invoker',0,[['up','Blizzard / Thunder gain as extra','10→15%'],['up','Unbound Avatar ele dmg','40→50% more'],['up','Evasion penalty','35→25%']]),
-   ('Acolyte of Chayula',0,[['up','New nodes','Keeper · Herald · swap'],['mix','Unravelling','4-way choice'],['down','Inner Turmoil','removed']]),
+   ('Acolyte of Chayula',0,[['up','New nodes','Keeper · Herald · swap'],['mix','Unravelling','4 choices'],['down','Inner Turmoil','removed']]),
    ('Martial Artist',0,[['down','Fists of Stone crit · AoE','+3→+2% · 32→22%'],['down','Hollow Form','no Power Charges']]),
   ]),
   ('druid','Druid',[
@@ -77,7 +77,7 @@ EN = {
    ('Knight',1,[['q','Honourbound Blade','Valour → Waves of Justice'],['q','Summon Squire','gearable companion'],['q','Bannerlord','5 Standards']]),
   ]),
   ('shadow','Shadow',[
-   ('Assassin',1,[['q','Killstreak','1000-kill milestones'],['q','Lethal Venom','Necrotic Poison'],['q','Stealth kit','Bloodstalker · Mark']]),
+   ('Assassin',1,[['q','Killstreak','milestones to 1000 kills'],['q','Lethal Venom','Necrotic Poison'],['q','Stealth kit','Bloodstalker · Mark']]),
    ('Infiltrator',1,[['q','Heists','Impale · Traps · Runes'],['q','The Grand Heist','item, totem or buff'],['q','Stolen Sight','+20% acc. & evasion']]),
   ]),
  ]}
@@ -87,18 +87,18 @@ ES = {
  'search':'Infografía de las notas del parche 1.0.0 de Path of Exile 2 por clase y ascendencia. Cada cambio es una fila corta con color, verde para buffs, rojo para nerfs y amarillo para mixtos, con el valor antes y después. Estilo de códice del juego con piedra, marcos dorados y un emblema por clase.',
  'h1':'Path of Exile 2 · 1.0: cambios de ascendencias',
  'sub':'Según las <a href="https://pathofexile2.com/community/post/683">notas oficiales del parche 1.0.0</a> (con la actualización del 8 dic.). Pulsa un signo para filtrar.',
- 'global':'Todas las clases','newcls':'Clase nueva','newasc':'Nueva',
+ 'global':'Todas las clases','gcol':{'up':'Buffs','mix':'Mixtos','down':'Nerfs'},'collapse':'Contraer todo','expand':'Expandir todo','newcls':'Clase nueva','newasc':'Nueva',
  'names':{'up':'Buff','down':'Nerf','mix':'Mixto','q':'Nuevo'},
  'foot':'Valores: antes → después. Nombres oficiales del cliente en español; lo nuevo de 1.0 sin traducir sigue en inglés. Se omite Master at Arms: sin detalles publicados.',
  'G':[
-  ['down','Crítico en el árbol','eliminado'],
-  ['down','Notables de cargas máx.','+2→+1'],
-  ['mix','Sangrado / Veneno / Empalamiento en el árbol','eliminados'],
-  ['up','Duración de Veneno','2→4 s'],
-  ['up','Magnitud de Sangrado','15→30%'],
-  ['up','Recuperación y cargas de Frascos','×2–2,5'],
-  ['up','Espacios de viales','3→6'],
-  ['down','Volatilidad','eliminada'],
+  ['down','Prob. de crítico','Eliminada del árbol de pasivas'],
+  ['down','Cargas máximas','Notables del árbol +2 → +1'],
+  ['mix','Sangrado · Veneno · Empalamiento','Fuentes eliminadas del árbol'],
+  ['up','Veneno','Duración base 2 → 4 s'],
+  ['up','Sangrado','Magnitud 15 → 30% del impacto'],
+  ['up','Frascos','Recuperación y cargas ×2–2,5'],
+  ['up','Espacios de viales','Hasta 6 (antes 3)'],
+  ['down','Volatilidad','Eliminada del juego'],
  ],
  'D':[
   ('warrior','Guerrero',[
@@ -164,7 +164,7 @@ EMB = {
 
 TPL = open(os.path.join(os.path.dirname(__file__),'summary_tpl.html'),encoding='utf-8').read()
 def build(L, fn):
-    data = {'names':L['names'],'G':L['G'],'newcls':L['newcls'],'newasc':L['newasc'],
+    data = {'names':L['names'],'G':L['G'],'gcol':L['gcol'],'collapse':L['collapse'],'expand':L['expand'],'newcls':L['newcls'],'newasc':L['newasc'],
             'D':[{'k':k,'c':c,'col':META[k][0],'attr':META[k][2] if L['lang']=='en' else META[k][3],
                   'emb':META[k][1],'isNew':k in('duelist','shadow'),
                   'a':[{'n':n,'isNew':bool(nw),'l':l} for n,nw,l in asc]} for k,c,asc in L['D']],
