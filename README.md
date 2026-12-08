@@ -11,7 +11,16 @@ vendor/poe1/                   vendored upstream filters (NeverSink submodule)
 vendor/poe2/                   (future) PoE 2 upstream resources
 out/poe1/, out/poe2/           generated filters (gitignored)
 src/poe_filter_overlay/        Python package / CLI
+knowledge/poe2/                PoE2 build knowledge base (for the poe2-build-architect agent)
+builds/poe2/guides/            PoE2 build + leveling guides produced by the agent
+.claude/agents, .claude/skills Claude Code agent + skills for PoE2 builds
 ```
+
+### PoE2 build agent
+
+`poe2-build-architect` designs PoE2 builds with full campaign leveling guides, judges patch changes from patch-note
+numbers, and drives Path of Building through the `pob` MCP
+([zediir/poe2-pob-mcp](https://github.com/zediir/poe2-pob-mcp)). Start in `knowledge/poe2/README.md`.
 
 ---
 

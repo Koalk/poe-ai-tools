@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pob": {
+      "command": "${POB_MCP_EXE:-pob-mcp}",
+      "args": []
+    }
+  }
+}
