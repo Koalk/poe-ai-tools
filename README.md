@@ -1,9 +1,24 @@
 # poe-filter-overlay
 
+Tooling and data for Path of Exile 1 and 2. Currently the filter-overlay tool is
+PoE 1 only; PoE 2 has a home but no tooling yet.
+
+## Layout
+
+```
+builds/poe1/, builds/poe2/     per-game build data (YAML)
+vendor/poe1/                   vendored upstream filters (NeverSink submodule)
+vendor/poe2/                   (future) PoE 2 upstream resources
+out/poe1/, out/poe2/           generated filters (gitignored)
+src/poe_filter_overlay/        Python package / CLI
+```
+
+---
+
 Overlays build-specific Path of Exile loot filter rules onto a
 [NeverSink-Filter](https://github.com/NeverSinkDev/NeverSink-Filter) base, without ever
 modifying the vendored copy. Designed to be reusable across builds and leagues: each
-build is a data-only YAML file under `builds/`.
+build is a data-only YAML file under `builds/<game>/`.
 
 ## Why
 
@@ -14,9 +29,9 @@ and without losing the ability to re-diff against a clean upstream copy.
 
 ## How it works
 
-- NeverSink-Filter is vendored as a git submodule at `vendor/neversink-filter/`,
+- NeverSink-Filter is vendored as a git submodule at `vendor/poe1/neversink-filter/`,
   untouched.
-- A build YAML (`builds/<name>.yaml`) declares a list of rules per layer
+- A build YAML (`builds/poe1/<name>.yaml`) declares a list of rules per layer
   (`leveling` / `endgame`). Each rule targets one of NeverSink's numbered sections
   (e.g. `"5304"` for `[5304] Attack Wand Progression`) and provides the raw `Show`/`Hide`
   block text to insert.
@@ -57,8 +72,8 @@ uv sync
 uv run poe-filter-overlay apply \
   --build ed_contagion_occultist_3_29 \
   --strictness regular \
-  --neversink-path vendor/neversink-filter \
-  --output out/ed-contagion-regular.filter
+  --neversink-path vendor/poe1/neversink-filter \
+  --output out/poe1/ed-contagion-regular.filter
 ```
 
 Strictness options: `soft`, `regular`, `semi_strict`, `strict`, `very_strict`,
@@ -71,9 +86,9 @@ release.
 
 ## Workflow for a new league/build
 
-1. `git submodule update --remote vendor/neversink-filter` once NeverSink publishes the
+1. `git submodule update --remote vendor/poe1/neversink-filter` once NeverSink publishes the
    new league's release.
-2. Add a new `builds/<name>.yaml` (or edit an existing one) — no code changes needed.
+2. Add a new `builds/poe1/<name>.yaml` (or edit an existing one) — no code changes needed.
 3. `apply --check` first, review the summary.
 4. `apply` for real, review the diff (`git diff --no-index` between the vendored file
    and the output, or between two runs), then copy the output into your PoE filter

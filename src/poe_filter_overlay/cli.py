@@ -1,8 +1,8 @@
 """CLI: overlay a build's rules onto a NeverSink filter variant.
 
     poe-filter-overlay apply --build ed_contagion_occultist_3_29 \\
-        --strictness regular --neversink-path vendor/neversink-filter \\
-        --output out/my-personalized.filter
+        --strictness regular --neversink-path vendor/poe1/neversink-filter \\
+        --output out/poe1/my-personalized.filter
 
 Add --check to print the summary without writing an output file — useful for
 sanity-checking anchors/rules against a newly-updated NeverSink submodule
@@ -105,10 +105,15 @@ def _resolve_source_path(neversink_path: Path, strictness: str) -> Path:
     return candidate
 
 
+def _resolve_build_path(build: str) -> Path:
+    """Accept an explicit YAML path, or a build name looked up under builds/poe1/."""
+    if build.endswith((".yml", ".yaml")):
+        return Path(build)
+    return Path("builds") / "poe1" / f"{build}.yaml"
+
+
 def apply_command(args: argparse.Namespace) -> int:
-    build_path = Path(args.build) if args.build.endswith((".yml", ".yaml")) else Path(
-        "builds"
-    ) / f"{args.build}.yaml"
+    build_path = _resolve_build_path(args.build)
     if not build_path.is_file():
         raise SystemExit(f"build file not found: {build_path}")
 
@@ -149,7 +154,7 @@ def build_parser() -> argparse.ArgumentParser:
     apply_parser.add_argument(
         "--neversink-path",
         required=True,
-        help="path to the vendored NeverSink-Filter checkout (e.g. vendor/neversink-filter)",
+        help="path to the vendored NeverSink-Filter checkout (e.g. vendor/poe1/neversink-filter)",
     )
     apply_parser.add_argument("--output", help="where to write the personalized filter")
     apply_parser.add_argument(

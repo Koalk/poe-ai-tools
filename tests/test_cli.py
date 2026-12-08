@@ -5,7 +5,7 @@ import pytest
 from poe_filter_overlay.cli import main
 
 REPO_ROOT = Path(__file__).parent.parent
-VENDOR_PATH = REPO_ROOT / "vendor" / "neversink-filter"
+VENDOR_PATH = REPO_ROOT / "vendor" / "poe1" / "neversink-filter"
 
 
 def _vendor_available() -> bool:

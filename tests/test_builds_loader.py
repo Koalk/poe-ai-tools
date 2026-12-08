@@ -5,7 +5,7 @@ import pytest
 from poe_filter_overlay.builds.loader import load_build
 
 REPO_ROOT = Path(__file__).parent.parent
-REAL_BUILD = REPO_ROOT / "builds" / "ed_contagion_occultist_3_29.yaml"
+REAL_BUILD = REPO_ROOT / "builds" / "poe1" / "ed_contagion_occultist_3_29.yaml"
 
 
 def test_loads_real_build_file():

@@ -7,6 +7,7 @@ FIXTURES = Path(__file__).parent / "fixtures"
 VENDOR_REGULAR = (
     Path(__file__).parent.parent
     / "vendor"
+    / "poe1"
     / "neversink-filter"
     / "NeverSink's filter - 1-REGULAR.filter"
 )
