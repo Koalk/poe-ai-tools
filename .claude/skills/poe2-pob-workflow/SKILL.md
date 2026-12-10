@@ -78,12 +78,12 @@ For each stage spec:
 | Ranking | `affix_rank`, `anoint_rank` |
 | Problems | `build_issues` |
 | Import | `build_import` (code, pobb.in, poe.ninja, maxroll, poe2db, XML), `character_import` (needs `account_authorize`) |
-| Export | `build_export` (code → save to `builds/poe2/guides/<slug>/pob.txt`), `build_export_game` |
+| Export | `build_export` (code → save to `builds/poe2/guides/<class>/<ascendancy>/<build-slug>/pob.txt`), `build_export_game` |
 
 ## 4. Outputs
 
 - `build_save` under a clear name (`<Skill> <Ascendancy> <version>`), and only after the user agrees to save.
-- `build_export` code → `builds/poe2/guides/<slug>/pob.txt`. The same code imports into **Solved Exile**
+- `build_export` code → `builds/poe2/guides/<class>/<ascendancy>/<build-slug>/pob.txt`. The same code imports into **Solved Exile**
   (app.solvedexile.com/poe2), which the user also uses. Mention this in the guide header.
 - `build_export_game` → the in-game planner file. Tell the user where it was written.
 

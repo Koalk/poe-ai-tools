@@ -1,7 +1,7 @@
 # Storm Blade Duelist: Charged Slash campaign → bleed sword and board, PoE2 1.0.0 league starter
 
 > **Ascendancy: Master at Arms (D1, updated 2026-12-10).** GGG published its full tree on 2026-12-10
-> ([transcription](../../patch-notes/1.0.0/new-ascendancies.md#duelist--master-at-arms)). It fits the bleed endgame
+> ([transcription](../../../../patch-notes/1.0.0/new-ascendancies.md#duelist--master-at-arms)). It fits the bleed endgame
 > (Blood of the Arena, Vaal Artefacts, Lucky phys, Parry masteries) and gives the campaign Manifold Master from trial 1.
 > **Knight** stays the documented fallback (see [Knight fallback](#knight-fallback)).
 
@@ -86,6 +86,45 @@ How it survives:
 5. **Defensive Styles → Deflect** (4th trial): deflect the next Hit if you haven't Deflected Recently, plus a Frenzy
    Charge `[ascendancy text]`.
 6. 1.0 flasks: life recovery ×2, charge regen ×2.5; up to 6 charm slots (L572).
+
+---
+
+## Boss routine and early-game risks (added 2026-12-10)
+
+Goal: skip boss mechanics. Prime the stun bar, Heavy Stun the boss, then burst it while it can't act. A Heavy Stunned
+enemy can't act and counts as Immobilised for "multiple seconds"; re-stunning is harder for a short time afterwards
+`[poe2db Stun, 2026-12-10]`. Primed thresholds: Normal 40%, Magic 50%, Rare 60%, **Unique and bosses 70%**.
+
+**Routine:** (1) build stun with Charged Slash taps (Shock, Innervate up) → (2) once Primed, **Sand Scour** (Heavy Stuns
+Primed targets, backstep, Blind) → (3) hold Sand Scour into Ready Stance and fire **Earthrend / Charged Slash spin** →
+(4) plain slash spam until the stun ends. Dodge-roll the one big attack, don't learn the fight.
+
+**Why not the Bear Talisman:** the community routine is Maul (Rage) → prime → Boneshatter → normal attacks. Rage is 1%
+more attack damage per Rage, max 30 (Talismans +7–10), decaying 1 per 0.2 s `[poe2db Rage]`. For this build the Talisman
+costs a weapon slot and the swap back to the sword may outlast the 4 s decay pause `[Unknown]`. Rage on a sword is
+also possible without the bear: Rage I/II/III supports and the Bestial Rage passive give Rage on melee hit. Test one
+on the Act 1 boss; don't plan around it. **Fallback if bosses stay slow:** a Druid-style Talisman set is the cheese.
+
+### Early-level risks (Lv 1–15), ranked by how likely they hurt
+
+1. **Priming speed is unproven.** Sand Scour only finishes; something else must fill the bar to 70%. Physical gives 50%
+   more Heavy Stun buildup `[poe2db]` and Charged Slash converts 75% of it to lightning, so it may prime *slower* than a
+   plain physical hit. `[Unknown]` whether buildup counts before or after conversion. Swords also have no stun-focused
+   skill like the mace Boneshatter `[Estimate]`. **Test on the first unique:** count taps to Prime. If it is more than
+   ~8, add the Stun support (numbers not found) or tap Sword Slash (pure physical) to prime, then Sand Scour.
+2. **The plain Charged Slash tap may be weaker than free Sword Slash.** At gem 13 the tap is 144% for 18 mana, while free Sword Slash
+   is 222% at gem 13 `[poe2db]`. Innervate (+25% as extra Lightning while Shocked) and Shock narrow the gap, but at
+   level 1 the plain tap's mana cost and damage are `[Unknown]`. **Fallback:** Sword Slash costs 0 mana; use it whenever
+   mana is short. Don't spend a Lesser Jeweller's on Charged Slash until you've compared the two on a pack.
+3. **Mana.** Charged Slash 18 (spin 34), Sand Scour 54, Earthrend 19 at gem 13 `[poe2db]`; level-1 costs are lower but
+   unknown. Spamming the tap plus Sand Scour on a small pool can run dry. Take mana flask nodes and watch it in Act 1.
+4. **Stance fiddliness at Lv 1–6.** The spin needs a Sand Scour hold. If it feels slow at Lv 1–6, plain taps are the
+   plan (already the case in S1).
+5. **Gem level gates.** Earthrend needs an uncut gem of level 3+, Rending Dash 5+, Seething Metal 4+ (guide tier rule,
+   `VERIFY-1.0`). Until then the boss plan is taps + Sand Scour only.
+
+**Day-1 checks that decide this** (add results here): taps to Prime a unique, whether Sword Slash primes faster, mana
+over a pack, Charged Slash level-1 damage vs Sword Slash, and whether a Rage I support is worth the slot.
 
 ---
 
@@ -174,7 +213,7 @@ ailment answer.
 you have no Ward/ES, so the 1.0 Ward→Honour change (L571) doesn't affect you, and **Rattlecage drops an Uncut Spirit
 Gem on first kill** (L1644). If you lose too much Honour, skip it and do the Trial of Chaos in Act 3 instead.
 **Ascendancy points 1–2: small node 2 → Manifold Master.** Every Master at Arms node costs 1 point (tree graph in
-the [transcription](../../patch-notes/1.0.0/new-ascendancies.md#duelist--master-at-arms)). Manifold Master works
+the [transcription](../../../../patch-notes/1.0.0/new-ascendancies.md#duelist--master-at-arms)). Manifold Master works
 immediately:
 - **Weapon Mastery: Ruin** on the set you fight with (Strikes deal Splash Damage; also +1 Glory on kill and Warcries
   Empower an additional Attack). If the second set gets its own mastery, take **Pinpoint** (20% increased Cooldown

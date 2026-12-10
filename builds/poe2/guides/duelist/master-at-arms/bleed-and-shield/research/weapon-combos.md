@@ -64,7 +64,7 @@ https://www.rpgstash.com/blog/path-of-exile-2-boneshatter-titan-build-guide . No
 
 ## Analysis (rewritten 2026-12-10 after the user's correction on weapon sets)
 
-**Weapon set rules used here** (from the user; see [mechanics.md §3](../../../../../knowledge/poe2/mechanics.md)):
+**Weapon set rules used here** (from the user; see [mechanics.md §3](../../../../../../../knowledge/poe2/mechanics.md)):
 - Plan with **two sets**. Ignore Manifold Master's "additional Weapon Set" until it's confirmed in game.
 - The same weapon *can* be used in both sets (right-click the set button). That's for when set 2 only exists for its
   weapon set points. Here the two sets hold different weapons on purpose.

@@ -34,7 +34,7 @@ When this stamp is older than the current patch, run the **KB refresh checklist*
 
 ## Where finished builds go
 
-`builds/poe2/guides/<build-slug>/`:
+`builds/poe2/guides/<class>/<ascendancy>/<build-slug>/` (lowercase kebab-case, e.g. `duelist/master-at-arms/bleed-and-shield`):
 - `guide.md`: the human-readable guide, following [templates/build-guide.md](templates/build-guide.md)
 - `pob.txt`: the PoB export code (it also imports into Solved Exile)
 - `theorycraft.md`: optional, for patch-day viability notes with the calculator output

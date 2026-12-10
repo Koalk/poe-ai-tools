@@ -1,7 +1,7 @@
 # Master at Arms (Duelist) - community research, 2026-12-08
 
 > **SUPERSEDED 2026-12-10:** GGG posted the full tree in an official news post (5 images). Full transcription in
-> [patch-notes/1.0.0/new-ascendancies.md](../../../patch-notes/1.0.0/new-ascendancies.md#duelist--master-at-arms).
+> [patch-notes/1.0.0/new-ascendancies.md](../../../../../patch-notes/1.0.0/new-ascendancies.md#duelist--master-at-arms).
 > The "third weapon slot" rumour was right: Manifold Master grants an additional Weapon Set. Everything below is
 > the 2026-12-08 state and kept for history only.
 

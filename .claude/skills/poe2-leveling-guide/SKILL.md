@@ -5,7 +5,7 @@ description: Produce a complete PoE2 build guide that walks the player from leve
 
 # PoE2 Leveling Build Guide
 
-Deliverable: `builds/poe2/guides/<slug>/guide.md` (from `knowledge/poe2/templates/build-guide.md`), plus `pob.txt`,
+Deliverable: `builds/poe2/guides/<class>/<ascendancy>/<build-slug>/guide.md` (from `knowledge/poe2/templates/build-guide.md`), plus `pob.txt`,
 plus the in-game Build Planner export if PoB supports the patch.
 
 ## Inputs to settle first (ask only for what you can't infer)

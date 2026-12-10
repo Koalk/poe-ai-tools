@@ -61,7 +61,7 @@ ascendancy trials, early maps) is concrete, safe and efficient. A late-game snap
 
 ## Deliverables
 
-- Builds → `builds/poe2/guides/<slug>/guide.md` (template: `knowledge/poe2/templates/build-guide.md`), `pob.txt`
+- Builds → `builds/poe2/guides/<class>/<ascendancy>/<build-slug>/guide.md` (template: `knowledge/poe2/templates/build-guide.md`), `pob.txt`
   (also imports into Solved Exile), optional `theorycraft.md`, optional in-game `.build`.
 - Theorycraft-only questions → answer inline with the verdict table; offer to save it as `theorycraft.md`.
 - End every task with: what you made (paths), the verdict / key numbers, what is unverified, and what to re-check after
