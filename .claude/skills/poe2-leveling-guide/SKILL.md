@@ -28,6 +28,8 @@ plus the in-game Build Planner export if PoB supports the patch.
    - Assign supports without duplicates, limited to what the uncut gem tiers allow at each stage.
    - Plan the Spirit use at 30 / 60 / 100 (check the `VERIFY-1.0` locations in campaign.md).
    - Choose the first trial (Sekhemas vs Chaos) and the ascendancy node at each 2-point step.
+   - Plan **both weapon sets** per stage (playbook §3b, mechanics §3): what each set holds, which skills are pinned
+     to which set, where the weapon set passive points go, and the Spirit on each set.
    - Pick each permanent campaign choice (Venom Crypts, Halls of the Dead, etc.) with a reason.
 5. **Build it in PoB** (follow the `poe2-pob-workflow` skill): one tree spec per stage, labelled skill groups, item sets,
    verification loop per stage, real numbers in the guide. If PoB doesn't support the patch, build what's possible on
@@ -47,6 +49,8 @@ plus the in-game Build Planner export if PoB supports the patch.
 - [ ] A new player could follow S0→S5 without opening another guide.
 - [ ] No stage asks for gear, gems or Spirit the character can't plausibly have by then.
 - [ ] No duplicate supports across simultaneously used skills.
+- [ ] Every stage states Set 1 / Set 2 contents, skill bindings and weapon set point allocation. No keystones or jewel
+      sockets on weapon set points. Spirit is checked on both sets.
 - [ ] Attribute requirements are met at every stage (PoB `build_issues`).
 - [ ] Res/life targets are stated per stage and reachable.
 - [ ] HC/SSF variants are noted where relevant (e.g. no trade-dependent uniques for SSF).

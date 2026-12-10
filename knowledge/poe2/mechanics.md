@@ -35,13 +35,76 @@ Patch-note line numbers refer to `builds/poe2/patch-notes/1.0.0/patch-notes-full
 - **[1.0]** Embrace the Night keystone: **You have no Spirit**, with Nightguard as a life buffer instead (line 867).
 - **[1.0]** Bind Spectre Spirit cost reduced by up to 35% for weaker monsters (line 1015).
 
-## 3. Weapon sets and passive points
+## 3. Weapon sets (a.k.a. weapon swap) and weapon set passive points
 
-- Two weapon sets. Some passive points are **Weapon Set passive points** that can be allocated per weapon set
-  (campaign quest rewards give these).
-- Builds commonly use weapon swap for a second skill set (e.g. a bow set plus a spear set, or a curse/utility set).
-- **[1.0]** Spells cast by "Idle Hands" style uniques use the first valid weapon set (line 275), so weapon-set specifics
-  matter for some uniques.
+Source: poe2wiki "Weapon set" (read 2026-12-10, version history up to 0.5.5), 1.0 patch notes and the Master at Arms
+transcription. Weapon sets are one of PoE2's biggest build levers. **Every guide must say what each set is for.**
+
+### 3.1 How swapping works
+
+- A character has **two weapon sets** (main hand + off hand each), and both are equipped all the time. You swap
+  manually with the keybind (default **X**) or in the inventory. **Swapping is instant** (since 0.3.0).
+- **Skills are bound to weapon sets.** By default a skill uses the active set if it can, and **automatically swaps** to
+  the other set if it needs that set's weapon. In the skill's info panel you can pin each skill to Set 1, Set 2 or both.
+  Pressing a skill pinned to the other set swaps weapons (and the passive tree, see 3.2) and then uses it. This is how
+  builds run e.g. a bow skill on Set 1 and a spear skill on Set 2 from one skill bar.
+- Some skills (e.g. **Blink**) must be assigned to **all** weapon sets to be usable.
+- **The same weapon can be used in both sets**: right-click the weapon set button in the Equipment panel (on
+  controller, hold Y/triangle). Use this when the second set exists only for its **weapon set passive points** (3.2).
+- **[1.0] Master at Arms, Manifold Master notable**: gain an **additional (third) weapon set**, 1 free Weapon Mastery per
+  set, and **6 regular passive points become weapon set points** (new-ascendancies.md line ~113). The wiki says
+  "6 additional", but the official text is a conversion, not extra points.
+
+### 3.2 Weapon set passive skill points
+
+- Weapon set points are **not extra points.** They are regular passive points *converted* so they can be allocated
+  **differently on each set**. Each set has its own version of those nodes, and the tree switches with the weapon.
+- **Sources (0.5): campaign rewards** (Book of Specialisation and similar: Crowbell, Una's Lute, Kabala, Tradition's
+  Toll, Silverfist, Aggorat heart, Dark Mists, Hinekora, plus 4 former-Interlude rewards). That's **24 points**,
+  i.e. the "+2 passive points" quest rewards in campaign.md are the weapon set points. Each set can use up to all 24.
+  Olroth's Boon (rare 10-rune Verisium remnant) gives +1. `VERIFY-1.0`: the 4 Interlude rewards moved in 1.0.
+- **Restrictions:** **keystones and jewel sockets cannot be weapon-set specific.** Jewels in weapon-set-allocated
+  sockets are not possible. Put keystones and jewel sockets in the shared part of the tree.
+- Reallocating a weapon set point as a regular point requires unspeccing the same number of weapon set points.
+- The wiki also claims the Witch Hunter notable "Weapon Master" converts up to 100 regular points to weapon set points
+  (verify on the 1.0 tree; the wiki text is garbled).
+
+### 3.3 What recalculates on swap
+
+| Thing | On swap |
+|---|---|
+| Character stats (life, res, damage mods...) | Recalculated **instantly** for the new set (weapons + that set's passives) |
+| Life / ES / Runic Ward | If above the new max, capped immediately. If below, unchanged |
+| Mana | If above the new max, **decays rapidly** to the new max |
+| **Spirit** | Recalculated instantly. Persistent skills that no longer fit are **disabled**; they come back when Spirit allows |
+| Skill modifiers (damage, duration, cooldown...) | **Snapshotted when the skill is used.** A buff cast on Set 2 keeps Set 2's duration after you swap back |
+
+Implications:
+- **Spirit can differ per set** (sceptres give Spirit, weapon-set passives, persistent skills bound to one set). A setup
+  that reserves on Set 2 using a sceptre's Spirit **turns off** when you swap to Set 1. Check Spirit on **both** sets.
+- **Buff/duration snapshot trick**: cast a buff or debuff skill from a set specced for duration/effect, then fight on
+  the damage set (wiki example: Mana Tempest + Arcane Surge on Set 2 with +50% duration keeps 15s on Set 1).
+- Swapping away from a set with more life can't hurt you; swapping back doesn't refill. Avoid builds that swap to a
+  lower-max set mid-fight unless planned.
+- **[0.5.5 fixes]**: auras/supports from the inactive set no longer apply; alternate-set skills can no longer be used
+  without the swap; unique-granted skills need that unique in the active set. Old "free" weapon-swap tricks from
+  before 0.5.5 are gone.
+- **[1.0]** Fixed: companions from skills bound to one set sometimes didn't spawn (line 1787). Fixed: weapon swapping
+  could slow Time of Need's timer (line 1786).
+- **[1.0]** Idle Hands puppets cast spells from your **first valid weapon set** (line 275).
+
+### 3.4 Common build patterns
+
+| Pattern | Set 1 | Set 2 | Weapon set points |
+|---|---|---|---|
+| Two weapon types | main skill weapon (e.g. bow) | second skill weapon (e.g. spear, mace) | each set's weapon nodes and damage type |
+| Damage vs utility | damage weapon | sceptre / focus for Spirit, curses, buffs, banners | Set 2: duration, curse, aura effect |
+| Clear vs single target | clear skill weapon | boss skill weapon | specialise each set |
+| Same weapon, two trees | same weapon (right-click "both sets") | same weapon | e.g. Set 1 offence nodes for mapping, Set 2 defence nodes; or per-skill damage nodes |
+| Leveling | main weapon | the off-type weapon you found, or a Spirit sceptre | early campaign: usually both sets identical, then split |
+
+### 3.5 Other tree notes
+
 - **[1.0]** Jewel sockets moved off the travel paths: 63 total, behind notables. A free respec is granted at launch.
 
 ## 4. Damage calculation (for theorycrafting)

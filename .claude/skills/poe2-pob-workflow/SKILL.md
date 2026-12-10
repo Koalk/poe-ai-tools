@@ -31,6 +31,28 @@ One PoB build per guide, with:
   leveling items: rares with 2–4 plausible mods, not perfect ones.
 - **Build notes** (`build_notes`): a short summary and a link to the guide file.
 
+### Weapon sets in PoB (read mechanics.md §3 first)
+
+PoB models weapon sets fully, but **the `pob` MCP tools can't set them yet** (checked 2026-12-10):
+`tree_allocate` has no weapon-set argument, so nodes go into the shared tree, and `skill_group_add/edit` can't pin a
+skill to a set. `build_export_game` does export weapon-set nodes that already exist in the build.
+
+How PoB stores them, for an XML edit plus `build_import` (or for telling the user what to click):
+- **Passive nodes**: in a `<Spec>`, `<WeaponSet1 nodes="id,id,..."/>` and `<WeaponSet2 nodes="..."/>` list the nodes
+  allocated per set (the node ids must also be allocated in the spec). In PoB's UI, allocate weapon set nodes with the
+  tree's weapon set selector.
+- **Skill groups**: `<Skill ... set1="true" set2="false">` pins a group to Set 1 (both true = both sets). UI: the
+  "Set 1 / Set 2" checkboxes in the skill group panel.
+- **Item sets**: `<ItemSet ... useSecondWeaponSet="true|false">` picks the active set. Slots `Weapon 1`/`Weapon 2` are
+  Set 1 and `Weapon 1 Swap`/`Weapon 2 Swap` are Set 2.
+- PoB calculates each skill with its set's weapon and passives (`usingSkillSet`) and reports `WeaponSetPassivePoints`.
+  Check `stats_get` with **each** set active (Spirit, life, res differ per set).
+
+Workflow: allocate shared nodes through the MCP tools. Then either (a) `build_export` the XML, add the
+`WeaponSet1/2` and `set1/set2` attributes, and `build_import` it back (`snapshot_create` first, then verify with
+`tree_get`/`skills_list`), or (b) give the user a short click list. Say which you did. If you can't set them, write the
+weapon-set plan in the guide anyway and mark the PoB numbers as "shared-tree approximation".
+
 `build_export_game` turns a build with **one tree per act** into a single in-game Build Planner levelling guide with
 level ranges, so the user can follow it inside PoE2. Keep spec names in act order for this.
 

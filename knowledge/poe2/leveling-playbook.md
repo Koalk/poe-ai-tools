@@ -46,6 +46,21 @@ and a PoB spec for it), **Gear** (bases, key mods, uniques worth using, vendor t
 - Spirit: 30 at Act 1 (Freythorn) is the first reservation window. Plan exactly what goes into it (e.g. a herald, a
   minion, a companion, a buff) and what the next 30 at the Bog Witch adds.
 
+## 3b. Weapon set plan (required in every guide)
+
+Weapon swap is free power while leveling, so plan it on purpose (mechanics.md §3):
+- **When to split the sets**: early on, both sets usually hold the same weapon (right-click the set button: "use in
+  both sets"). Split when the build has a second skill that needs another weapon type, a Spirit sceptre, or enough
+  weapon set points (after ~Act 2) to make two specialised trees worth it.
+- **Skill bindings**: for each stage, list which skills are pinned to Set 1, Set 2 or both. Skills on the other set
+  auto-swap when pressed. Blink-type skills need both sets.
+- **Spirit per set**: check reservations on **both** sets. A herald or minion that relies on Set 2's sceptre turns off
+  on Set 1.
+- **Snapshot tricks**: cast buffs/curses/banners from the set specced for duration or effect, then fight on the damage
+  set.
+- **Leveling weapons**: tell the player to keep the second weapon type upgraded too (vendor checks), or to put the same
+  weapon in both sets if Set 2 is only a passive variant.
+
 ## 4. Gear & crafting while leveling
 
 - **Weapon** is the main damage source for attacks. Tell the user to check vendors every town visit for a higher-damage
@@ -67,7 +82,9 @@ and a PoB spec for it), **Gear** (bases, key mods, uniques worth using, vendor t
 - Order the allocation: **damage first in Act 1, then life/defence**, but never go past Act 2 with fewer life nodes
   than the level × ~0.1 rule of thumb (very rough; check the EHP numbers in PoB).
 - Pick up **attributes** needed for gem/gear requirements before you need them. Name the attribute nodes.
-- **Weapon set points**: say which nodes go on weapon set 1 vs 2.
+- **Weapon set points** (mechanics.md §3): the "+2 passive points" quest rewards are weapon set points. Never leave
+  them as "just more points". For each stage, say what Set 1 and Set 2 are for, and which weapon set nodes go on each.
+  Keystones and jewel sockets must be in the shared tree.
 - Respecs cost gold. List the **respec points** where nodes get swapped, and how many refunds each needs.
 
 ## 6. Safety checks per stage

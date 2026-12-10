@@ -27,6 +27,10 @@ them to Varric) and 70+ points of interest. This is optional XP and loot; a guid
 
 ## 2. Permanent rewards (0.5 baseline; `VERIFY-1.0` on all)
 
+Every "+2 passive points" quest reward below is a **weapon set passive point** reward (Book of Specialisation and
+similar). These are regular points that can also be allocated per weapon set (mechanics.md §3.2), so the 24 campaign
+points are the weapon set point pool.
+
 Totals in 0.5: **24 passive points, 100 Spirit, +10% all ele res, +20 life, +5% max life, +5% max mana**, plus choices.
 
 ### Act 1

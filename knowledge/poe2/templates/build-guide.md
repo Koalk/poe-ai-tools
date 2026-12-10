@@ -29,11 +29,15 @@ How the build makes damage (main multipliers) and how it survives (layers). Use 
 
 ### Stage S1: Act 1 (→ Lv ~15)
 **Skills**
-| Slot | Gem | Supports (priority order) | Notes |
-|---|---|---|---|
+| Slot | Gem | Supports (priority order) | Weapon set (1 / 2 / both) | Notes |
+|---|---|---|---|---|
+
+**Weapon sets:** Set 1 = ___ · Set 2 = ___ (or "same weapon in both sets") · Spirit on Set 1 ___ / Set 2 ___
 
 **Passive tree** (PoB spec "S1 Act 1"): allocation order
 1. ...
+
+**Weapon set points** (from quest rewards so far: __): Set 1 → ___ · Set 2 → ___
 
 **Gear priorities:** ...
 **Spirit (30 from Freythorn):** ...
@@ -53,8 +57,9 @@ How the build makes damage (main multipliers) and how it survives (layers). Use 
 ---
 
 ## Final build
-### Skills & supports
-### Passive tree (PoB spec "Final") and key notables
+### Skills & supports (with weapon set per skill)
+### Weapon sets: what each set holds, why, and its Spirit
+### Passive tree (PoB spec "Final") and key notables, plus the weapon set nodes per set
 ### Gear: by slot, with required mods, nice-to-have mods, uniques
 ### Ascendancy order
 ### Stats snapshot [PoB]: DPS, life/ES, res, EHP, Spirit
