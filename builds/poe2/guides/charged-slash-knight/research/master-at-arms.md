@@ -1,6 +1,11 @@
 # Master at Arms (Duelist) - community research, 2026-12-08
 
-Bottom line: NO node names, numbers, layout or weapon requirements have been published by any source I could reach. Nothing from creator previews was found. Do not plan around any Master at Arms mechanic.
+> **SUPERSEDED 2026-12-10:** GGG posted the full tree in an official news post (5 images). Full transcription in
+> [patch-notes/1.0.0/new-ascendancies.md](../../../patch-notes/1.0.0/new-ascendancies.md#duelist--master-at-arms).
+> The "third weapon slot" rumour was right: Manifold Master grants an additional Weapon Set. Everything below is
+> the 2026-12-08 state and kept for history only.
+
+Old bottom line (2026-12-08): NO node names, numbers, layout or weapon requirements have been published by any source I could reach. Nothing from creator previews was found. Do not plan around any Master at Arms mechanic.
 
 ## Facts (tagged)
 

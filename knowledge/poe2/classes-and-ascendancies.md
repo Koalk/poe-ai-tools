@@ -15,7 +15,7 @@ verdict page is in `builds/poe2/patch-notes/1.0.0/summary.html` (its data is in 
 | Sorceress | Elemental spells, staves | Stormweaver · Chronomancer · Disciple of Varashta | Stormweaver unchanged; Chronomancer bug fix only |
 | Monk | Quarterstaves, martial | Invoker · Acolyte of Chayula · **Martial Artist** | Chayula: new nodes (Shared Teachings, Herald of the Dreamer), chaos contributes to freeze/ignite/shock |
 | Druid | Talismans, shapeshifting, primal | Oracle · Shaman | Oracle changed; Shaman unchanged |
-| **Duelist (new)** | Swords (1H/2H), Glory/Valour, blocks | **Knight** · **Master at Arms** | Knight transcribed; **Master at Arms: no details published** |
+| **Duelist (new)** | Swords (1H/2H), Glory/Valour, blocks | **Knight** · **Master at Arms** | Knight and Master at Arms transcribed (Master at Arms: 2026-12-10 news post) |
 | **Shadow (new)** | Daggers, traps, darkness | **Assassin** · **Infiltrator** | Both transcribed |
 
 ## Start positions

@@ -8,8 +8,8 @@ Source: <https://pathofexile2.com/community/post/683> — fetched 2026-12-08, in
 | File | What it is |
 |---|---|
 | [patch-notes-full.md](patch-notes-full.md) | Full patch-note text, cleaned to Markdown (one bullet per change, nesting preserved). |
-| [new-ascendancies.md](new-ascendancies.md) | **Image-only content** transcribed to text: Knight (Duelist), Assassin and Infiltrator (Shadow). Every node, granted skill tooltip and keyword box. |
-| [images/](images/) | The 6 original ascendancy-tree images (re-encoded to JPG, full 3840×2160). |
+| [new-ascendancies.md](new-ascendancies.md) | **Image-only content** transcribed to text: Knight and Master at Arms (Duelist), Assassin and Infiltrator (Shadow). Every node, granted skill tooltip and keyword box. |
+| [images/](images/) | The 11 original ascendancy-tree images (re-encoded to JPG, full 3840×2160). |
 | [summary.html](summary.html) | One-page per-ascendancy buff/nerf summary, English. Published: <https://claude.ai/artifact/KjSRzxQhtr1m7qnMrmUw53> |
 | [summary.es.html](summary.es.html) | Same summary in Spanish, using the official in-game Spanish names (from poe2db `/sp/`). Names new in 1.0 stay in English until they are localized. Published: <https://claude.ai/artifact/TqQBnJLGEDBsFF6rYpzP2R> |
 | [_src/](_src/) | Generator for both summaries: verdict data in `build_summary.py`, layout in `summary_tpl.html`. Run `uv run python _src/build_summary.py .` from this folder. |
@@ -32,7 +32,7 @@ Source: <https://pathofexile2.com/community/post/683> — fetched 2026-12-08, in
 | Sorceress | Stormweaver (no changes) · Chronomancer (bug fix only) · Disciple of Varashta |
 | Monk | Invoker · Acolyte of Chayula · Martial Artist |
 | Druid | Oracle · Shaman (no changes) |
-| **Duelist (new)** | **Knight** (→ new-ascendancies.md) · **Master at Arms** (no details published) |
+| **Duelist (new)** | **Knight** · **Master at Arms** (→ new-ascendancies.md; Master at Arms from the 2026-12-10 news post) |
 | **Shadow (new)** | **Assassin** · **Infiltrator** (→ new-ascendancies.md) |
 
 ## Global mechanics that change build math (high-signal list)

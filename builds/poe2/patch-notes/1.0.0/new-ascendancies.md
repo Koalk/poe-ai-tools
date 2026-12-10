@@ -5,7 +5,139 @@ transcription of those images (originals in [images/](images/)). Values marked `
 quality-scaling values exactly as shown in the tooltips. Skill gem levels shown are as in the preview
 (level 15 / 18 tooltips, "Requires Level 64/78").
 
-The **Master at Arms** (Duelist) was announced but **no node details were published** in the notes.
+The **Master at Arms** (Duelist) was not in the patch-note images; it was revealed in an official news post on
+2026-12-10 (images `web.poecdn.com/public/news/2026-12-10/Master1-5.png`, saved as `images/MasterAtArms1-5.jpg`,
+linked from poe2db). Transcription in the next section.
+
+---
+
+## Duelist — Master at Arms
+
+Source: `images/MasterAtArms1.jpg` … `MasterAtArms5.jpg` (official, 2026-12-10). Node costs and paths are not
+labelled; the tree layout below comes from reading the images.
+
+**Graph** (read from the images by the user, 2026-12-10). Each node costs 1 point and the start is free:
+
+```
+Start ─┬─ Lessons in War ─┬─ Deadly Current / Myriad Flurry / Forged in Pain      (lightning / cold / fire)
+       │                  ├─ Lightning Strikes / Avalanche / Heat Mirage
+       │                  ├─ The Storm Lord / One with Winter / From the Ashes
+       │                  └─ Tsoatha's Blessing / Mountain's Favour / Molten Offering
+       ├─ small 1 ── Formative Years ─┬─ small 3 ── Traditions of Combat
+       │                              └─ small 4 ── Defensive Styles
+       └─ small 2 ── Manifold Master (→ Weapon Masteries, free)
+```
+
+Cumulative costs: Manifold Master 2 · Formative Years 2 · Traditions or Defensive Styles 4 · whole centre 6 ·
+Manifold + whole centre = **8 (all points)** · Lessons in War 1 + 1 per row notable.
+
+### Lessons in War (notable, multi-choice)
+- Select a Skill learned from your time with a Warband. Enables a set of passives associated with the selected Skill.
+  1. Grants Skill: **Forge of the Molten One**
+  2. Grants Skill: **Tempest of the Snowy Peaks**
+  3. Grants Skill: **Conduit of the Stormy Seas**
+
+All three are Attacks · Lv 15 · Cooldown 6.00s · Requires Level 64 · **Requires any non-Talisman Melee Martial
+Weapon** · "Cannot Attack with thrown weapon until recalled" · reusing the skill recalls the weapon.
+
+**Forge of the Molten One** (Trigger, AoE, Fire, Duration; Cost 66 Mana; sub-skills Flare, Eruption)
+- Superheat your weapon and hurl it at the target location, encapsulating it in a molten sphere. Standing near the
+  sphere periodically grants you Redblade-Forged, which is Consumed by your Strikes to unleash a fiery flare. Slams
+  that hit the sphere cause an eruption of lava.
+- Molten Sphere has 6 base Durability; Slams reduce Sphere Durability by 1
+- Gain Redblade-Forged every 0.6 seconds while within 3 metres of your Molten Sphere
+- Redblade-Forged causes Strikes to Trigger a Flare
+- Molten Sphere duration is 10 seconds
+- Quality: Molten Sphere has +0(0-4) base Durability
+- Notables: **Forged in Pain** (Molten Eruptions grant Redblade-Forged on Hit) · **Heat Mirage** (Consuming
+  Redblade-Forged causes a Forged Mirage to Echo the Strike) · **From the Ashes** (Ignites you inflict spread to other
+  Enemies that stay within 1.5 metres for 0.5 seconds) · **Molten Offering** (Gain added Fire Attack damage equal to
+  30% of thrown weapon's Fire damage)
+
+**Tempest of the Snowy Peaks** (Trigger, Melee, AoE, Cold, Duration; sub-skill Ice Burst)
+- Coat your weapon in frost and hurl it at the target location, enveloping it in an icy Tempest. Projectiles that
+  touch the Tempest are copied and Trigger a burst of ice at the end of their flight. Slamming the Tempest Triggers
+  bursts of ice under nearby enemies.
+- Tempest has 10 base Durability; Slams reduce it by 2; Projectiles reduce it by 1
+- Icy Slam targets enemies within radius of 4 metres; Tempest duration is 10 seconds
+- Quality: Copied Projectiles gain added Cold damage equal to 0(0-10)% of thrown weapon's damage
+- Notables: **Myriad Flurry** (Create 3 Tempests with 40% less Durability; Tempests no longer copy Projectiles) ·
+  **Avalanche** (Tempests destroyed by Projectiles Trigger Icy Slam under enemies within their radius) · **One with
+  Winter** (Freeze you inflict can be Consumed +1 times before being removed) · **Mountain's Favour** (Gain added
+  Cold Attack damage equal to 30% of thrown weapon's Cold damage)
+
+**Conduit of the Stormy Seas** (Trigger, Melee, Projectile, AoE, Lightning, Duration, Chaining; sub-skills Living
+Conduit, Living Bolt, Brinerot Arc)
+- Charge your weapon and hurl it at the target location, creating an electrified Conduit. Striking the Conduit
+  Triggers Living Conduits to emerge and fire lightning bolts at enemies. Projectiles that pass through the Conduit
+  cause it to Trigger deadly Brinerot Arcs.
+- Conduit can Trigger Brinerot Arc once every 0.15 seconds; Conduit base Durability is 10
+- Quality: Conduit base Durability is 0(0-4)
+- Notables: **Deadly Current** (Brinerot Arcs Chain an additional time; Create an additional Conduit) · **Lightning
+  Strikes** (Strike Skills you use within the Conduit's radius also cause it to Trigger Brinerot Arc) · **The Storm
+  Lord** (Lightning Damage from Hits does not contribute to Shock Chance; Lightning damage from Hits Contributes to
+  Electrocution Buildup; Targets you Electrocute are Shocked) · **Tsoatha's Blessing** (Gain added Lightning Attack
+  damage equal to 30% of thrown weapon's Lightning damage)
+
+### Traditions of Combat (notable, multi-choice)
+- Choose a culture from which to learn and unlock passive benefits
+  - **Vaal Artefacts:** 10% chance to Aggravate Bleeding on targets you Hit with Attacks · Weapons have 30% reduced
+    Attribute Requirements · Life Leech recovers based on your Fire damage as well as Physical damage
+  - **Maraketh Artefacts:** Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes · Hits from
+    your Sand Disks inflict 1 Wind Blade · 15% increased Strength
+  - **Karui Artefacts:** +200 to maximum Life · Attacks gain added Physical damage equal to 15% of their Life Cost ·
+    Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds
+
+### Defensive Styles (notable, multi-choice)
+1. Prevent 0.5% of Life Loss from Hits per Rage up to 50%, then lose that much Life over 4 seconds; 30% less effect
+   of Rage
+2. Life Leech can Overflow maximum Life; 80% less amount of Life Leeched while on Full Life
+3. Deflect the next Hit you take if you haven't Deflected Recently; Deflecting grants a Frenzy Charge if you haven't
+   Deflected Recently
+
+### Formative Years (notable, multi-choice)
+- Select a clever trick learned in your youth
+  1. **Blades of the Blackguard** (Attack; Trigger, Melee, Sustained, Duration; Lv 13; Cost 0; Cooldown 0.50s (5
+     uses); Attack Damage 66%; Requires Level 52; any Martial Weapon or Unarmed): Your Slams Trigger Blades to erupt
+     at their target location. Blades can be charged with Chaining Lightning beams, firing their own periodic Chain
+     Lightning. A Blade Eruption per 2.5 m² of Slam area, up to 5 Blades; eruption radius 1 m; Blade duration 8s;
+     Blades charge for 4s when Hit by Lightning beams; limit 10 active Blades. Quality: +0(0-0.4) m eruption radius.
+  2. **Blood of the Arena** (Buff; Persistent, Physical; Lv 15; Requires Level 64): Your Physical Hits cause Blood
+     Loss, and Leech Life based on the target's Blood Loss. 20% of Physical damage dealt by your Hits causes Blood
+     Loss · 32% of Blood Loss on enemies Leeched as Life on Killing Blow · 18% of Blood Loss Consumed is Leeched as
+     Life. Quality: 0(0-5)% of Physical damage dealt by your Hits causes Blood Loss.
+  3. **Sand of the Dunes** (Attack; Trigger, AoE, Sustained, Duration; Lv 15; Attack Damage 47%; Requires Level 64):
+     Trigger a Sand Disk when you Heavy Stun a target. Cannot Stun enemies · Disks gain up to 150% more area of effect
+     over their base duration · Disks Hit every 0.15s · Disk duration 1.4s. Quality: +0(0-0.4)s Disk duration.
+
+### Manifold Master (notable)
+- Gain an additional Weapon Set
+- Select 1 free Weapon Mastery for each Weapon Set
+- Weapons have 20% reduced Attribute Requirements
+- 6 Passive Skill Points become Weapon Set Skill Points
+
+Weapon Masteries (each "This Passive Skill is free to allocate"):
+- **Pinpoint:** 20% more Ignite duration · 20% increased Cooldown Recovery Rate · 20% less Movement Speed Penalty
+  from using Skills while moving
+- **Ruin:** Strikes deal Splash Damage · Generate 1 Glory when you kill an enemy · Warcries Empower an additional Attack
+- **Conviction:** 20% of Blood Loss on enemies Leeched as Life on Killing Blow · Physical Damage with Hits is Lucky ·
+  Final Strikes can be performed twice in succession
+- **Malice:** Hits with Empowered Attacks Impale · Ambushing Hits inflict Corrupted Blood equal to 30% of Damage · +5
+  to Maximum Darkness
+- **Consideration:** +15% to Block chance · 10% increased Spirit · Fissures Branch an additional time
+- **Bombardment:** Repeatable Attacks have 20% chance to Repeat an additional time · Projectiles have 50% additional
+  chance to Chain · Targets can be affected by +1 of your Poisons at the same time
+- **Determination:** Intimidate enemies in your Presence on kill · Parried Debuff lasts for an additional +1 second ·
+  Your Strikes are Vampirically Boosted once every 6 seconds
+
+**Blood Loss** ([poe2db](https://poe2db.tw/us/Blood_Loss)): "All Physical damage over time taken by a target
+(including Bleeding) is accumulated as Blood Loss." It is a running total that payoffs read, not a damage-dealing
+debuff. Blood of the Arena adds hit damage to that total but does **not** apply Bleeding. Payoffs: Herald of Blood
+(explosion partly based on accumulated Blood Loss), Blood Hunt, Bloodhound's Mark, Herald of the Royal Queen
+(Atziri's Acuity), Hiltless.
+
+Open: whether the multi-choice picks (Lessons in War, Traditions, Defensive Styles, Formative Years, masteries) can
+be changed after allocation, and at what cost; whether thrown-weapon skills need the weapon in a spare set.
 
 ---
 
