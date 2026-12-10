@@ -73,7 +73,7 @@ How it deals damage:
 5. **Innervate** (L1326): 25% of damage gained as extra Lightning for 5s after you Shock. The plain slash keeps it up.
 6. **Master at Arms, Manifold Master**: a free Weapon Mastery per weapon set. **Ruin** = "Strikes deal Splash
    Damage" (Charged Slash, Sand Scour and Engage are Strikes) `[ascendancy text]`. It also gives 20% reduced attribute
-   requirements, which eases the equal Str/Dex sword gem requirements.
+   requirements on **weapons** (not gems: the 86/86 Str/Dex at gem 20 still comes from the tree and gear).
 7. **Lightning Exposure** (support, T4): Exposure is now −30% res (L570, was −20%).
 
 How it survives:
@@ -470,8 +470,11 @@ Consideration mastery (10% increased Spirit) is an option if Spirit is short. Ch
   "Charges Buried Blades".
 - **Budget boss loop (MMOEXP):** one rare 2H sword with Earthrend → Blade Plunge. A possible Act 3+ boss button if
   Seething Metal turns out weak.
-- **Armour Breaker (mace)**: the only reliable armour break left in 1.0 (flat break from gem level; Fully Broken =
-  +25% phys taken for 15 s). Only worth a slot if Manifold Master's extra weapon set turns out to be real.
+- **Shattering Parry** (new support, L1196): "Break 50 Armour on applying the Parried Debuff" at level 1, copies the
+  gem's level. Socketed in Parry it gives the Set 1 loop armour break (Fully Broken = +25% phys taken for 15 s) with no
+  mace. Break amount at gem 20 `[Unknown]`.
+- **Open Wound** (new support): targets take 15% increased physical damage while bleeding from the supported skill.
+- **Armour Breaker (mace)**: only worth a slot if Shattering Parry is too weak and the extra weapon set is real.
 - **Consideration mastery**: "Fissures Branch an additional time" may work with Earthrend's fissures.
 - **Galvanising Blades II** (new): check whether it's a straight upgrade over I and at which tier.
 
