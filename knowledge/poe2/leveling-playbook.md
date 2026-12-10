@@ -48,8 +48,11 @@ and a PoB spec for it), **Gear** (bases, key mods, uniques worth using, vendor t
 
 ## 3b. Weapon set plan (decide it in every guide)
 
-**A single set is a valid, often best, answer**: same weapon in both sets, weapon set points allocated the same on
-both, nothing to manage. Use two sets only when it gains something concrete: a second skill that needs another weapon
+**Default for the campaign (S0–S5): a single set.** Same weapon in both sets, weapon set points allocated the same on
+both, nothing extra to gear, upgrade or think about while leveling. A second set is usually a **min-max step for maps
+and endgame** (S6–S7). Introduce it during the campaign only when the build's core needs it from the start (e.g. the
+main single-target skill uses a different weapon type, or the Spirit plan depends on a sceptre). In that case, explain
+why it can't wait. Use two sets only when it gains something concrete: a second skill that needs another weapon
 type, Spirit from a sceptre, buff snapshotting, or clearly better specialised trees. Say which you chose and why. If
 you use two sets (mechanics.md §3):
 - **When to split the sets**: early on, both sets usually hold the same weapon (right-click the set button: "use in

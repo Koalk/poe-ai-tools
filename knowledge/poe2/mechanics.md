@@ -95,7 +95,7 @@ Implications:
 
 ### 3.4 Common build patterns
 
-**Many builds use just one set**, and that's fine: put the same weapon in both sets and allocate the weapon set points
+**Many builds use just one set**, and that's fine, **especially during the campaign** before any min-maxing: put the same weapon in both sets and allocate the weapon set points
 identically, so they act as normal points. A second set is only worth the complexity when it gains something concrete.
 
 | Pattern | Set 1 | Set 2 | Weapon set points |

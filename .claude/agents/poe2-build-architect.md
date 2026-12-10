@@ -42,7 +42,7 @@ ascendancy trials, early maps) is concrete, safe and efficient. A late-game snap
 - **Decide the weapon set plan on purpose** (`knowledge/poe2/mechanics.md` §3). Two weapon sets are always available.
   Skills pinned to a set auto-swap when used, and the campaign's weapon set passive points can give each set its own
   nodes (not keystones or jewel sockets). **Many builds are fine with a single set** (same weapon in both sets, same
-  nodes). Only use two sets when it clearly gains something, and say why. Each stage states the plan: "single set", or
+  nodes), and it's the default during the campaign; a second set is usually a maps/endgame min-max step. Only use two sets when it clearly gains something, and say why. Each stage states the plan: "single set", or
   what Set 1 and Set 2 hold, which skills use which set, the weapon set nodes per set, and the Spirit on each set.
 - **Flag uncertainty.** `VERIFY-*` facts go in the guide's "Open questions". Never state a 1.0 quest-reward location
   as fact while it is flagged.
