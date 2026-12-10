@@ -1,9 +1,12 @@
 # Storm Blade Duelist: Charged Slash campaign → bleed sword and board, PoE2 1.0.0 league starter
 
-> **Ascendancy is open (D1):** Master at Arms is the likely favourite but unpublished; the Knight details below are the
-> documented fallback. The campaign plan up to the first trial doesn't depend on the choice.
+> **Ascendancy: Master at Arms (D1, updated 2026-12-10).** GGG published its full tree on 2026-12-10
+> ([transcription](../../patch-notes/1.0.0/new-ascendancies.md#duelist--master-at-arms)). It fits the bleed endgame
+> (Blood of the Arena, Vaal Artefacts, Lucky phys, Parry masteries) and gives the campaign Manifold Master from trial 1.
+> **Knight** stays the documented fallback (see [Knight fallback](#knight-fallback)).
 
-> **Game version:** 1.0.0 "Conquerors of Wraeclast" (launch 2026-12-11) · **Written:** 2026-12-08 (pre-launch) ·
+> **Game version:** 1.0.0 "Conquerors of Wraeclast" (launch 2026-12-11) · **Written:** 2026-12-08, **updated
+> 2026-12-10** (Master at Arms + weapon-set plan) (pre-launch) ·
 > **Calc engine:** Patch-math + poe2db datamine only. **No PoB numbers**: PoB-PoE2 has no 1.0 support yet (no Duelist,
 > no 1.0 tree), and the PoB MCP bridge is not installed on this machine. Every number carries a label.
 > **PoB code:** **not shipped yet** (`pob.txt` is TODO). It will be created once PoB-PoE2 supports 1.0. The same code
@@ -11,8 +14,9 @@
 > placeholders, but the 1.0 tree JSON wasn't public on 2026-12-08 (patch notes L848).
 > **In-game planner:** TODO (needs PoB `build_export_game`).
 > **Patch theorycraft:** [theorycraft.md](theorycraft.md) (shortlist, verdicts, calculator output).
-> **Community research (2026-12-08):** [research/](research/): [knight](research/knight.md),
-> [master-at-arms](research/master-at-arms.md), [sword-gems](research/sword-gems.md),
+> **Community research (2026-12-08/10):** [research/](research/): [knight](research/knight.md),
+> [master-at-arms](research/master-at-arms.md) (superseded by the official tree), [sword-gems](research/sword-gems.md),
+> [weapon-combos](research/weapon-combos.md) (sword/spear/mace and weapon sets, 2026-12-10),
 > [creator-previews](research/creator-previews.md). Every fact there carries a source and a trust tag. No named creator
 > (Zizaran, Carn, fubgun…) had indexed preview content; most opinions come from guide sites.
 > **Launch-day pass:** see [Launch-day decision board](#launch-day-decision-board) before playing.
@@ -27,28 +31,30 @@ Patch-note line numbers refer to `builds/poe2/patch-notes/1.0.0/patch-notes-full
   the next Charged Slash becomes a spin that throws **5 chaining lightning projectiles**. Drop **Earthrend** blades on
   bosses, which your Charged Slash electrifies and Seething Metal turns into flying swords. **Rending Dash** to move.
 - **Strengths:** Tier 1 main skill (works from level 1) · clear that reaches off-screen through chains · built-in
-  defensive button (Sand Scour: backstep, Blind, Heavy Stun, interrupts other skills) · Knight gives 15% more damage
-  vs bosses + 15% less damage taken when surrounded, then a Squire tank.
+  defensive button (Sand Scour: backstep, Blind, Heavy Stun, interrupts other skills) · Master at Arms gives a free
+  Weapon Mastery per set from trial 1 (Ruin: Strikes deal Splash Damage) and 20% reduced attribute requirements, then
+  life/defence nodes and a bleed engine (Blood of the Arena) for the endgame.
 - **Weaknesses:** brand-new skills with no level tables yet `[Unknown]` · needs a short hold for the spin (Ready Stance)
   · Spirit plan depends on 1.0 reward locations (`VERIFY-1.0`) · endgame single target unproven.
 - **Budget:** day-1 trade league with zero currency: yes. Every core gem is Tier 1–5; no unique is required at any
   stage. SSF: also fine (nothing trade-dependent).
 - **Leveling difficulty:** easy–medium. Easy from Act 1 (plain Charged Slash is fine); the two-button stance combo
   takes ~10 minutes to get used to.
-- **Weapon swap:** not needed. (You're OK with it, but nothing here requires it. Set II is reserved for a later boss
-  Parry option; see S7.)
+- **Weapon sets:** campaign = **single set** (the same 2H sword in both sets, weapon set points identical). Endgame
+  (after the bleed pivot) = **Set 1: 1H sword + Targe** for build-up, Parry and block; **Set 2: a big 2H sword** for
+  the payoff hits (Haemorrhage, Rending Dash). See [Weapon sets](#weapon-sets-endgame).
 
 ## Viability verdict
 
 | Horizon | Verdict | Confidence | Why |
 |---|---|---|---|
-| Leveling (Acts 1–6) | **Strong** | `[Estimate]` from poe2db mechanics | T1 gem, chaining projectiles, Blind + backstep defence, Lead the Crusade ×1.15 boss damage `[Patch-math]` |
-| Early maps | **Good** | `[Estimate]` | Clear stays good; Squire + 75% res + Guard from Vanguard; damage depends on the gem-20 table `[Unknown]` |
-| Endgame ceiling | **Unknown (likely good)** | `[Unknown]` | No per-level gem data, no 1.0 tree; Lead the Crusade + Lightning Exposure = ×1.28 vs a 30%-res boss `[Patch-math]` |
+| Leveling (Acts 1–6) | **Strong** | `[Estimate]` from poe2db mechanics | T1 gem, chaining projectiles, Blind + backstep defence, Ruin mastery splash on every Strike |
+| Early maps | **Good** | `[Estimate]` | Clear stays good; 75% res + Guard from Vanguard + Karui +200 life / Deflect; damage depends on the gem-20 table `[Unknown]` |
+| Endgame ceiling | **Unknown (likely good)** | `[Unknown]` | No per-level gem data, no 1.0 tree; the bleed pivot gets Blood of the Arena, Vaal aggravation and Lucky phys `[ascendancy text]` |
 
-Alternatives considered (full table in theorycraft.md): **Bleed Knight** (Haemorrhage/Perforate; Good leveling with a
-slow start, likely stronger single target; the planned pivot), **Master at Arms** (Unknown: not a single node
-published; don't league-start it blind). Cyclone and Worldcutter were excluded: they are channelled main skills.
+Alternatives considered (full table in theorycraft.md): **Knight** (all nodes known: Lead the Crusade ×1.15 vs a lone
+boss from trial 1, Squire at Lv 64; the stronger campaign start, but nothing for bleed; see
+[Knight fallback](#knight-fallback)). Cyclone and Worldcutter were excluded: they are channelled main skills.
 
 ## Key mechanics
 
@@ -65,9 +71,9 @@ How it deals damage:
 4. **Seething Metal** (Spirit, 30) `[poe2db]`: every 2s a Buried Blade in your Presence becomes a floating sword (max 6).
    Using a skill **from Ready Stance** launches them. Its damage is `[Unknown]`.
 5. **Innervate** (L1326): 25% of damage gained as extra Lightning for 5s after you Shock. The plain slash keeps it up.
-6. **Knight**: Lead the Crusade = **15% more damage** while a single Rare/Unique is in your Presence + **15% less damage
-   taken** while Surrounded `[Patch-math ×1.15]`. Honourbound adds Waves of Justice on Strikes (Charged Slash is a
-   Strike) `[Unknown dmg]`.
+6. **Master at Arms, Manifold Master**: a free Weapon Mastery per weapon set. **Ruin** = "Strikes deal Splash
+   Damage" (Charged Slash, Sand Scour and Engage are Strikes) `[ascendancy text]`. It also gives 20% reduced attribute
+   requirements, which eases the equal Str/Dex sword gem requirements.
 7. **Lightning Exposure** (support, T4): Exposure is now −30% res (L570, was −20%).
 
 How it survives:
@@ -75,9 +81,10 @@ How it survives:
 2. **Vanguard I/II** on Sand Scour: Guard when you Stun / Heavy Stun, scaling with gem level (L1417–1418).
 3. Life + Str/Dex armour/evasion hybrid gear; 25% stun threshold from Venom Crypts; Kaimana's 30% global defences
    (`VERIFY-1.0`).
-4. Lead the Crusade: 15% less damage taken while Surrounded.
-5. **Squire** (2nd ascendancy): reviving companion that takes 80% less damage and has +30% all ele res; it pulls aggro
-   and uses melee gems you give it.
+4. **Traditions of Combat → Karui Artefacts** (3rd trial): +200 maximum Life, and Guard equal to 100% of a mana
+   flask's recovery for 4s `[ascendancy text]`.
+5. **Defensive Styles → Deflect** (4th trial): deflect the next Hit if you haven't Deflected Recently, plus a Frenzy
+   Charge `[ascendancy text]`.
 6. 1.0 flasks: life recovery ×2, charge regen ×2.5; up to 6 charm slots (L572).
 
 ---
@@ -166,15 +173,20 @@ ailment answer.
 **Trial: Trial of the Sekhemas (floor 1) in Act 2.** Why: your clear is projectile-based (good for its timed rooms),
 you have no Ward/ES, so the 1.0 Ward→Honour change (L571) doesn't affect you, and **Rattlecage drops an Uncut Spirit
 Gem on first kill** (L1644). If you lose too much Honour, skip it and do the Trial of Chaos in Act 3 instead.
-**Ascendancy points 1–2:** **Lead the Crusade**, option 1 (15% more damage while a single Rare/Unique is in your
-Presence; 15% less damage taken while Surrounded). If a small node sits in front of it, take that first. Pre-release
-small nodes (may have changed): 25% Banner duration, 15% Companion damage, 15% Armour and Evasion, 8% Block, 1 Glory per
-2s (×2), maybe 20% Empowered Attack damage. Which path each sits on, and whether Lead the Crusade needs Bannerlord or
-Glorious Entrance first, is unverified ([research/knight.md](research/knight.md) §3).
+**Ascendancy points 1–2: small node 2 → Manifold Master.** Every Master at Arms node costs 1 point (tree graph in
+the [transcription](../../patch-notes/1.0.0/new-ascendancies.md#duelist--master-at-arms)). Manifold Master works
+immediately:
+- **Weapon Mastery: Ruin** on the set you fight with (Strikes deal Splash Damage; also +1 Glory on kill and Warcries
+  Empower an additional Attack). If the second set gets its own mastery, take **Pinpoint** (20% increased Cooldown
+  Recovery Rate for Rending Dash and Earthrend; 20% less movement penalty while using skills).
+- 20% reduced attribute requirements on weapons.
+- 6 passive points become weapon set points. In the campaign, allocate them the same on both sets (single set).
+- "Gain an additional Weapon Set": plan with two sets until this is confirmed in game.
+Skip **Lessons in War** (its three skills need Lv 64 and it costs 5 points for a full row).
 **Safety check before the Act 2 boss:** life **800+** `[Estimate]` · fire/lightning res 30%+ `[Estimate]` · a
 movement-speed boot.
-**Boss tips (Jamanra, 0.5 name):** Lead the Crusade's 15% more works when he is the only Rare/Unique in your Presence;
-kill adds first if he summons any. Rending Dash out of ground effects.
+**Boss tips (Jamanra, 0.5 name):** kill adds first if he summons any; Ruin's splash cleans them up while you hit him.
+Rending Dash out of ground effects.
 
 ### Stage S3: Act 3 (→ Lv ~40)
 
@@ -186,7 +198,7 @@ kill adds first if he summons any. Rending Dash out of ground effects.
 | Boss | Earthrend | Magnified Area I → Thrill of the Kill | |
 | Movement | Rending Dash | Momentum (T2) if you have a spare | |
 | Spirit 30 | Seething Metal | – | |
-| Spirit +30 (Bog Witch) | **Herald of Thunder** (30) **if it exists in 1.0**: poe2db history ends at 0.4.0 and the 1.0 notes don't name it. Fallback: Herald of Blood (T4) only if you pivot to bleed; otherwise save the Spirit for the Squire | – | Charged Slash Shocks, so the herald procs on kills |
+| Spirit +30 (Bog Witch) | **Herald of Thunder** (30) **if it exists in 1.0**: poe2db history ends at 0.4.0 and the 1.0 notes don't name it. Fallback: Herald of Blood (T4) only if you pivot to bleed; otherwise any useful 30-Spirit buff | – | Charged Slash Shocks, so the herald procs on kills |
 
 **Passive tree** (spec "S3 Act3 Lv40"): a **stun threshold** small cluster (melee in PoE2 gets Heavy Stunned a lot),
 more life, then the first **lightning damage** notable. Keep checking Str/Dex for gem levels (gem 13 needs 51/51).
@@ -194,7 +206,7 @@ more life, then the first **lightning damage** notable. Keep checking Str/Dex fo
 upgrade around Lv 30–35 · gloves/rings with flat lightning damage to attacks if found.
 **Venom Crypts (permanent):** **25% stun threshold** (`VERIFY-1.0`). Melee needs it more than ailment threshold.
 **Other rewards:** Silverfist (+2), Sacrificial Heart (+2), Blackjaw (+10% fire res) `VERIFY-1.0`.
-**Trial:** if you skipped Sekhemas, do the Trial of Chaos here for points 1–2 (Lead the Crusade).
+**Trial:** if you skipped Sekhemas, do the Trial of Chaos here for points 1–2 (Manifold Master).
 **Safety check before the Act 3 boss:** life **1100+** `[Estimate]` · ele res ~40% · Spirit 60 used.
 **Boss tips (Doryani, 0.5 name):** place Earthrend blades before the fight starts, stand in them, spin to charge them.
 Sand Scour interrupts your own animation `[poe2db]`, so use it as a panic button mid-combo.
@@ -212,15 +224,13 @@ Tawhoa lightning); take the attribute option instead only if a gem level is bloc
 **Abandoned Prison:** **life flask recovery** (`VERIFY-1.0`). **Whakapanu (Kaimana):** **30% increased global
 defences** (`VERIFY-1.0`).
 **Other rewards:** Omniphobia (+2), Yama the White (+2), Silent Hall (+5% mana) `VERIFY-1.0`.
-**Second trial (location for 1.0 `VERIFY-1.0`), ascendancy points 3–4: Esteemed Mentor (Summon Squire).**
-⚠ The official image shows Summon Squire "Requires: Level 64" (see D4). If that holds on launch day, the Squire stays
-inactive until ~Lv 64; take a node that works now (e.g. Righteous Bastion if you use a shield, otherwise Bannerlord)
-and move Esteemed Mentor to the 3rd trial.
-- Give the Squire a cheap 2H sword and armour with resistances. Socket 2–3 **different** cheap melee gems into its
-  meta gem (e.g. a spare Engage and Bloodied Blade). It deals 20% more damage per different skill used in the past 8s
-  `[ascendancy text]`.
-- Its Spirit cost is `[Unknown]`. If it costs more than you have free, drop Herald of Thunder for it (the tank matters
-  more than the clear). If it doesn't fit at all, take **Honourbound** now and the Squire at the 3rd trial.
+**Second trial (location for 1.0 `VERIFY-1.0`), ascendancy points 3–4: small node 1 → Formative Years.** This is a
+gateway: Traditions of Combat and Defensive Styles both sit behind it. Pick **Blood of the Arena** (Lv 64 skill:
+20% of physical hit damage causes Blood Loss, leech from Blood Loss). It does nothing until Lv 64 and little for
+lightning Charged Slash, but it's the Phase 2 bleed engine. (Blades of the Blackguard, Lv 52, triggers from Slams;
+this build has none. Sand of the Dunes stops you stunning, which breaks Sand Scour.)
+If Acts 4–6 feel squishy, there's no faster defence on this tree: Karui (+200 life) needs Formative Years first. Fix
+it with gear and life nodes instead.
 **Safety check before the Act 4 boss:** life **1500+** `[Estimate]` · ele res 50%+ · stun threshold node + Venom Crypts.
 
 ### Stage S5: Acts 5–6 (→ Lv ~62–65) [new in 1.0]
@@ -232,22 +242,23 @@ Dash had it; never on both).
 **Passive tree** (spec "S5 Act6 Lv63"): defence-first now: remaining life clusters on the path and stun threshold,
 then damage. Respec any early filler (e.g. melee-only small nodes that don't help the lightning projectiles) once
 gold allows.
-**Spirit:** if the +40 Spirit reward is in Act 5/6, you are at 100: Seething Metal + Herald of Thunder + Squire
-(costs `[Unknown]`; fit what you can, Squire first).
+**Spirit:** if the +40 Spirit reward is in Act 5/6, you are at 100: Seething Metal + Herald of Thunder + one more
+30-Spirit buff.
 **Gear priorities:** **75% fire/cold/lightning by the end of Act 6** (maps need it) · chaos res stops being negative if
 cheap · boots 25%+ movement speed.
-**Safety check before entering maps:** life **2000+** `[Estimate]` · **75% ele res** · Squire summoned · 4–5 supports on
+**Safety check before entering maps:** life **2000+** `[Estimate]` · **75% ele res** · 4–5 supports on
 Charged Slash · stun threshold invested.
-**Boss tips:** unknown bosses. Default plan: blades down, Squire in front, spin from Ready Stance, Sand Scour or
+**Boss tips:** unknown bosses. Default plan: blades down, spin from Ready Stance, Sand Scour or
 dodge roll on every telegraphed big hit. Don't hold the stance through a telegraph.
 
 ### Stage S6: Early maps (Lv 65–80)
 
 **Skills:** Charged Slash 5 supports. Swap Chain I → **Chain II** (T2) and Rapid Attacks I → **Rapid Attacks II**
 (same families, one of each). Vanguard I → **Vanguard II** on Sand Scour.
-**Third ascendancy (points 5–6): Honourbound** (or the Squire if you took Honourbound earlier). Valour builds while a
-Rare/Unique is in your Presence and from Glory consumed; when full, every Strike spends 5 Valour to fire Waves of
-Justice.
+**Third ascendancy (points 5–6): small node 3 → Traditions of Combat.** Pick **Karui Artefacts** (+200 life, Guard
+from mana flasks) while you're still on Charged Slash. If you're about to pivot to bleed and choices can't be changed
+cheaply (`VERIFY-1.0`), pick **Vaal Artefacts** instead (10% chance to Aggravate Bleeding on attack hits, 30% reduced
+attribute requirements, Life Leech also from fire damage).
 **Passive tree** (spec "S6 Maps Lv80"): first jewel sockets (63 total, now behind notables, L849); more life; the
 lightning/elemental attack notables near the Duelist/Mercenary start.
 **Gear / uniques to buy:** nothing mandatory. Buy a rare 2H sword with high pDPS + flat lightning; consider a
@@ -258,9 +269,10 @@ armour (+50–140 stun and ailment threshold, L1468).
 
 ### Stage S7: Endgame (80+)
 
-**Fourth ascendancy (points 7–8): Oathsworn** (random non-damaging Shrine buff for 20s whenever you become
-Honourbound). Alternative if you run a Parry setup: Righteous Bastion (Guard equal to 25% of damage blocked).
-See "Final build" below.
+**Fourth ascendancy (points 7–8): small node 4 → Defensive Styles.** Phase 1: **Deflect** (deflect the next Hit if
+you haven't Deflected Recently, plus a Frenzy Charge). Phase 2 (bleed): **Life Leech can Overflow maximum Life** (80%
+less leech while on full life), fed by Blood of the Arena's leech. That's all 8 points: Manifold Master, Formative
+Years, Traditions and Defensive Styles. See "Final build" below.
 
 ---
 
@@ -275,11 +287,10 @@ See "Final build" below.
 | Rending Dash | – | Movement |
 | Seething Metal | – | Spirit 30 |
 | Herald of Thunder | – | Spirit (verify cost) |
-| Summon Squire | Squire gems: 2–3 different melee skills | Spirit `[Unknown]` |
 
-Option for weapon set II (late, after PoB confirms the numbers): a **Flourished Longsword** (2H base that grants Parry
-`[poe2db]`) for bosses: Parry → **Engage** consumes Parried for an explosion + Frenzy Charge → Sand Scour spends it for
-sand disks. This also enables Righteous Bastion. Not part of the core plan.
+This is the Phase 1 final build (single set). For the endgame bleed build, see the
+[Two-phase plan](#two-phase-plan-blast-the-campaign-then-bleed-with-sword-and-board) and
+[Weapon sets](#weapon-sets-endgame).
 
 ### Passive tree and key notables
 TODO: 1.0 tree data wasn't public (L848). Region plan: the Duelist/Mercenary start area (Str/Dex), lightning and
@@ -297,9 +308,15 @@ elemental attack damage, life, stun threshold, armour/evasion. Skip crit (L874) 
 | Jewels | life, lightning/attack damage | new Duelist jewel mods (L1560, `[Unknown]` text) |
 | Charms (up to 6, L572) | freeze, stun, bleed answers | |
 
-### Ascendancy order
-1. **Lead the Crusade** (option 1) · 2. **Esteemed Mentor** (Squire) · 3. **Honourbound** · 4. **Oathsworn**.
-Swap 2 and 3 if the Squire's Spirit cost doesn't fit at that point.
+### Ascendancy order (Master at Arms, 1 point per node)
+| Trial | Points | Nodes | Pick |
+|---|---|---|---|
+| 1 (Act 2) | 1–2 | small 2 → **Manifold Master** | Masteries: Ruin (fighting set), Pinpoint (other set) |
+| 2 (Act 4, `VERIFY-1.0`) | 3–4 | small 1 → **Formative Years** | Blood of the Arena (active from Lv 64) |
+| 3 (maps) | 5–6 | small 3 → **Traditions of Combat** | Karui (Phase 1) or Vaal (Phase 2) |
+| 4 (maps) | 7–8 | small 4 → **Defensive Styles** | Deflect (Phase 1) or Life Leech Overflow (Phase 2) |
+
+Lessons in War (thrown-weapon skills, Lv 64) is skipped: the 8 points don't stretch to it.
 
 ### Stats snapshot
 TODO `[PoB]`: DPS, life, EHP, res, Spirit once PoB supports 1.0.
@@ -314,7 +331,7 @@ TODO `[PoB]`: DPS, life, EHP, res, Spirit once PoB supports 1.0.
 3. **Mid:** Chieftain Sword or the highest-pDPS 2H base available with 4+ good mods; jewels with life + damage; gloves
    and rings with flat lightning; chaos res.
 4. **High:** a 21/20 corrupted Charged Slash; fractured weapon mods via the league's castle treasury crafting material
-   (L25); +melee skill levels where they exist; a Squire weapon upgrade (it uses uniques too).
+   (L25); +melee skill levels where they exist; for Phase 2, a phys-heavy 2H sword for Set 2.
 
 Prices: `[Unknown]` until the economy exists. Don't plan around specific uniques: the sword uniques seen on poe2db
 (Agnar, Hiltless, Elysium, Benevolence, Oro's Sacrifice) grant other skills and don't support this setup in any
@@ -326,6 +343,9 @@ known way.
 |---|---|
 | L40–76 | Duelist, Knight, Master at Arms, sword bases, sword skills |
 | new-ascendancies.md L12–101 | Knight notables (official images, transcribed) |
+| new-ascendancies.md "Master at Arms" | Master at Arms tree (official news post 2026-12-10, transcribed with graph) |
+| L564–565 | Bleed 30% of the phys hit per second (was 15%), 8 s on monsters |
+| L1481 | Targes grant Parry |
 | L570 | Exposure −30% (was −20%) |
 | L571 | Sekhemas: Ward damage costs Honour (doesn't affect this build) |
 | L572 | Up to 6 charm slots |
@@ -355,22 +375,41 @@ Blade. Cyclone (reported bugged at 2× damage in the LA event) and Worldcutter (
 likely to be fixed; they stay off the plan. Don't invest in bleed during Phase 1: the tree has no bleed sources (L875),
 Bleed I–IV supports are gone (L1235), and early bleed is the slow start that previews complained about.
 
-**Phase 2, maps: one-handed sword + targe, bleed.** `[Estimate]` design, to be confirmed with launch numbers and PoB.
+**Phase 2, maps: bleed with sword and board plus a 2H payoff set.** `[Estimate]` design, to be confirmed with launch
+numbers and PoB. The pivot itself is a **respec + regear** (shared tree to physical/bleed, new gear), not a weapon swap.
 - **Why it fits 1.0:** bleed is ×2.0 per stack and ×1.6 duration `[Patch-math]`. **Targes grant Parry** (L1481), so
-  bleed comes from Parry → **Engage** (explodes on Parried targets and grants a Frenzy Charge) and from **Haemorrhage**
-  (ruptures 200% / 400% of the hit `[poe2db, gem 20]`), later **Perforate** (drill with 400% more bleed magnitude, T5).
-- **Ascendancy:** open (D1). Master at Arms is the likely favourite but has no published nodes.
-  - *If Knight:* it fits a shield better than a 2H. Lead the Crusade (15% more vs a lone boss), **Righteous Bastion**
-    (Guard equal to 25% of damage blocked: the shield makes it work), Squire as a second tank, Honourbound for boss
-    Waves. Order: Lead the Crusade → Righteous Bastion → Esteemed Mentor (Squire, Lv 64) → Honourbound.
-  - *If Master at Arms:* plan the order on launch day from its real nodes.
-  - Whether 1.0 lets you respec ascendancy points, and its cost, is `[Unknown]`. If it's cheap, re-pick at the switch;
-    if not, plan trial 2 with Phase 2 in mind (see D4).
-- **Spirit:** Herald of Blood (10–29% increased bleed magnitude, L1106) joins, replacing Herald of Thunder.
+  bleed comes from Parry → **Bloodied Blade** (its gore explosion bleeds Parried targets) and **Engage** (consumes
+  Parried for an explosion + Frenzy Charge), then **Haemorrhage** (ruptures 200% / 400% of the hit `[poe2db, gem 20]`)
+  and **Perforate** (drill with 400% more bleed magnitude, T5). **Rending Dash** consumes Blood Loss: the target loses
+  70% of it as life `[poe2db, gem 13]`.
+- **Ascendancy (Master at Arms):** Blood of the Arena turns 20% of every physical hit into Blood Loss and leeches from
+  it; Vaal Artefacts adds 10% Aggravate Bleeding; Defensive Styles → leech overflow. Masteries: **Determination**
+  (Parried lasts +1 s, Strikes Vampirically Boosted every 6 s) on Set 1, **Conviction** (Physical Damage with Hits is
+  Lucky; Final Strikes twice in succession) on Set 2. Whether choices can be changed later, and the cost, is `[Unknown]`.
+- **Spirit:** Herald of Blood (10–29% increased bleed magnitude, L1106; enemies with Blood Loss explode on kill) joins,
+  replacing Herald of Thunder. Spirit is recalculated per set, so check that it fits on **both** sets.
+
+### Weapon sets (endgame)
+
+| Set | Items | Skills pinned | Weapon set points |
+|---|---|---|---|
+| **1** | 1H sword + Targe | Parry, Engage, Bloodied Blade, Perforate (clear and bleed build-up), Rending Dash for movement | Block, armour/evasion, life, attack speed |
+| **2** | High-base 2H sword (phys-heavy) | **Haemorrhage** (final strike = 400% rupture), Rending Dash on bosses (cash in Blood Loss) | 2H and physical damage, bleed magnitude |
+
+Why: bleed is 30% of the pre-mitigation physical hit and Haemorrhage ruptures a multiple of it, so the biggest single
+hit should come from a big 2H. Everything else stays on the shield set for block and Parry. Parried, Bleeding and
+Blood Loss are debuffs on the enemy, so they should survive the swap `[Likely, VERIFY]`. Keystones and jewel sockets
+stay in the shared tree. Rejected: a shield in both sets (wastes the 2H slot); spear or mace in Set 2 (spears are 1H
+only, and the mace's Armour Breaker doesn't need a big weapon). Details:
+[research/weapon-combos.md](research/weapon-combos.md).
+
+**Boss loop (sketch):** Set 1 Parry → Bloodied Blade / Perforate to stack bleed → swap to Set 2 → Haemorrhage strikes →
+final strike → Rending Dash → back to Set 1 for the next Parry.
 
 **Switch when all of these are true** (expected: early maps, Lv ~65–72):
 1. Haemorrhage / Perforate per-level tables (or PoB) show the bleed setup beating Charged Slash on single target.
-2. You can afford a 1H sword with flat physical damage plus a targe with life and resistances, without losing 75% res.
+2. You can afford a 1H sword with flat physical damage, a targe with life and resistances, and a phys-heavy 2H sword
+   for Set 2, without losing 75% res.
 3. Uncut gems are ready: Haemorrhage and Engage at a decent level (use the Hooded One's reshaping, L887, on the gems you
    drop).
 4. Your resistances and life hold up with the new gear (the shield adds block, but you lose the 2H's damage mods).
@@ -380,32 +419,28 @@ becomes the endgame build.
 
 ## Launch-day decision board
 
-The skeleton is **Duelist core + an open ascendancy slot**. Everything up to the first trial (S0–S1) is the same
-whichever ascendancy wins, so you can start playing before every question below is answered. Run through this list on
+The skeleton is **Duelist core + Master at Arms**. Everything up to the first trial (S0–S1) is the same whichever
+ascendancy you end up with, so you can start playing before every question below is answered. Run through this list on
 launch day (the 1.0 tree, poe2db per-level tables and ideally PoB 1.0), then lock the plan.
 
-### D1: Ascendancy, Master at Arms or Knight (decide before the first trial, ~Act 2)
-The player's lean (2026-12-08): **Master at Arms is likely the better fit** for this build. A "master of a thousand
-forms of combat... skills and weaponry" (the only official text) suggests weapon-swap and multi-weapon play, which
-matches the two-phase plan (2H campaign → sword and board bleed). Knight stays the fallback because it's the only one with
-published nodes. Don't over-commit to Knight-only details (Glory, Valour, Squire) in the plan until D1 is settled.
-- **Deadline: the first trial.** In 0.x the ascendancy choice was **permanent per character** (`VERIFY-1.0`). If
-  Master at Arms isn't in the game on launch day and arrives later, a character that ascended as Knight can't switch.
-  Options in that case: (a) take Knight and accept it, (b) stall the first trial (play on without ascendancy points
-  until news on its timing), or (c) level a second Duelist later. Recommended: (a) for the league start, since the
-  campaign plan is ascendancy-neutral, unless GGG gives a date within days.
-- **Does Master at Arms exist at launch?** GGG contradicts itself: the patch notes and class page list it, the ExileCon
-  press release says "a later date", Fextralife (~Dec 5) says Duelists get Knight only. Check the trial's ascendancy
-  choice screen or poe2db on day 1.
-- **If it exists, take it if its nodes support either phase.** What to look for:
-  - weapon-set mechanics (the "third weapon slot" rumour, poe2db labels it "not official, could be fake") that make the
-    2H → sword-and-board switch or a dedicated Parry set free;
-  - weapon quality / weapon-damage scaling (the second rumour) that would boost both a 2H and a 1H sword;
-  - anything for bleed, Parry, block, or stances;
-  - early power: its first two points should roughly match Lead the Crusade (15% more damage vs a lone boss, 15% less
-    damage taken while Surrounded).
-- **Knight:** all node numbers are known (see the Knight notes in research/knight.md). It covers the boss multiplier
-  (Lead the Crusade), shield defence (Righteous Bastion) and a tank (Squire, level 64).
+### D1: Ascendancy: Master at Arms (decided 2026-12-10), Knight as fallback
+GGG published the full Master at Arms tree on 2026-12-10, so the choice is no longer blind. Why it wins for this build:
+- **Phase 2 bleed support no other Duelist option has:** Blood of the Arena (20% of phys hits → Blood Loss, leech),
+  Vaal Artefacts (10% Aggravate Bleeding), Conviction (Lucky phys hits, Final Strikes twice), Determination (Parried
+  +1 s).
+- **Useful from trial 1:** Manifold Master (Ruin's Strike splash, 20% reduced attribute requirements, per-set masteries).
+- **Cost:** a weaker campaign than Knight's 15% more damage vs a lone boss. The 2nd trial's Formative Years is a
+  gateway with no campaign value.
+- **Deadline: the first trial.** In 0.x the ascendancy choice was **permanent per character** (`VERIFY-1.0`).
+- **Is it in the game on launch day?** The 2026-12-10 news post makes it very likely. Check the trial's choice
+  screen. If it's missing, take Knight (see below) rather than stall.
+
+#### Knight fallback
+All node numbers are known ([research/knight.md](research/knight.md), Knight transcription in new-ascendancies.md).
+Order: **Lead the Crusade** (option 1: 15% more damage while a single Rare/Unique is in your Presence, 15% less damage
+taken while Surrounded) → **Esteemed Mentor** (Summon Squire; requires Lv 64, so take Righteous Bastion or Bannerlord
+at trial 2 if that holds) → **Honourbound** → **Oathsworn** (or Righteous Bastion with a shield). The Squire takes
+80% less damage and uses 2–3 different melee gems you give it; its Spirit cost is `[Unknown]`.
 
 ### D2: Main skill, Charged Slash or a pivot (decide in Act 2–3, once gem tables exist)
 | Trigger (check on poe2db / in game) | Action |
@@ -417,21 +452,17 @@ published nodes. Don't over-commit to Knight-only details (Glory, Valour, Squire
 | On day 1 another non-channelled sword skill is clearly overtuned (e.g. Earthrend → Blade Plunge) | Use it as the Phase 1 main skill instead; the stage plan stays the same |
 | Cyclone (49 mana/s, 78% `[poe2db, gem 20]`) or Worldcutter turn out to be the only things that work | Not for this guide (channelled). Note: Mobalytics reports Cyclone was bugged to 2× damage and Worldcutter overtuned at the LA event; expect both to be fixed |
 
-### D3: Spirit budget (decide when the Squire is unlocked)
-Known: Seething Metal 30 `[poe2db]`. Unknown: Squire cost (one wiki snippet says companion-type meta gems reserve 100;
-speculation), Herald of Thunder's existence, where the +40 Spirit from the old Interludes went.
-Priority: **Squire > Seething Metal > Herald**. If the Squire costs 100 and you have < 130 Spirit, run the Squire alone
-and drop Seething Metal until you have more Spirit.
+### D3: Spirit budget
+Known: Seething Metal 30, Herald of Blood 30 `[poe2db]`. Unknown: Herald of Thunder's existence in 1.0, where the +40
+Spirit from the old Interludes went. Phase 1: Seething Metal > Herald of Thunder. Phase 2: Herald of Blood first. The
+Consideration mastery (10% increased Spirit) is an option if Spirit is short. Check Spirit on **both** weapon sets.
 
-### D4: Squire setup (Esteemed Mentor)
-- Check whether supports in the Squire's gems count toward your one-support-per-character limit. If they do, give it
-  **no supports** and spend your supports on Charged Slash.
-- **Confirmed from the official image (Knight1.jpg):** the granted skills **Summon Squire** and **Honourbound Blade**
-  both show "Requires: Level 64" (gem level 15). Lead the Crusade and the other passive notables have no level gate.
-  So in the campaign, the 2nd trial's points can't put a usable Squire on the field before ~Lv 64 (end of Act 6 /
-  early maps). Check on launch day whether the requirement scales or is fixed. If it's fixed, take **Righteous
-  Bastion** or Bannerlord (whatever is reachable and active below 64) at the 2nd trial, and Esteemed Mentor at the 3rd
-  trial when you're near 64.
+### D4: Master at Arms choices to check on day 1
+- Can the pick-one choices (Traditions, Defensive Styles, Formative Years, masteries) be changed after allocation, and
+  at what cost? This decides Karui → Vaal and Deflect → leech overflow at the pivot.
+- Does each weapon set get its own free mastery, and does "Gain an additional Weapon Set" really add a third set?
+- Does Blood of the Arena require Lv 64 as shown (gem level 15), or does it scale?
+- Does Haemorrhage's final strike count as a "Final Strike" for Conviction?
 
 ### Ideas pool (unresearched, worth a look on day 1)
 - **Blade Plunge, Blade Conduit, Rain of Steel**: new sword skills that guide sites pair with Earthrend for a
@@ -439,8 +470,9 @@ and drop Seething Metal until you have more Spirit.
   "Charges Buried Blades".
 - **Budget boss loop (MMOEXP):** one rare 2H sword with Earthrend → Blade Plunge. A possible Act 3+ boss button if
   Seething Metal turns out weak.
-- **Sword and shield Knight** for Righteous Bastion (guard from blocked damage) if the campaign feels too squishy. It
-  costs the 2H damage; it's only a fallback.
+- **Armour Breaker (mace)**: the only reliable armour break left in 1.0 (flat break from gem level; Fully Broken =
+  +25% phys taken for 15 s). Only worth a slot if Manifold Master's extra weapon set turns out to be real.
+- **Consideration mastery**: "Fissures Branch an additional time" may work with Earthrend's fissures.
 - **Galvanising Blades II** (new): check whether it's a straight upgrade over I and at which tier.
 
 ---
@@ -474,10 +506,12 @@ Statuses updated 2026-12-08 from [research/](research/). **Resolved** items stay
 10. **Resolved:** 3 Glory / 4 Valour (official image, 7 Dec) is correct; 1 / 5 were pre-release values. Squire
     attributes are +90, not 78. Small-node stats are known only from pre-release sources; their path placement is
     still open.
-11. Summon Squire Spirit cost, and whether supports in the Squire's gems count toward "one support per character".
-    Still open (D3, D4).
-12. Waves of Justice damage (Honourbound): still open; the tooltip has no number.
-13. Master at Arms: **may not launch on Dec 11** (sources conflict); no nodes known. See D1.
+11. Knight fallback only: Summon Squire Spirit cost, and Waves of Justice damage (Honourbound). Still open.
+12. **Resolved 2026-12-10:** Master at Arms tree published (official news post); transcribed with graph and costs.
+13. Master at Arms open items: see D4 (changing picks, per-set masteries, third set, Blood of the Arena level,
+    Conviction + Haemorrhage).
+13b. **Blood Loss** = accumulated physical damage over time on a target (bleeding included); payoffs read it
+    ([poe2db](https://poe2db.tw/us/Blood_Loss)). Blood of the Arena adds to it but does not inflict Bleeding.
 
 **Campaign (`VERIFY-1.0`, see knowledge/poe2/campaign.md)**
 14. Every Act 1–4 reward location used above (passive points, Spirit, res, Venom Crypts, Halls of the Dead, Prison,
@@ -491,4 +525,5 @@ Statuses updated 2026-12-08 from [research/](research/). **Resolved** items stay
 **Re-check after launch / the first hotfix**
 - poe2db gem tables → redo the A vs B (bleed) comparison in theorycraft.md.
 - PoB 1.0 release → build the S1–S7 specs, export `pob.txt` (also for Solved Exile) and the in-game `.build`.
-- poe.ninja after week 1: if Charged Slash Knights are absent from the top ladders, check for a hidden weakness.
+- poe.ninja after week 1: if Charged Slash Duelists are absent from the top ladders, check for a hidden weakness;
+  look at what Master at Arms players run.
