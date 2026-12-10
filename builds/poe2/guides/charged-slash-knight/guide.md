@@ -1,4 +1,7 @@
-# Storm Blade Knight: Charged Slash Duelist (Knight), PoE2 1.0.0 league starter
+# Storm Blade Duelist: Charged Slash campaign → bleed sword and board, PoE2 1.0.0 league starter
+
+> **Ascendancy is open (D1):** Master at Arms is the likely favourite but unpublished; the Knight details below are the
+> documented fallback. The campaign plan up to the first trial doesn't depend on the choice.
 
 > **Game version:** 1.0.0 "Conquerors of Wraeclast" (launch 2026-12-11) · **Written:** 2026-12-08 (pre-launch) ·
 > **Calc engine:** Patch-math + poe2db datamine only. **No PoB numbers**: PoB-PoE2 has no 1.0 support yet (no Duelist,
@@ -210,6 +213,9 @@ Tawhoa lightning); take the attribute option instead only if a gem level is bloc
 defences** (`VERIFY-1.0`).
 **Other rewards:** Omniphobia (+2), Yama the White (+2), Silent Hall (+5% mana) `VERIFY-1.0`.
 **Second trial (location for 1.0 `VERIFY-1.0`), ascendancy points 3–4: Esteemed Mentor (Summon Squire).**
+⚠ The official image shows Summon Squire "Requires: Level 64" (see D4). If that holds on launch day, the Squire stays
+inactive until ~Lv 64; take a node that works now (e.g. Righteous Bastion if you use a shield, otherwise Bannerlord)
+and move Esteemed Mentor to the 3rd trial.
 - Give the Squire a cheap 2H sword and armour with resistances. Socket 2–3 **different** cheap melee gems into its
   meta gem (e.g. a spare Engage and Bloodied Blade). It deals 20% more damage per different skill used in the past 8s
   `[ascendancy text]`.
@@ -337,22 +343,69 @@ known way.
 | L1627 | Swords from Corrupted Precursor Beacons |
 | L1644 | Rattlecage drops an Uncut Spirit Gem |
 
+## Two-phase plan: blast the campaign, then bleed with sword and board
+
+The player's preference (2026-12-08): bleed and sword and board are the fantasy, but the campaign should go fast on
+whatever raw-damage skill is strongest at launch. So the build has two phases with a planned switch.
+
+**Phase 1, campaign (S0–S5): two-handed sword, highest base damage.** This is the guide above. Charged Slash is the
+default because it's Tier 1 and needs nothing. On day 1, check whether another **non-channelled** sword skill is clearly
+overtuned and swap the main skill if so. Candidates: Earthrend → Blade Plunge loop (MMOEXP budget idea), plain Bloodied
+Blade. Cyclone (reported bugged at 2× damage in the LA event) and Worldcutter (reported overtuned) are channelled and
+likely to be fixed; they stay off the plan. Don't invest in bleed during Phase 1: the tree has no bleed sources (L875),
+Bleed I–IV supports are gone (L1235), and early bleed is the slow start that previews complained about.
+
+**Phase 2, maps: one-handed sword + targe, bleed.** `[Estimate]` design, to be confirmed with launch numbers and PoB.
+- **Why it fits 1.0:** bleed is ×2.0 per stack and ×1.6 duration `[Patch-math]`. **Targes grant Parry** (L1481), so
+  bleed comes from Parry → **Engage** (explodes on Parried targets and grants a Frenzy Charge) and from **Haemorrhage**
+  (ruptures 200% / 400% of the hit `[poe2db, gem 20]`), later **Perforate** (drill with 400% more bleed magnitude, T5).
+- **Ascendancy:** open (D1). Master at Arms is the likely favourite but has no published nodes.
+  - *If Knight:* it fits a shield better than a 2H. Lead the Crusade (15% more vs a lone boss), **Righteous Bastion**
+    (Guard equal to 25% of damage blocked: the shield makes it work), Squire as a second tank, Honourbound for boss
+    Waves. Order: Lead the Crusade → Righteous Bastion → Esteemed Mentor (Squire, Lv 64) → Honourbound.
+  - *If Master at Arms:* plan the order on launch day from its real nodes.
+  - Whether 1.0 lets you respec ascendancy points, and its cost, is `[Unknown]`. If it's cheap, re-pick at the switch;
+    if not, plan trial 2 with Phase 2 in mind (see D4).
+- **Spirit:** Herald of Blood (10–29% increased bleed magnitude, L1106) joins, replacing Herald of Thunder.
+
+**Switch when all of these are true** (expected: early maps, Lv ~65–72):
+1. Haemorrhage / Perforate per-level tables (or PoB) show the bleed setup beating Charged Slash on single target.
+2. You can afford a 1H sword with flat physical damage plus a targe with life and resistances, without losing 75% res.
+3. Uncut gems are ready: Haemorrhage and Engage at a decent level (use the Hooded One's reshaping, L887, on the gems you
+   drop).
+4. Your resistances and life hold up with the new gear (the shield adds block, but you lose the 2H's damage mods).
+
+Until then, Phase 1's Charged Slash keeps clearing maps. If the bleed numbers disappoint on launch day, Phase 1 simply
+becomes the endgame build.
+
 ## Launch-day decision board
 
-The skeleton is **Duelist core + Knight branch**. Everything up to the first trial (S0–S1) is the same whichever branch
-wins, so you can start playing before every question below is answered. Run through this list on launch day (the 1.0
-tree, poe2db per-level tables and ideally PoB 1.0), then lock the plan.
+The skeleton is **Duelist core + an open ascendancy slot**. Everything up to the first trial (S0–S1) is the same
+whichever ascendancy wins, so you can start playing before every question below is answered. Run through this list on
+launch day (the 1.0 tree, poe2db per-level tables and ideally PoB 1.0), then lock the plan.
 
-### D1: Ascendancy, Knight or Master at Arms (decide before the first trial, ~Act 2)
+### D1: Ascendancy, Master at Arms or Knight (decide before the first trial, ~Act 2)
+The player's lean (2026-12-08): **Master at Arms is likely the better fit** for this build. A "master of a thousand
+forms of combat... skills and weaponry" (the only official text) suggests weapon-swap and multi-weapon play, which
+matches the two-phase plan (2H campaign → sword and board bleed). Knight stays the fallback because it's the only one with
+published nodes. Don't over-commit to Knight-only details (Glory, Valour, Squire) in the plan until D1 is settled.
+- **Deadline: the first trial.** In 0.x the ascendancy choice was **permanent per character** (`VERIFY-1.0`). If
+  Master at Arms isn't in the game on launch day and arrives later, a character that ascended as Knight can't switch.
+  Options in that case: (a) take Knight and accept it, (b) stall the first trial (play on without ascendancy points
+  until news on its timing), or (c) level a second Duelist later. Recommended: (a) for the league start, since the
+  campaign plan is ascendancy-neutral, unless GGG gives a date within days.
 - **Does Master at Arms exist at launch?** GGG contradicts itself: the patch notes and class page list it, the ExileCon
   press release says "a later date", Fextralife (~Dec 5) says Duelists get Knight only. Check the trial's ascendancy
   choice screen or poe2db on day 1.
-- **If it exists**, its nodes are entirely unknown. The only rumours are "third weapon slot" and "weapon quality grants
-  an extra effect", which poe2db itself labels "not official, could be fake". Pick it over Knight only if its first two
-  points give **both** a damage multiplier ≥ ~15% more (to match Lead the Crusade) **and** a defensive layer, with no
-  weapon or skill change needed. A third weapon set would at most be a QoL upgrade (e.g. a dedicated Parry set); it
-  isn't a reason to switch on its own.
-- **Default:** Knight. Nothing in the campaign plan depends on the second branch.
+- **If it exists, take it if its nodes support either phase.** What to look for:
+  - weapon-set mechanics (the "third weapon slot" rumour, poe2db labels it "not official, could be fake") that make the
+    2H → sword-and-board switch or a dedicated Parry set free;
+  - weapon quality / weapon-damage scaling (the second rumour) that would boost both a 2H and a 1H sword;
+  - anything for bleed, Parry, block, or stances;
+  - early power: its first two points should roughly match Lead the Crusade (15% more damage vs a lone boss, 15% less
+    damage taken while Surrounded).
+- **Knight:** all node numbers are known (see the Knight notes in research/knight.md). It covers the boss multiplier
+  (Lead the Crusade), shield defence (Righteous Bastion) and a tank (Squire, level 64).
 
 ### D2: Main skill, Charged Slash or a pivot (decide in Act 2–3, once gem tables exist)
 | Trigger (check on poe2db / in game) | Action |
@@ -360,7 +413,8 @@ tree, poe2db per-level tables and ideally PoB 1.0), then lock the plan.
 | Charged Slash spin projectiles **can** hit the same target repeatedly, or the gem-20 spin is ≥ ~150% per projectile | Stay. Charged Slash is the clear **and** single-target skill |
 | Spin projectiles can't overlap on one target, **and** bosses feel slow by Act 3 | Keep Charged Slash for clear; move single target to **Earthrend + Galvanising Blades + Seething Metal** (the "lightning Buried Blade" setup several guide sites propose) |
 | Global % phys **doesn't** apply to converted lightning | Path for lightning / elemental attack nodes only, no phys |
-| Bleed per-level numbers look strong (Haemorrhage final strike 400% rupture `[poe2db, gem 20]`) **and** you have currency for a bleed weapon | Pivot to **Bleed Knight** in early maps via Hooded One reshaping (same weapon base, same tree area) |
+| Bleed per-level numbers look strong (Haemorrhage final strike 400% rupture `[poe2db, gem 20]`) **and** you have currency for a 1H sword + targe | Switch to **Phase 2, bleed sword and board** (see Two-phase plan) via Hooded One reshaping |
+| On day 1 another non-channelled sword skill is clearly overtuned (e.g. Earthrend → Blade Plunge) | Use it as the Phase 1 main skill instead; the stage plan stays the same |
 | Cyclone (49 mana/s, 78% `[poe2db, gem 20]`) or Worldcutter turn out to be the only things that work | Not for this guide (channelled). Note: Mobalytics reports Cyclone was bugged to 2× damage and Worldcutter overtuned at the LA event; expect both to be fixed |
 
 ### D3: Spirit budget (decide when the Squire is unlocked)
@@ -372,9 +426,12 @@ and drop Seething Metal until you have more Spirit.
 ### D4: Squire setup (Esteemed Mentor)
 - Check whether supports in the Squire's gems count toward your one-support-per-character limit. If they do, give it
   **no supports** and spend your supports on Charged Slash.
-- One source says the Squire's granted skills need character level 64 in the tooltip; check whether the Squire
-  works at the 2nd trial or only later. If it's level-gated, take Honourbound at the 2nd trial and the Squire at the
-  3rd.
+- **Confirmed from the official image (Knight1.jpg):** the granted skills **Summon Squire** and **Honourbound Blade**
+  both show "Requires: Level 64" (gem level 15). Lead the Crusade and the other passive notables have no level gate.
+  So in the campaign, the 2nd trial's points can't put a usable Squire on the field before ~Lv 64 (end of Act 6 /
+  early maps). Check on launch day whether the requirement scales or is fixed. If it's fixed, take **Righteous
+  Bastion** or Bannerlord (whatever is reachable and active below 64) at the 2nd trial, and Esteemed Mentor at the 3rd
+  trial when you're near 64.
 
 ### Ideas pool (unresearched, worth a look on day 1)
 - **Blade Plunge, Blade Conduit, Rain of Steel**: new sword skills that guide sites pair with Earthrend for a

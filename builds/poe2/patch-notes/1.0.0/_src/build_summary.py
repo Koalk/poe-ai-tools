@@ -32,6 +32,10 @@ EN = {
   ['up','Flasks','Recovery & charges ×2–2.5'],
   ['up','Charm slots','Up to 6 (was 3)'],
   ['down','Volatility','Removed from the game'],
+  ['up','Gem reshaping','Hooded One turns gems back into uncut ones for gold'],
+  ['up','Lineage supports','12 new'],
+  ['mix','Trigger supports','Now deal attack or spell damage to match the skill'],
+  ['mix','Spirit gemcutting','Raging Spirits moves to Witch · Convalescence removed'],
  ],
  'D':[
   ('warrior','Warrior',[
@@ -99,6 +103,10 @@ ES = {
   ['up','Frascos','Recuperación y cargas ×2–2,5'],
   ['up','Espacios de viales','Hasta 6 (antes 3)'],
   ['down','Volatilidad','Eliminada del juego'],
+  ['up','Remodelar gemas','El Encapuchado las devuelve a gemas sin tallar por oro'],
+  ['up','Soportes de linaje','12 nuevos'],
+  ['mix','Soportes de activación','Ahora hacen daño de ataque o hechizo según la habilidad'],
+  ['mix','Tallado de espíritu','Raging Spirits pasa a Bruja · Convalescence eliminada'],
  ],
  'D':[
   ('warrior','Guerrero',[

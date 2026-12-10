@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Storm Blade Duelist</title>
+<meta name="claude:search" content="A Path of Exile 2 version 1.0 build guide for a two-handed sword Duelist that clears with Charged Slash. It plans a fast campaign on Charged Slash and a later switch to bleed sword and shield, with the ascendancy (Master at Arms or Knight) left open. It shows the leveling route from level 1 to maps as a clickable timeline, the skill combo as a diagram, the gem-cutting order, gear and upgrade path, ascendancy order and a launch-day checklist. Dark arena styling with lightning-blue and gold accents, like a game build planner or leveling guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday hobby guide, read mid-game on a second screen; dense but calm
+IDEA a campaign route map pinned in the arena: stations along a road, each opening its kit list
+PICTURE the route timeline (levels 1 to 80, acts as bands, trials as gold gates) + the stance combo diagram
+COLOUR fixed night arena: charcoal-green ground, bone ink, lightning blue for the skill, Knight gold for ascendancy, blood red for warnings
+TYPE Cinzel (game-like carved caps) for titles + Alegreya Sans for text
+LAYOUT hero (art left, title and verdict right) then route band full width, stage detail under it; stacks on phone */
+:root{color-scheme:dark;--bg:#111619;--panel:#1a2125;--line:#2c363b;--ink:#ebe4d2;--dim:#a9a596;--bolt:#8fd3ff;--gold:#d6b16a;--blood:#e0606a;--ok:#9ccf8f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3vw,34px);color:var(--gold)}
+h3{font-size:19px}
+p{margin:.3em 0 .8em;max-width:70ch}
+a{color:var(--bolt)}
+img{max-width:100%}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:#151c20;border-block:1px solid var(--line)}
+nav.scroll{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;background:rgba(17,22,25,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:6px max(5vw,16px)}
+nav a{flex:none;color:var(--dim);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 0 60px rgba(143,211,255,.12)}
+.status{border:1px solid var(--blood);color:#f3c9cc;background:rgba(224,96,106,.08);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-top:16px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.fact b{display:block;font-family:Cinzel,serif;font-size:20px;color:var(--bolt)}
+.fact span{color:var(--dim);font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--dim);white-space:nowrap;vertical-align:1px}
+.t-pm{border-color:#5a7a52;color:var(--ok)}.t-db{border-color:#3d6b85;color:var(--bolt)}.t-est{border-color:#7a6a3e;color:var(--gold)}.t-unk{border-color:#7a3d43;color:var(--blood)}.t-off{border-color:#8a7442;color:#f0d79a}
+.route{overflow-x:auto;margin:10px 0 0;padding-bottom:6px}
+.route svg{display:block;width:100%;min-width:760px;height:auto}
+.route .st{cursor:pointer}
+.route .st:focus{outline:none}
+.route .st:focus-visible circle.o{stroke:var(--ink);stroke-width:3}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3{color:var(--bolt)}
+.card ul{margin:.2em 0;padding-left:1.2em}
+.card li{margin:.25em 0}
+.warn{border-color:#6b3238}
+.warn h3{color:var(--blood)}
+.full{grid-column:1/-1}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:15px}
+.gem{display:flex;align-items:center;gap:10px}
+.gem img{width:36px;height:36px;border-radius:6px;flex:none;box-shadow:0 0 0 1px var(--line)}
+.gem i{width:36px;height:36px;border-radius:6px;flex:none;background:#243036;display:grid;place-items:center;font-style:normal;color:var(--dim);font-size:13px}
+.n{white-space:nowrap}
+figure{margin:0}
+figcaption{color:var(--dim);font-size:15px;margin-top:8px;max-width:80ch}
+.combo{overflow-x:auto}
+.combo svg{display:block;width:100%;min-width:700px;height:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.ladder{display:grid;gap:10px;counter-reset:l}
+.rung{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.rung b.k{font-family:Cinzel,serif;font-size:30px;color:var(--gold);line-height:1}
+.asc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
+.asc img{border-radius:10px;border:1px solid var(--line)}
+.asc ol{padding-left:0;list-style:none;margin:0;display:grid;gap:10px}
+.asc li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.asc li b{color:var(--gold)}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:14px}
+.dec .card h3{color:var(--gold)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.chk input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--gold)}
+.chk.done span{color:var(--dim);text-decoration:line-through}
+.prog{font-size:15px;color:var(--dim)}
+button{font:inherit;color:var(--ink);background:#243036;border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--gold)}
+footer{color:var(--dim);font-size:15px}
+.phases{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch}
+.ph .gem img{width:52px;height:52px}
+.ph h3{margin:0}
+.ph ul{margin-top:10px}
+.p2{border-color:#6b3238}.p2 h3{color:var(--blood)}
+.arrow{align-self:center;font-family:Cinzel,serif;font-size:34px;color:var(--gold)}
+@media(max-width:760px){.phases{grid-template-columns:minmax(0,1fr)}.arrow{justify-self:center;transform:rotate(90deg)}}
+@media(max-width:900px){.stage,.two,.asc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero img{max-width:240px;margin:0 auto;display:block}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;display:flex;justify-content:space-between;gap:12px;text-align:right}.stack td::before{content:attr(data-l);color:var(--dim);text-align:left}}
+@media(prefers-reduced-motion:no-preference){.route .bolt{animation:flick 2.4s ease-in-out infinite}@keyframes flick{0%,100%{opacity:.55}50%{opacity:1}}}
+</style>
+</head>
+<body>
+<nav class="scroll" aria-label="Sections">
+<a href="#top">Overview</a><a href="#phases">Phases</a><a href="#route">Route</a><a href="#combo">Combo</a><a href="#gems">Gem cutting</a><a href="#gear">Gear</a><a href="#ascend">Ascendancy</a><a href="#launch">Launch day</a><a href="#open">Open questions</a>
+</nav>
+
+<header class="band" id="top"><div class="wrap hero">
+<img src="img/duelist.webp" alt="Duelist class illustration: a gladiator with sword and shield standing over a fallen foe in an arena">
+<div>
+<h1>Storm Blade Duelist</h1>
+<p>Two-handed sword Duelist, PoE2 1.0 league starter. Ascendancy open: Master at Arms is the likely pick, Knight the known fallback. Charged Slash clears the campaign with chaining lightning, Sand Scour is the panic button, and Earthrend blades handle bosses. Built for a safe, fast Act 1–6 on day 1 with no currency, then a switch to bleed sword and board in maps.</p>
+<div class="status"><b>Pre-launch draft, 8 Dec 2026.</b> No number here comes from Path of Building yet: PoB has no 1.0 support. Final pass on launch day (11 Dec) with the D1–D5 checklist below.</div>
+<div class="facts">
+<div class="fact"><b>Strong</b><span>Leveling, Acts 1–6</span></div>
+<div class="fact"><b>Good</b><span>Early maps</span></div>
+<div class="fact"><b>Unknown</b><span>Endgame (likely good)</span></div>
+<div class="fact"><b>0 currency</b><span>No unique needed at any stage</span></div>
+</div>
+<p style="margin-top:14px;font-size:15px">Labels: <span class="tag t-off">Official</span> patch notes / official images · <span class="tag t-pm">Patch-math</span> arithmetic on patch numbers · <span class="tag t-db">poe2db</span> pre-launch datamine · <span class="tag t-est">Estimate</span> 0.5 norms · <span class="tag t-unk">Unknown</span> no data · <span class="tag">VERIFY</span> 0.5 fact not confirmed for 1.0</p>
+</div></div></header>
+
+<section class="band" id="phases"><div class="wrap">
+<h2>Two phases: blast the campaign, then bleed</h2>
+<p>Level on the strongest raw-damage skill, then switch to bleed sword and board in early maps once it can scale.</p>
+<div class="phases">
+<div class="card ph"><div class="gem"><img src="img/Charged_Slash.webp" alt=""><div><h3>Phase 1 · Campaign</h3><span class="tag n">Lv 1 → ~65</span></div></div>
+<ul><li>Two-handed sword, Charged Slash (or whatever non-channelled sword skill is clearly overtuned on day 1).</li><li>No bleed investment: the tree's bleed sources and Bleed I–IV supports are gone <span class="tag t-off">Official</span>.</li><li>Also the fallback endgame if the bleed numbers disappoint.</li></ul></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="card ph p2"><div class="gem"><img src="img/Haemorrhage.webp" alt=""><div><h3>Phase 2 · Bleed sword and board</h3><span class="tag n">Early maps</span></div></div>
+<ul><li>One-handed sword + targe. Targes grant Parry <span class="tag t-off">Official</span>; Parry → Engage explodes and grants Frenzy; Haemorrhage ruptures bleeds, Perforate later.</li><li>Bleed ×2.0 per stack, ×1.6 duration <span class="tag t-pm">Patch-math</span>.</li><li>Herald of Blood replaces Herald of Thunder. If Knight: Righteous Bastion turns blocked damage into Guard.</li></ul></div>
+</div>
+<div class="card" style="margin-top:14px"><h3 style="color:var(--gold)">Switch when all four are true</h3>
+<ol style="margin:.2em 0;padding-left:1.3em"><li>Haemorrhage / Perforate numbers (poe2db tables or PoB) beat Charged Slash on single target.</li><li>You can afford a 1H sword with flat physical + a targe with life and res, still at 75% res.</li><li>Haemorrhage and Engage are cut at a decent level (Hooded One reshaping turns spare gems back into uncut ones).</li><li>Life and res hold with the new gear. Ascendancy respec cost in 1.0 is <span class="tag t-unk">Unknown</span>.</li></ol></div>
+</div></section>
+
+<section class="band alt" id="route"><div class="wrap">
+<h2>The route, level 1 to maps</h2>
+<p>Pick a stage on the road to see its kit. Gold gates are ascendancy trials; level targets are <span class="tag t-est">Estimate</span>.</p>
+<div class="route" role="group" aria-label="Leveling stages"><svg id="routeSvg" viewBox="0 0 1000 210" role="img" aria-label="Leveling route from level 1 to 80 across Acts 1 to 6 and maps, with eight stages and three ascendancy trials"></svg></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="combo"><div class="wrap">
+<h2>How the combo works</h2>
+<figure class="combo">
+<svg viewBox="0 0 980 330" role="img" aria-label="Hold Sand Scour to enter Ready Stance; from stance, Charged Slash becomes a spin firing 5 chaining lightning projectiles, Earthrend leaves a row of Buried Blades that the lightning charges, and Seething Metal launches floating swords">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a9a596"/></marker></defs>
+<g font-family="Alegreya Sans,sans-serif" font-size="15" fill="#ebe4d2">
+<rect x="10" y="125" width="170" height="80" rx="10" fill="#1a2125" stroke="#2c363b"/>
+<image href="img/Sand_Scour.webp" x="22" y="140" width="48" height="48"/>
+<text x="80" y="158" font-weight="700">Sand Scour</text><text x="80" y="178" fill="#a9a596">tap, keep holding</text>
+<line x1="180" y1="165" x2="258" y2="165" stroke="#a9a596" stroke-width="2" marker-end="url(#ar)"/>
+<text x="219" y="155" text-anchor="middle" fill="#a9a596" font-size="13">~0.3 s</text>
+<rect x="262" y="120" width="150" height="90" rx="45" fill="none" stroke="#d6b16a" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="337" y="160" text-anchor="middle" fill="#d6b16a" font-family="Cinzel,serif" font-size="17">Ready</text><text x="337" y="182" text-anchor="middle" fill="#d6b16a" font-family="Cinzel,serif" font-size="17">Stance</text>
+<path d="M412 150 C460 110 470 55 530 55" fill="none" stroke="#a9a596" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="412" y1="165" x2="528" y2="165" stroke="#a9a596" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M412 180 C460 220 470 275 530 275" fill="none" stroke="#a9a596" stroke-width="2" marker-end="url(#ar)"/>
+<text x="440" y="100" fill="#a9a596" font-size="13">packs</text><text x="440" y="250" fill="#a9a596" font-size="13">passive</text><text x="448" y="158" fill="#a9a596" font-size="13">bosses</text>
+<rect x="532" y="20" width="200" height="70" rx="10" fill="#1a2125" stroke="#8fd3ff"/>
+<image href="img/Charged_Slash.webp" x="542" y="31" width="48" height="48"/>
+<text x="600" y="50" font-weight="700">Charged Slash</text><text x="600" y="70" fill="#a9a596">spin version</text>
+<rect x="532" y="130" width="200" height="70" rx="10" fill="#1a2125" stroke="#2c363b"/>
+<image href="img/Earthrend.webp" x="542" y="141" width="48" height="48"/>
+<text x="600" y="160" font-weight="700">Earthrend</text><text x="600" y="180" fill="#a9a596">row of blades</text>
+<rect x="532" y="240" width="200" height="70" rx="10" fill="#1a2125" stroke="#2c363b"/>
+<image href="img/Seething_Metal.webp" x="542" y="251" width="48" height="48"/>
+<text x="600" y="270" font-weight="700">Seething Metal</text><text x="600" y="290" fill="#a9a596">Spirit 30</text>
+<g stroke="#8fd3ff" stroke-width="2" fill="none">
+<path d="M732 55 l40 -30 l20 12 l30 -20"/><path d="M732 55 l50 -8 l20 10 l40 -8"/><path d="M732 55 l55 12 l18 -6 l38 10"/><path d="M732 55 l45 28 l22 -4 l34 18"/><path d="M732 55 l30 40 l26 0"/>
+</g>
+<text x="852" y="50" fill="#8fd3ff" font-size="14">5 projectiles</text><text x="852" y="70" fill="#8fd3ff" font-size="14">chain 3 times each</text>
+<g fill="#d6b16a">
+<rect x="760" y="150" width="6" height="34" rx="2"/><rect x="785" y="150" width="6" height="34" rx="2"/><rect x="810" y="150" width="6" height="34" rx="2"/><rect x="835" y="150" width="6" height="34" rx="2"/>
+</g>
+<path d="M752 145 l14 -12 l10 8 l14 -12 l10 8 l14 -12 l10 8 l14 -12 l10 8" fill="none" stroke="#8fd3ff" stroke-width="1.6"/>
+<text x="852" y="160" fill="#ebe4d2" font-size="14">Buried Blades</text><text x="852" y="180" fill="#8fd3ff" font-size="14">lightning charges</text><text x="852" y="198" fill="#8fd3ff" font-size="14">them: zaps 0.6 s</text>
+<line x1="790" y1="96" x2="790" y2="128" stroke="#8fd3ff" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#ar)"/>
+<line x1="800" y1="205" x2="800" y2="238" stroke="#a9a596" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#ar)"/>
+<text x="752" y="270" fill="#ebe4d2" font-size="14">every 2 s a blade rises as a</text><text x="752" y="290" fill="#ebe4d2" font-size="14">floating sword (max 6); any skill</text><text x="752" y="310" fill="#ebe4d2" font-size="14">from Ready Stance launches them</text>
+</g>
+</svg>
+<figcaption>Hold Sand Scour for about 0.3 s to enter Ready Stance. The next sword skill uses its stronger version and ends the stance (Rending Dash, warcries and marks don't end it). Packs: stance → Charged Slash spin. Bosses: stance → Earthrend, then spam the plain Charged Slash, whose lightning charges the blades. Numbers: <span class="tag t-db">poe2db</span> at gem level 13. If you get stunned out of the hold, let go and press again.</figcaption>
+</figure>
+</div></section>
+
+<section class="band alt" id="gems"><div class="wrap">
+<h2>Gem cutting order</h2>
+<div class="two">
+<div>
+<h3>Uncut skill and Spirit gems</h3>
+<div class="scroll"><table class="stack" id="cutTable"><thead><tr><th>Uncut gem</th><th>Cut into</th><th>Tier</th><th>When</th></tr></thead><tbody></tbody></table></div>
+<p class="prog" style="margin-top:10px">Tier rule: guide sites say a tier N gem needs an uncut gem of level N; one source says 2N−1. Check the Gemcutting window on day 1 <span class="tag">VERIFY</span>.</p>
+</div>
+<div>
+<h3>Supports, in the order you get them</h3>
+<div class="scroll"><table class="stack" id="supTable"><thead><tr><th>#</th><th>Support</th><th>Goes on</th><th>Stage</th></tr></thead><tbody></tbody></table></div>
+<p class="prog" style="margin-top:10px">Each support can be used once per character. Lesser Jeweller's go to Charged Slash until it has 3 supports, then Sand Scour. No Gemcutter's Prisms until maps.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="gear"><div class="wrap">
+<h2>Gear and upgrade path</h2>
+<div class="two">
+<div>
+<h3>Defence targets by stage <span class="tag t-est">Estimate</span></h3>
+<div class="scroll"><table class="stack" id="defTable"><thead><tr><th>Checkpoint</th><th>Life</th><th>Ele res</th><th>Must have</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:22px">Weapon rule</h3>
+<p>Check every vendor in every town. Swap to a two-handed sword when its physical DPS is about 20% higher than yours, or it has flat lightning with similar physical DPS <span class="tag t-est">Estimate</span>. Local % physical on the weapon always counts; don't path for global % physical until we know it affects the converted lightning <span class="tag t-unk">Unknown</span>.</p>
+</div>
+<div class="ladder" id="ladder"></div>
+</div>
+</div></section>
+
+<section class="band alt" id="ascend"><div class="wrap">
+<h2>Ascendancy: still open</h2>
+<div class="two" style="margin-bottom:22px">
+<div class="card p2"><h3>Master at Arms · likely favourite</h3>
+<p>No nodes published. The only official line, "expert in a thousand forms of combat… the skills and the weaponry to prevail", suggests multi-weapon play, which fits the 2H campaign → sword-and-board switch. Its launch date is disputed <span class="tag t-unk">Unknown</span>.</p>
+<p style="margin:0">Rumours (poe2db marks them "not official, could be fake"): a third weapon slot, and weapon quality granting an extra effect.</p></div>
+<div class="card warn"><h3>Decide before the first trial</h3>
+<p>In 0.x the ascendancy choice was permanent per character <span class="tag">VERIFY</span>. If Master at Arms isn't out on day 1, ascending as Knight locks this character in. The campaign plan is the same either way up to Act 2, so this is the one hard deadline.</p>
+<p style="margin:0">See D1 on the launch-day board.</p></div>
+</div>
+<h3 style="color:var(--gold)">Fallback: Knight (all nodes known)</h3>
+<div class="asc">
+<figure><img src="img/knight.jpg" alt="Official Knight ascendancy tree image with notables Lead the Crusade, Honourbound, Oathsworn, Righteous Bastion, Glorious Entrance and Esteemed Mentor" loading="lazy"><figcaption>Official 1.0 image. Note both granted skills, Summon Squire and Honourbound Blade, show "Requires: Level 64".</figcaption></figure>
+<ol id="ascList"></ol>
+</div>
+</div></section>
+
+<section class="band" id="launch"><div class="wrap">
+<h2>Launch-day decision board</h2>
+<p>Everything up to the first trial is the same whichever way these go, so start playing and tick them off as answers come in. Ticks stay in this browser only. <span class="prog" id="prog"></span></p>
+<div class="dec" id="dec"></div>
+<p style="margin-top:14px"><button id="reset" type="button">Clear all ticks</button></p>
+</div></section>
+
+<section class="band alt" id="open"><div class="wrap">
+<h2>Open questions</h2>
+<div class="dec" id="openList"></div>
+<footer style="margin-top:28px">Source files: guide.md, theorycraft.md and research/ in builds/poe2/guides/charged-slash-knight. Gem icons and class art from poe2db.tw; Knight image from the official 1.0.0 patch notes.</footer>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=n=>n?`<img src="img/${n}.webp" alt="" loading="lazy">`:'<i>?</i>';
+const T={off:'<span class="tag t-off">Official</span>',pm:'<span class="tag t-pm">Patch-math</span>',db:'<span class="tag t-db">poe2db</span>',est:'<span class="tag t-est">Estimate</span>',unk:'<span class="tag t-unk">Unknown</span>',ver:'<span class="tag">VERIFY</span>'};
+const tg=s=>s.replace(/\[(off|pm|db|est|unk|ver)\]/g,(m,k)=>T[k]);
+
+const stages=[
+{id:'s0',k:'S0',name:'Start',lv:[1,4],act:'Act 1 opening',
+skills:['Starting skill: Bloodied Blade (devs at ExileCon). Sword Slash is the weapon default attack, 100% at gem 1 [db].','1st Uncut Skill Gem → Charged Slash; 2nd → Sand Scour.','1st Uncut Support → Innervate on Charged Slash.'],
+tree:['First 3 points: nearest attack / melee damage small nodes from the Duelist start (shared with Mercenary).'],
+gear:['The starting sword. Pick up every two-handed sword and compare.'],
+extra:[],safety:'No check yet. Just learn the plain Charged Slash.',boss:''},
+{id:'s1',k:'S1',name:'Act 1',lv:[4,15],act:'Act 1',
+skills:['Charged Slash: Innervate → Chain I → Rapid Attacks I.','Sand Scour: Vanguard I (Guard when you Stun).','Earthrend (uncut level 3+): Magnified Area I.','Dodge roll for movement until Rending Dash.'],
+tree:['Melee / attack damage cluster (3–5 points).','First life cluster on the way (2–3).','Lightning / elemental attack small nodes on the path.','+Str/+Dex when a gem level is blocked. Skip crit and bleed nodes.'],
+gear:['Two-handed sword by the weapon rule.','Life on every armour piece, any resistances.','Movement speed boots as soon as you see them.','Runes: damage in the weapon, resistances in armour.'],
+extra:['Spirit 30 (King in the Mist [ver]): Seething Metal if Earthrend is in your bar and the uncut Spirit gem is level 4+.','Free rewards: Crowbell, Una\'s Lute (+2 points each), Candlemass (+20 life), Beira (+10% cold) [ver].'],
+safety:'Life 400+ [est] · Charged Slash with 2+ supports · weapon upgraded in the last ~5 levels.',
+boss:'Fight next to Earthrend blades. Tap Sand Scour when the boss winds up a melee combo (backstep + Blind), then spin. Dodge roll big area hits; don\'t hold the stance through them.'},
+{id:'s2',k:'S2',name:'Act 2',lv:[15,28],act:'Act 2',trial:'Trial 1: Sekhemas',
+skills:['Charged Slash: 3 supports.','Sand Scour: Vanguard I → Stun I.','Earthrend: Magnified Area I → Thrill of the Kill.','Rending Dash (uncut 5+): usable inside Ready Stance.'],
+tree:['Continue attack / lightning damage.','Second life cluster before leaving the act, ≥ 4 life nodes by Lv 28 [est].','Weapon Set passive points on the same damage nodes.'],
+gear:['Fire and lightning res ~30% each [est].','Craft a good sword base: Transmute, Augment, Regal if 2 damage mods.'],
+extra:['Valley of the Titans: charm charges + charm slot [ver].','Rewards: Kabala, Final Letter (+2 each), Sisters of Garukhan (+10% lightning) [ver].','Trial of the Sekhemas floor 1: choose the ascendancy here, likely permanent [ver] (D1). Master at Arms: decide from its real nodes. Knight: Lead the Crusade, option 1 (15% more damage vs a lone Rare/Unique, 15% less taken while Surrounded) [off].','Rattlecage drops an Uncut Spirit Gem on first kill.'],
+safety:'Life 800+ [est] · fire / lightning res 30%+ · movement speed boots.',
+boss:'Kill summoned adds first (and, if Knight, Lead the Crusade only works while the boss is the only Rare/Unique nearby). Rending Dash out of ground effects.'},
+{id:'s3',k:'S3',name:'Act 3',lv:[28,40],act:'Act 3',
+skills:['Charged Slash: + Lightning Exposure (4th support; Exposure is now −30% res [off]).','Rending Dash: Momentum if spare.','Spirit +30: Herald of Thunder only if it exists in 1.0 [unk]; otherwise hold the Spirit (Squire if Knight).'],
+tree:['Stun threshold small cluster (melee gets Heavy Stunned a lot).','More life, then the first lightning damage notable.','Gem 13 needs 51 Str / 51 Dex [db].'],
+gear:['All three ele res ~40% [est].','Sword upgrade around Lv 30–35.','Flat lightning to attacks on gloves and rings.'],
+extra:['Venom Crypts: 25% stun threshold [ver].','Rewards: Silverfist, Sacrificial Heart (+2 each), Blackjaw (+10% fire) [ver].','If you skipped Sekhemas: Trial of Chaos here for the first ascendancy points.'],
+safety:'Life 1100+ [est] · ele res ~40% · Spirit 60 used.',
+boss:'Place Earthrend blades before the fight and stand in them. Sand Scour interrupts your own animation, so it works as a panic button mid-combo [db].'},
+{id:'s4',k:'S4',name:'Act 4',lv:[40,50],act:'Act 4',trial:'Trial 2',
+skills:['Charged Slash: + Elemental Penetration (5th support; replaced Lightning Penetration [off]).'],
+tree:['Finish the lightning / attack cluster nearest the start, next life notable, fix Str/Dex.'],
+gear:['Resistances 50%+ each [est].','Sword with 2+ damage mods: flat phys, flat lightning, local % phys, attack speed.'],
+extra:['Halls of the Dead: resistance options where short; attributes only if a gem is blocked [ver].','Abandoned Prison: life flask recovery; Kaimana: 30% global defences [ver].','Trial 2 → points 3–4. Pick with Phase 2 in mind if respecs are expensive. If Knight: Summon Squire shows "Requires Level 64" [off], so take a node that works now and leave Esteemed Mentor for trial 3.'],
+safety:'Life 1500+ [est] · ele res 50%+ · stun threshold node + Venom Crypts.',boss:''},
+{id:'s5',k:'S5',name:'Acts 5–6',lv:[50,64],act:'Acts 5–6 (new)',
+skills:['Unchanged. Greater Jeweller\'s on Sand Scour: Momentum moves here (never on both).'],
+tree:['Defence first: remaining life clusters and stun threshold, then damage.','Respec early filler that doesn\'t help the lightning projectiles once gold allows.'],
+gear:['75% fire / cold / lightning by the end of Act 6.','Boots 25%+ movement speed. Chaos res out of the negatives if cheap.'],
+extra:['24 new areas, 18 new bosses [off]; their rewards, and where the old Interlude rewards went (incl. +40 Spirit), are unknown [unk].','If Knight: at ~Lv 64 the Squire becomes usable; Spirit priority Squire > Seething Metal > Herald.'],
+safety:'Before maps: life 2000+ [est] · 75% ele res · 4–5 supports on Charged Slash · stun threshold invested.',
+boss:'Unknown bosses. Default: blades down, spin from Ready Stance, Sand Scour or roll on every telegraph.'},
+{id:'s6',k:'S6',name:'Early maps',lv:[64,75],act:'Maps',trial:'Trial 3',
+skills:['Chain I → Chain II, Rapid Attacks I → II, Vanguard I → II.','Earthrend: Galvanising Blades I, +3% more melee damage per nearby Buried Blade, max +15% [db].'],
+tree:['First jewel sockets (now behind notables [off]), more life, lightning / elemental attack notables.'],
+gear:['Rare two-handed sword with high physical DPS + flat lightning.','Consider a Chieftain Sword base: "Buried Blades are Ancestrally Boosted" [db].'],
+extra:['Trial 3 → points 5–6.','If Knight: Esteemed Mentor (Squire) if not taken, else Honourbound. Squire kit: cheap 2H sword, armour with res, 2–3 different melee gems (20% more damage per different skill used in 8 s [off]).'],
+safety:'Life 2800+ [est] · 75% res · chaos res ≥ 0 · Stone runes for stun threshold.',boss:''},
+{id:'s7',k:'S7',name:'Bleed switch',lv:[75,90],act:'Phase 2',trial:'Trial 4',
+skills:['Phase 2 kit [est]: Haemorrhage (main), Engage (Parry follow-up: explodes on Parried targets, grants a Frenzy Charge), Perforate (T5) for the drill\'s 400% more bleed magnitude [db].','Herald of Blood replaces Herald of Thunder (10–29% increased bleed magnitude) [off].','Keep Charged Slash in set II for clear until bleed clear feels fine.'],
+tree:['Respec lightning nodes into physical / attack damage, block and life. Node names wait for the 1.0 tree.'],
+gear:['One-handed sword: flat physical, local % physical, attack speed.','Targe (Str/Dex shield) with life + res; it grants Parry [off].'],
+extra:['Ascendancy for Phase 2: if Master at Arms, plan from its real nodes. If Knight: Lead the Crusade → Righteous Bastion (Guard = 25% of damage blocked) → Squire → Honourbound [off]. Respec cost in 1.0 [unk].','Only switch when the four checks in "Two phases" are true; otherwise stay on Charged Slash.'],
+safety:'Before switching: 75% res and life at least equal to Phase 1 with the new gear. PoB numbers once it supports 1.0.',boss:'Parry the boss\'s melee hits with the targe, Engage the Parried boss, then Haemorrhage for ruptures. If Knight, Lead the Crusade still needs the boss to be the only Rare/Unique nearby.'}
+];
+
+const route=document.getElementById('routeSvg'),stageEl=document.getElementById('stage');
+const X=lv=>40+(Math.min(lv,90)-1)/89*920;
+const acts=[[1,15,'Act 1'],[15,28,'Act 2'],[28,40,'Act 3'],[40,50,'Act 4'],[50,64,'Acts 5–6'],[64,90,'Maps']];
+let cur=0;
+const drawRoute=()=>{
+ let h='';
+ acts.forEach((a,i)=>{h+=`<rect x="${X(a[0])}" y="20" width="${X(a[1])-X(a[0])}" height="28" fill="${i%2?'#1a2125':'#202a2f'}"/><text x="${(X(a[0])+X(a[1]))/2}" y="39" text-anchor="middle" font-size="14" fill="#a9a596">${a[2]}</text>`});
+ h+=`<path d="M${X(1)} 120 L${X(90)} 120" stroke="#2c363b" stroke-width="10" stroke-linecap="round"/>`;
+ h+=`<path class="bolt" d="M${X(1)} 120 L${X(stages[cur].lv[1])} 120" stroke="#8fd3ff" stroke-width="4" stroke-linecap="round"/>`;
+ [1,10,20,30,40,50,60,70,80,90].forEach(l=>{h+=`<text x="${X(l)}" y="200" text-anchor="middle" font-size="13" fill="#a9a596">${l===90?'Lv 90':l}</text>`});
+ stages.forEach((s,i)=>{
+  const x=X(s.lv[0]===1?1:s.lv[0])+(i===0?0:0),sel=i===cur;
+  const cx=i===0?X(1):X((s.lv[0]+s.lv[1])/2);
+  if(s.trial){const gx=X(s.lv[0])+ (i===2?16:i===4?24:12);h+=`<g transform="translate(${gx} 62)"><rect x="-9" y="0" width="18" height="26" rx="9" fill="none" stroke="#d6b16a" stroke-width="2"/><line x1="0" y1="26" x2="0" y2="40" stroke="#d6b16a" stroke-width="1.5" stroke-dasharray="2 2"/></g>`}
+  h+=`<g class="st" tabindex="0" role="button" aria-label="Stage ${s.k}, ${esc(s.name)}, levels ${s.lv[0]} to ${s.lv[1]}" data-i="${i}"><circle class="o" cx="${cx}" cy="120" r="${sel?20:15}" fill="${sel?'#8fd3ff':'#1a2125'}" stroke="${sel?'#ebe4d2':'#8fd3ff'}" stroke-width="2"/><text x="${cx}" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="${sel?'#111619':'#ebe4d2'}">${s.k}</text><text x="${cx}" y="164" text-anchor="middle" font-size="14" fill="${sel?'#ebe4d2':'#a9a596'}">${esc(s.name)}</text><text x="${cx}" y="181" text-anchor="middle" font-size="13" fill="#a9a596">${s.lv[0]}–${s.lv[1]}</text></g>`;
+ });
+ route.innerHTML=`<g font-family="Alegreya Sans,sans-serif">${h}</g>`;
+};
+const list=a=>a.length?`<ul>${a.map(x=>`<li>${tg(esc(x))}</li>`).join('')}</ul>`:'';
+const showStage=i=>{
+ cur=i;drawRoute();const s=stages[i];
+ stageEl.innerHTML=`<div class="card full"><h3 style="color:var(--ink);font-size:24px">${s.k} · ${esc(s.name)} <span class="tag n">Lv ${s.lv[0]}–${s.lv[1]}</span>${s.trial?` <span class="tag t-off">${esc(s.trial)}</span>`:''}</h3></div>
+ <div class="card"><h3>Skills and supports</h3>${list(s.skills)}</div>
+ <div class="card"><h3>Passive tree</h3>${list(s.tree)}<p class="prog">Node names wait for the 1.0 tree data.</p></div>
+ <div class="card"><h3>Gear</h3>${list(s.gear)}</div>
+ <div class="card"><h3>Spirit, rewards and trials</h3>${list(s.extra)||'<p class="prog">Nothing new at this stage.</p>'}</div>
+ <div class="card warn ${s.boss?'':'full'}"><h3>Safety check</h3><p>${tg(esc(s.safety))}</p></div>
+ ${s.boss?`<div class="card"><h3>Boss tips</h3><p>${tg(esc(s.boss))}</p></div>`:''}`;
+};
+route.addEventListener('click',e=>{const g=e.target.closest('.st');if(g)showStage(+g.dataset.i)});
+route.addEventListener('keydown',e=>{const g=e.target.closest('.st');if(!g)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();showStage(+g.dataset.i);route.querySelector(`.st[data-i="${cur}"]`).focus()}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showStage(Math.max(0,Math.min(stages.length-1,cur+(e.key==='ArrowRight'?1:-1))));route.querySelector(`.st[data-i="${cur}"]`).focus()}});
+showStage(1);
+
+const cuts=[
+['1st Uncut Skill Gem','Charged_Slash','Charged Slash','T1 [db]','S0, Lv 1–2'],
+['2nd Uncut Skill Gem','Sand_Scour','Sand Scour','T1 [db]','S0'],
+['Uncut Skill, level 3+','Earthrend','Earthrend','T3 [db]','S1, Act 1'],
+['Uncut Spirit, level 4+','Seething_Metal','Seething Metal (30 Spirit)','T4 [db]','S1, if Earthrend is slotted'],
+['Uncut Skill, level 5+','Rending_Dash','Rending Dash','T5 [db]','S2, Act 2'],
+['Uncut Spirit (2nd)','','Herald of Thunder if it exists, else keep','T? [unk]','S3, Act 3'],
+['Ascendancy (not a gem)','Summon_Squire','Summon Squire','Req. Lv 64 [off]','S5–S6'],
+['Phase 2','Haemorrhage','Haemorrhage','T3 [db]','Early maps, via Hooded One reshaping'],
+['Phase 2','Engage','Engage (Parry follow-up)','T1 [db]','Early maps'],
+['Phase 2, uncut 5+','','Perforate','T5 [db]','Maps']
+];
+document.querySelector('#cutTable tbody').innerHTML=cuts.map(c=>`<tr><td data-l="Uncut gem">${esc(c[0])}</td><td data-l="Cut into"><span class="gem">${icon(c[1])}${esc(c[2])}</span></td><td data-l="Tier" class="n">${tg(esc(c[3]))}</td><td data-l="When">${esc(c[4])}</td></tr>`).join('');
+
+const sups=[
+['Innervate','Charged Slash','S0'],['Vanguard I','Sand Scour','S1'],['Chain I','Charged Slash','S1'],['Rapid Attacks I','Charged Slash','S1'],['Magnified Area I','Earthrend','S1'],
+['Stun I','Sand Scour','S2'],['Thrill of the Kill','Earthrend','S2'],['Lightning Exposure (T4)','Charged Slash','S3'],['Momentum (T2)','Rending Dash → Sand Scour','S3 / S5'],
+['Elemental Penetration','Charged Slash','S4'],['Galvanising Blades I','Earthrend','S6'],['Chain II, Rapid Attacks II, Vanguard II','replace the I versions','S6'],['Magnified Area II (T3)','Earthrend','S6']
+];
+document.querySelector('#supTable tbody').innerHTML=sups.map((s,i)=>`<tr><td data-l="#" class="n">${i+1}</td><td data-l="Support">${esc(s[0])}</td><td data-l="Goes on">${esc(s[1])}</td><td data-l="Stage" class="n">${esc(s[2])}</td></tr>`).join('');
+
+const def=[['Act 1 boss','400+','–','2+ supports on Charged Slash'],['Act 2 boss','800+','30% fire / lightning','Movement speed boots'],['Act 3 boss','1100+','~40% all','Spirit 60 used'],['Act 4 boss','1500+','50%+','Stun threshold + Venom Crypts'],['Enter maps','2000+','75%','4–5 supports, stun threshold'],['Early maps','2800+','75%, chaos ≥ 0','Squire up, Stone runes']];
+document.querySelector('#defTable tbody').innerHTML=def.map(d=>`<tr><td data-l="Checkpoint">${esc(d[0])}</td><td data-l="Life" class="n">${esc(d[1])}</td><td data-l="Ele res">${esc(d[2])}</td><td data-l="Must have">${esc(d[3])}</td></tr>`).join('');
+
+const ladder=[
+['Day 1–3, zero currency','Self-crafted rares: Transmute and Augment two-handed sword bases, Regal ones with two damage mods, Exalt only a sword that already has three good mods. First Chaos / Exalted orbs buy cheap life + res rares and movement speed boots.'],
+['Early maps','Rare sword with flat phys + flat lightning + local % phys. 75% res with life on every slot. 5th support on Charged Slash; Gemcutter\'s Prisms go into Charged Slash.'],
+['Mid','Chieftain Sword or the highest physical DPS base with 4+ good mods. Jewels with life + damage. Flat lightning on gloves and rings. Chaos res.'],
+['High','Level 21 / quality 20 corrupted Charged Slash. Fractured weapon mods via the league\'s castle treasury material. +melee skill levels where they exist. A better weapon for the Squire (it can use uniques).']
+];
+document.getElementById('ladder').innerHTML='<h3>Upgrade path, cheap to expensive</h3>'+ladder.map((r,i)=>`<div class="rung"><b class="k">${i+1}</b><div><b>${esc(r[0])}</b><p style="margin:.2em 0 0">${esc(r[1])}</p></div></div>`).join('')+'<p class="prog">Prices are unknown until the economy exists. No sword unique on poe2db supports this setup.</p>';
+
+const asc=[
+['1–2','Lead the Crusade','Option 1: 15% more damage while a single Rare/Unique is in your Presence, 15% less damage taken while Surrounded. Plus 3 Glory every 2 s for Glory skills. [off]','Act 2'],
+['3–4','Esteemed Mentor → Summon Squire','Reviving tank: 80% less damage taken, +30% ele res, uses melee gems you give it. Requires level 64 [off]: if that holds, take a node that works now at trial 2 and this at trial 3.','Act 4 or maps'],
+['5–6','Honourbound','Valour builds while a Rare/Unique is near (4 per 2 s) [off]; at full, each Strike spends 5 for Waves of Justice. Wave damage [unk].','Maps'],
+['7–8','Oathsworn','Random non-damaging Shrine buff for 20 s when you become Honourbound. Righteous Bastion instead if you run a shield or Parry. [off]','Endgame']
+];
+document.getElementById('ascList').innerHTML=asc.map(a=>`<li><b>Points ${esc(a[0])}: ${esc(a[1])}</b> <span class="tag n">${esc(a[3])}</span><p style="margin:.3em 0 0">${tg(esc(a[2]))}</p></li>`).join('');
+
+const dec=[
+{id:'d1',t:'D1 · Master at Arms or Knight',when:'Before trial 1 (Act 2): likely permanent',items:['Is Master at Arms on the ascendancy screen? (GGG sources disagree on whether it launches)','Confirm whether the ascendancy choice is still permanent in 1.0','Its nodes: weapon-set tricks (rumoured third weapon slot) that make the 2H → sword-and-board switch free?','Weapon quality or weapon-damage scaling that helps both phases?','Anything for bleed, Parry, block or stances?','Do its first 2 points match Lead the Crusade\'s early power?','If it isn\'t out: take Knight, or hold the first trial only if GGG gives a date within days']},
+{id:'d2',t:'D2 · Stay on Charged Slash or pivot',when:'Acts 2–3',items:['poe2db: per-level table for Charged Slash (gem 20 spin ≥ ~150% per projectile?)','Can spin projectiles hit the same target more than once?','Does global % physical apply to the converted lightning?','If bosses are slow: move single target to Earthrend + Galvanising Blades + Seething Metal','Bleed pivot for maps only if Haemorrhage numbers look strong']},
+{id:'d3',t:'D3 · Spirit budget',when:'Act 3 onward',items:['If Knight: Squire Spirit cost (a guess of 100 is unconfirmed)','Does Herald of Thunder exist in 1.0, and its cost','Where did the old Interlude +40 Spirit go','Priority: Squire (if Knight) > Seething Metal > Herald']},
+{id:'d4',t:'D4 · Squire setup (Knight only)',when:'Trial 2–3',items:['Is "Requires Level 64" on Summon Squire fixed or does it scale?','Pick trial 2 points based on that answer','Do supports in the Squire\'s gems count toward your one-per-character limit?','If yes: give the Squire no supports']},
+{id:'d5',t:'D5 · PoB pass',when:'When PoB supports 1.0',items:['Build per-stage tree specs S1–S7 with real node names','Export the PoB code (also imports into Solved Exile)','Export the in-game Build Planner guide','Replace every Estimate life / res target with PoB numbers']}
+];
+let ticks={};try{ticks=JSON.parse(localStorage.getItem('sbk-ticks')||'{}')}catch(e){}
+const decEl=document.getElementById('dec'),prog=document.getElementById('prog');
+const renderDec=()=>{
+ let n=0,d=0;
+ decEl.innerHTML=dec.map(c=>`<div class="card"><h3>${esc(c.t)}</h3><p class="prog">${esc(c.when)}</p>${c.items.map((it,j)=>{const k=c.id+'-'+j,on=!!ticks[k];n++;if(on)d++;return `<label class="chk ${on?'done':''}"><input type="checkbox" id="${k}" data-k="${k}" ${on?'checked':''}><span>${esc(it)}</span></label>`}).join('')}</div>`).join('');
+ prog.textContent=`${d} of ${n} checked.`;
+};
+decEl.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)ticks[k]=Date.now();else delete ticks[k];try{localStorage.setItem('sbk-ticks',JSON.stringify(ticks))}catch(x){}renderDec();document.getElementById(k)?.focus()});
+document.getElementById('reset').addEventListener('click',()=>{ticks={};try{localStorage.removeItem('sbk-ticks')}catch(x){}renderDec()});
+renderDec();
+
+const open=[
+['Blocking','1.0 passive tree data (no node names yet)','PoB 1.0 support: no DPS, EHP or PoB code until then'],
+['Skills','Per-level tables for every sword gem except Sword Slash','Spin projectile overlap on one target','Seething Metal damage, Waves of Justice damage','Blade Eruption and Sharpened Blades effects','Stun I and Elemental Penetration tiers'],
+['Ascendancy','Master at Arms: launch timing and every node','Is the ascendancy choice permanent in 1.0, and the respec cost','Knight small nodes: which path each sits on','Squire Spirit cost and support limit'],
+['Campaign','All Act 1–4 reward locations (VERIFY)','Where the Interlude rewards went (+40 Spirit, points, +5% life)','Act 5–6 bosses and rewards, second trial location','Campaign resistance penalties','Level of the Act 1 Uncut Spirit Gem']
+];
+document.getElementById('openList').innerHTML=open.map(o=>`<div class="card"><h3>${esc(o[0])}</h3><ul>${o.slice(1).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
