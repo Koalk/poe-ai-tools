@@ -95,8 +95,12 @@ Implications:
 
 ### 3.4 Common build patterns
 
+**Many builds use just one set**, and that's fine: put the same weapon in both sets and allocate the weapon set points
+identically, so they act as normal points. A second set is only worth the complexity when it gains something concrete.
+
 | Pattern | Set 1 | Set 2 | Weapon set points |
 |---|---|---|---|
+| **Single set (default)** | main weapon | same weapon ("use in both sets") | identical on both sets |
 | Two weapon types | main skill weapon (e.g. bow) | second skill weapon (e.g. spear, mace) | each set's weapon nodes and damage type |
 | Damage vs utility | damage weapon | sceptre / focus for Spirit, curses, buffs, banners | Set 2: duration, curse, aura effect |
 | Clear vs single target | clear skill weapon | boss skill weapon | specialise each set |

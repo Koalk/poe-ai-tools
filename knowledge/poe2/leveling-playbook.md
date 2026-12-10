@@ -46,9 +46,12 @@ and a PoB spec for it), **Gear** (bases, key mods, uniques worth using, vendor t
 - Spirit: 30 at Act 1 (Freythorn) is the first reservation window. Plan exactly what goes into it (e.g. a herald, a
   minion, a companion, a buff) and what the next 30 at the Bog Witch adds.
 
-## 3b. Weapon set plan (required in every guide)
+## 3b. Weapon set plan (decide it in every guide)
 
-Weapon swap is free power while leveling, so plan it on purpose (mechanics.md §3):
+**A single set is a valid, often best, answer**: same weapon in both sets, weapon set points allocated the same on
+both, nothing to manage. Use two sets only when it gains something concrete: a second skill that needs another weapon
+type, Spirit from a sceptre, buff snapshotting, or clearly better specialised trees. Say which you chose and why. If
+you use two sets (mechanics.md §3):
 - **When to split the sets**: early on, both sets usually hold the same weapon (right-click the set button: "use in
   both sets"). Split when the build has a second skill that needs another weapon type, a Spirit sceptre, or enough
   weapon set points (after ~Act 2) to make two specialised trees worth it.

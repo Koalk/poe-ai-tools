@@ -32,12 +32,12 @@ How the build makes damage (main multipliers) and how it survives (layers). Use 
 | Slot | Gem | Supports (priority order) | Weapon set (1 / 2 / both) | Notes |
 |---|---|---|---|---|
 
-**Weapon sets:** Set 1 = ___ · Set 2 = ___ (or "same weapon in both sets") · Spirit on Set 1 ___ / Set 2 ___
+**Weapon sets:** single set (same weapon in both) **or** Set 1 = ___ · Set 2 = ___ · why two sets ___ · Spirit Set 1 ___ / Set 2 ___
 
 **Passive tree** (PoB spec "S1 Act 1"): allocation order
 1. ...
 
-**Weapon set points** (from quest rewards so far: __): Set 1 → ___ · Set 2 → ___
+**Weapon set points** (from quest rewards so far: __): single set → same nodes on both · or Set 1 → ___ · Set 2 → ___
 
 **Gear priorities:** ...
 **Spirit (30 from Freythorn):** ...
