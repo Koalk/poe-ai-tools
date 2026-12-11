@@ -27,7 +27,8 @@
 # - Endgame rules are anchored at [[0600]] (the first hiding section) so Strict+ variants can't hide the build's
 #   gear before these rules see it. They are split by UnidentifiedItemTier so NeverSink's "this rare rolled high"
 #   signal (tier >= 4) still gets a sound; low-tier rares get only a quiet crimson border.
-# - Build colour: crimson (bleed). Big 2H swords: gold text. Shield set (1H sword + Targe): white text.
+# - Build colour: crimson (bleed) border, background and minimap icon. Text colour is never set, so the item
+#   name keeps its rarity colour (white normal, blue magic, yellow rare, or NeverSink's orange ilvl 82+ rare marker).
 
 name: "Storm Blade Duelist 1.0"
 league: "Conquerors of Wraeclast"
@@ -45,7 +46,6 @@ layers:
             Rarity Rare
             Class == "Two Hand Swords"
             SetFontSize 45
-            SetTextColor 255 200 60 255
             SetBorderColor 200 0 30 255
             SetBackgroundColor 70 0 10 240
             PlayAlertSound 2 250
@@ -64,7 +64,6 @@ layers:
             Rarity Normal Magic
             Class == "Two Hand Swords"
             SetFontSize 40
-            SetTextColor 255 200 60 255
             SetBorderColor 200 0 30 200
             SetBackgroundColor 40 0 5 220
             MinimapIcon 2 Red Diamond
@@ -98,7 +97,6 @@ layers:
             UnidentifiedItemTier >= 4
             AreaLevel >= 65
             SetFontSize 45
-            SetTextColor 255 255 255 255
             SetBorderColor 220 0 40 255
             SetBackgroundColor 90 0 15 255
             PlayAlertSound 3 300
@@ -135,7 +133,6 @@ layers:
             Class == "One Hand Swords"
             HasExplicitMod >=1 "Merciless"
             SetFontSize 45
-            SetTextColor 255 255 255 255
             SetBorderColor 220 0 40 255
             SetBackgroundColor 47 0 74 255
             PlayAlertSound 3 300
@@ -155,7 +152,6 @@ layers:
             ItemLevel >= 81
             AreaLevel >= 65
             SetFontSize 40
-            SetTextColor 200 200 200 255
             SetBorderColor 200 0 30 230
             SetBackgroundColor 30 30 30 230
             MinimapIcon 2 White Diamond
