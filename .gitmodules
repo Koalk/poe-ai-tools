@@ -1,3 +1,6 @@
 [submodule "vendor/neversink-filter"]
 	path = vendor/poe1/neversink-filter
 	url = https://github.com/NeverSinkDev/NeverSink-Filter.git
+[submodule "vendor/poe2/neversink-filter"]
+	path = vendor/poe2/neversink-filter
+	url = https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2.git

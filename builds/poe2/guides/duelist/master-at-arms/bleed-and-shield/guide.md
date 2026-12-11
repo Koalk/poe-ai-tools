@@ -71,6 +71,8 @@ How it deals damage:
 4. **Seething Metal** (Spirit, 30) `[poe2db]`: every 2s a Buried Blade in your Presence becomes a floating sword (max 6).
    Using a skill **from Ready Stance** launches them. Its damage is `[Unknown]`.
 5. **Innervate** (L1326): 25% of damage gained as extra Lightning for 5s after you Shock. The plain slash keeps it up.
+   poe2db also shows **50% less chance to Shock** on it. Charged Slash's 325% more Shock chance should cover that, but
+   check it on launch.
 6. **Master at Arms, Manifold Master**: a free Weapon Mastery per weapon set. **Ruin** = "Strikes deal Splash
    Damage" (Charged Slash, Sand Scour and Engage are Strikes) `[ascendancy text]`. It also gives 20% reduced attribute
    requirements on **weapons** (not gems: the 86/86 Str/Dex at gem 20 still comes from the tree and gear).
@@ -146,6 +148,9 @@ General rules for the whole campaign:
 - **Attributes:** sword gems need equal Str and Dex (51/51 at gem 13, 86/86 at gem 20 `[poe2db]`). Take +Str/+Dex small
   nodes on your path whenever a gem level-up is blocked.
 - **Supports are character-unique:** every support appears once in the tables below. Don't copy one to a second skill.
+  `[VERIFY-1.0]` One guide site says regular supports can be reused on several skills since 0.3, and only lineage and
+  Spirit supports are unique. Check the gem panel on launch. If reuse is allowed, put Elemental Penetration and
+  Lightning Exposure on Earthrend too ([research](research/stances-and-supports-1.0.md)).
 - **League mechanic:** the Varric supply caches (L22) are optional XP/loot. Grab the ones on your path; don't detour.
 
 ### Stage S0: Level 1 → first uncut gems (Lv ~1–4)
@@ -563,6 +568,15 @@ Statuses updated 2026-12-08 from [research/](research/). **Resolved** items stay
     Chaos in Act 3, as in 0.5.) The official notes only say Interlude content "has been moved elsewhere in the game".
 17. Campaign resistance penalties in 1.0. All life/res stage targets here are `[Estimate]` from 0.5 melee norms.
 18. Uncut Spirit Gem level from the King in the Mist (needs level 4+ for Seething Metal).
+
+**Stances and supports (launch day, see [research](research/stances-and-supports-1.0.md))**
+19. Does a weapon-set swap end Ready / Blood / Sand Stance? This decides whether the phase-2 set 1 → set 2 combo can
+    carry a stance across.
+20. Are supports character-unique in 1.0, or reusable (see S0 note)?
+21. Innervate's "50% less chance to Shock": is Shock uptime on Charged Slash still near-permanent?
+22. Perforate Blood Nova / Sand Disk numbers: 312% / 326% (sword-gems.md) vs 121–265% / 71–156% (poe2db).
+23. Supports to test: Amplification (Charged Slash), Electromagnetism (pack clear), Defensive Stance (Sand Scour),
+    Blade Eruption (Earthrend), Wind Blades on Rending Dash (phase 2). Never put Blood Reave on a bleed applier.
 
 **Re-check after launch / the first hotfix**
 - poe2db gem tables → redo the A vs B (bleed) comparison in theorycraft.md.
