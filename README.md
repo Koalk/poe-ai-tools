@@ -1,14 +1,14 @@
 # poe-filter-overlay
 
-Tooling and data for Path of Exile 1 and 2. Currently the filter-overlay tool is
-PoE 1 only; PoE 2 has a home but no tooling yet.
+Tooling and data for Path of Exile 1 and 2. The filter-overlay tool works for both games
+(`--game poe1|poe2`).
 
 ## Layout
 
 ```
 builds/poe1/, builds/poe2/     per-game build data (YAML)
-vendor/poe1/                   vendored upstream filters (NeverSink submodule)
-vendor/poe2/                   (future) PoE 2 upstream resources
+vendor/poe1/neversink-filter/  NeverSink-Filter (PoE 1) submodule
+vendor/poe2/neversink-filter/  NeverSink-Filter-for-PoE2 submodule
 out/poe1/, out/poe2/           generated filters (gitignored)
 src/poe_filter_overlay/        Python package / CLI
 knowledge/poe2/                PoE2 build knowledge base (for the poe2-build-architect agent)
@@ -85,6 +85,16 @@ uv run poe-filter-overlay apply \
   --output out/poe1/ed-contagion-regular.filter
 ```
 
+PoE 2: add `--game poe2`. Builds are then looked up under `builds/poe2/`, the NeverSink files are
+`NeverSink's filter 2 - <strictness>.filter`, and `--neversink-path` defaults to `vendor/<game>/neversink-filter`:
+
+```bash
+uv run poe-filter-overlay apply --game poe2 \
+  --build storm_blade_master_at_arms_1_0 \
+  --strictness regular \
+  --output out/poe2/storm-blade-regular.filter
+```
+
 Strictness options: `soft`, `regular`, `semi_strict`, `strict`, `very_strict`,
 `uber_strict`, `uber_plus_strict` (maps to NeverSink's `0-SOFT` through `6-UBER-PLUS-STRICT`
 variants).
@@ -95,8 +105,9 @@ release.
 
 ## Workflow for a new league/build
 
-1. `git submodule update --remote vendor/poe1/neversink-filter` once NeverSink publishes the
-   new league's release.
+1. `git submodule update --remote vendor/<game>/neversink-filter` once NeverSink publishes the
+   new league's release. For PoE 2, also check GGG's "Item Filter Information" post for the patch
+   (1.0: `builds/poe2/patch-notes/1.0.0/item-filter-information.md`) for renamed or split item classes.
 2. Add a new `builds/poe1/<name>.yaml` (or edit an existing one) — no code changes needed.
 3. `apply --check` first, review the summary.
 4. `apply` for real, review the diff (`git diff --no-index` between the vendored file

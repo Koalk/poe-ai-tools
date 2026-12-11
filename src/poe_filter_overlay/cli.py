@@ -4,6 +4,9 @@
         --strictness regular --neversink-path vendor/poe1/neversink-filter \\
         --output out/poe1/my-personalized.filter
 
+    poe-filter-overlay apply --game poe2 --build storm_blade_master_at_arms_1_0 \\
+        --strictness regular --output out/poe2/storm-blade-regular.filter
+
 Add --check to print the summary without writing an output file — useful for
 sanity-checking anchors/rules against a newly-updated NeverSink submodule
 before committing to a real personalized filter.
@@ -21,14 +24,22 @@ from .model import BuildConfig, OverlayResult
 from .overlay import apply_rules
 from .parser import parse_filter
 
-_STRICTNESS_FILENAMES = {
-    "soft": "NeverSink's filter - 0-SOFT.filter",
-    "regular": "NeverSink's filter - 1-REGULAR.filter",
-    "semi_strict": "NeverSink's filter - 2-SEMI-STRICT.filter",
-    "strict": "NeverSink's filter - 3-STRICT.filter",
-    "very_strict": "NeverSink's filter - 4-VERY-STRICT.filter",
-    "uber_strict": "NeverSink's filter - 5-UBER-STRICT.filter",
-    "uber_plus_strict": "NeverSink's filter - 6-UBER-PLUS-STRICT.filter",
+_STRICTNESS_SUFFIXES = {
+    "soft": "0-SOFT",
+    "regular": "1-REGULAR",
+    "semi_strict": "2-SEMI-STRICT",
+    "strict": "3-STRICT",
+    "very_strict": "4-VERY-STRICT",
+    "uber_strict": "5-UBER-STRICT",
+    "uber_plus_strict": "6-UBER-PLUS-STRICT",
+}
+
+# NeverSink's file prefix per game: "NeverSink's filter - 1-REGULAR.filter" (PoE 1,
+# NeverSink-Filter) vs "NeverSink's filter 2 - 1-REGULAR.filter" (PoE 2,
+# NeverSink-Filter-for-PoE2).
+_GAME_FILE_PREFIXES = {
+    "poe1": "NeverSink's filter",
+    "poe2": "NeverSink's filter 2",
 }
 
 _STRICTNESS_LABELS = {
@@ -93,32 +104,37 @@ def _format_summary(build_name: str, result: OverlayResult) -> str:
     return "\n".join(lines)
 
 
-def _resolve_source_path(neversink_path: Path, strictness: str) -> Path:
-    filename = _STRICTNESS_FILENAMES.get(strictness)
-    if filename is None:
-        valid = ", ".join(sorted(_STRICTNESS_FILENAMES))
+def _resolve_source_path(neversink_path: Path, strictness: str, game: str = "poe1") -> Path:
+    suffix = _STRICTNESS_SUFFIXES.get(strictness)
+    if suffix is None:
+        valid = ", ".join(sorted(_STRICTNESS_SUFFIXES))
         raise SystemExit(f"unknown strictness {strictness!r}; expected one of: {valid}")
 
-    candidate = neversink_path / filename
+    candidate = neversink_path / f"{_GAME_FILE_PREFIXES[game]} - {suffix}.filter"
     if not candidate.is_file():
         raise SystemExit(f"expected NeverSink filter file not found: {candidate}")
     return candidate
 
 
-def _resolve_build_path(build: str) -> Path:
-    """Accept an explicit YAML path, or a build name looked up under builds/poe1/."""
+def _resolve_build_path(build: str, game: str = "poe1") -> Path:
+    """Accept an explicit YAML path, or a build name looked up under builds/<game>/."""
     if build.endswith((".yml", ".yaml")):
         return Path(build)
-    return Path("builds") / "poe1" / f"{build}.yaml"
+    return Path("builds") / game / f"{build}.yaml"
+
+
+def _default_neversink_path(game: str) -> Path:
+    return Path("vendor") / game / "neversink-filter"
 
 
 def apply_command(args: argparse.Namespace) -> int:
-    build_path = _resolve_build_path(args.build)
+    build_path = _resolve_build_path(args.build, args.game)
     if not build_path.is_file():
         raise SystemExit(f"build file not found: {build_path}")
 
     build = load_build(build_path)
-    source_path = _resolve_source_path(Path(args.neversink_path), args.strictness)
+    neversink_path = Path(args.neversink_path or _default_neversink_path(args.game))
+    source_path = _resolve_source_path(neversink_path, args.strictness, args.game)
 
     document = parse_filter(source_path.read_text(encoding="utf-8"))
     result = apply_rules(document, build)
@@ -131,7 +147,7 @@ def apply_command(args: argparse.Namespace) -> int:
     if not args.output:
         raise SystemExit("--output is required unless --check is passed")
 
-    header = _render_account_header(build, args.strictness, Path(args.neversink_path))
+    header = _render_account_header(build, args.strictness, neversink_path)
 
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -147,14 +163,19 @@ def build_parser() -> argparse.ArgumentParser:
     apply_parser = subparsers.add_parser(
         "apply", help="overlay a build's rules onto a NeverSink filter variant"
     )
+    apply_parser.add_argument(
+        "--game",
+        choices=sorted(_GAME_FILE_PREFIXES),
+        default="poe1",
+        help="which game's NeverSink filter and builds/ folder to use (default: poe1)",
+    )
     apply_parser.add_argument("--build", required=True, help="build name or path to a YAML file")
     apply_parser.add_argument(
-        "--strictness", required=True, choices=sorted(_STRICTNESS_FILENAMES)
+        "--strictness", required=True, choices=sorted(_STRICTNESS_SUFFIXES)
     )
     apply_parser.add_argument(
         "--neversink-path",
-        required=True,
-        help="path to the vendored NeverSink-Filter checkout (e.g. vendor/poe1/neversink-filter)",
+        help="path to the vendored NeverSink checkout (default: vendor/<game>/neversink-filter)",
     )
     apply_parser.add_argument("--output", help="where to write the personalized filter")
     apply_parser.add_argument(

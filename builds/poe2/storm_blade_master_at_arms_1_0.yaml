@@ -1,0 +1,170 @@
+# Storm Blade Duelist (Master at Arms): Charged Slash campaign -> bleed sword-and-board endgame
+# PoE2 1.0.0 "Conquerors of Wraeclast" league starter
+#
+# Guide:   builds/poe2/guides/duelist/master-at-arms/bleed-and-shield/guide.md
+# Filter info used: GGG "Full Release Item Filter Information" (pathofexile2.com/news/1420, 2026-12-11),
+#          summarised in builds/poe2/patch-notes/1.0.0/item-filter-information.md
+# NeverSink base: 1.0.0 (2026-12-11). Checked against GGG's 1.0 lists: no removed/renamed bases, no old
+#          "Shields" class, all new classes (swords, Targes, Daggers, Traps) and league currency covered.
+#
+# STAGES:
+#   1. Campaign (Acts 1-6, single weapon set): a big 2H sword for Charged Slash. Swap at ~20% higher pDPS.
+#   2. Early maps (Lv 65-72): the bleed pivot. Set 1 = 1H sword + Targe, Set 2 = a phys-heavy 2H sword.
+#   3. Endgame: same three weapon classes, now chasing high-tier rares and ilvl 81+ crafting bases.
+#
+# Design notes:
+# - Class names "One Hand Swords", "Two Hand Swords" and "Targes" are from GGG's 1.0 filter post. Targes do NOT
+#   match the old "Shields" class, and "Targes" isn't a substring of it, so any old rule silently misses them.
+# - Only one HasExplicitMod rule, using an affix name NeverSink 1.0 itself filters on ("Merciless", in its 1H
+#   Spears and 2H lists). Other affix names (flat phys/lightning, movement speed) are unverified for 1.0.
+#   Every other rule uses BaseType-free class/rarity/tier/ilvl conditions, so it keeps working as bases change.
+# - Leveling rules sit in NeverSink's own leveling sections and expire at AreaLevel 64, NeverSink 1.0's campaign
+#   cut-off (64 rules use AreaLevel <= 64; its endgame starts at >= 65).
+# - What NeverSink 1.0 already does (so these rules add style + strictness-proofing, not raw visibility):
+#   campaign rare 1H/2H swords and Targes are shown through Very Strict, normal/magic through Strict. In maps,
+#   rare swords/Targes are hidden from Semi-Strict up (ilvl 75+, unless tier >= 4) and mostly hidden from
+#   Strict up. The endgame rules below are what keep them on screen.
+# - Endgame rules are anchored at [[0600]] (the first hiding section) so Strict+ variants can't hide the build's
+#   gear before these rules see it. They are split by UnidentifiedItemTier so NeverSink's "this rare rolled high"
+#   signal (tier >= 4) still gets a sound; low-tier rares get only a quiet crimson border.
+# - Build colour: crimson (bleed). Big 2H swords: gold text. Shield set (1H sword + Targe): white text.
+
+name: "Storm Blade Duelist 1.0"
+league: "Conquerors of Wraeclast"
+game_type: "Path of Exile 2"
+source_build_guide: "builds/poe2/guides/duelist/master-at-arms/bleed-and-shield/guide.md"
+description: "Storm Blade Duelist (Master at Arms) overlay on NeverSink: 2H swords in the campaign, 1H sword + Targe and big 2H swords for the bleed endgame."
+
+layers:
+  leveling:
+    - id: lv_rare_2h_sword
+      anchor_section: "3602"
+      area_level_max: 64
+      block_text: |
+        Show
+            Rarity Rare
+            Class == "Two Hand Swords"
+            SetFontSize 45
+            SetTextColor 255 200 60 255
+            SetBorderColor 200 0 30 255
+            SetBackgroundColor 70 0 10 240
+            PlayAlertSound 2 250
+            PlayEffect Red
+            MinimapIcon 1 Red Diamond
+      notes: >
+        Campaign weapon: every rare 2H sword is a potential Charged Slash upgrade (guide rule: swap at ~20%
+        higher pDPS, or flat lightning at similar pDPS). Placed ahead of NeverSink's universal leveling rares so
+        swords stand out from other rare gear.
+
+    - id: lv_normal_magic_2h_sword
+      anchor_section: "3702"
+      area_level_max: 64
+      block_text: |
+        Show
+            Rarity Normal Magic
+            Class == "Two Hand Swords"
+            SetFontSize 40
+            SetTextColor 255 200 60 255
+            SetBorderColor 200 0 30 200
+            SetBackgroundColor 40 0 5 220
+            MinimapIcon 2 Red Diamond
+      notes: >
+        Normal/magic 2H swords during the campaign: a fresh higher-tier base often beats an older rare on pDPS,
+        and magic ones can carry flat phys/lightning. No sound, to keep it quiet. If it gets too noisy in Acts
+        1-2, lower area_level_max or drop Normal.
+
+    - id: lv_magic_boots_until_maps
+      anchor_section: "3702"
+      area_level_max: 64
+      block_text: |
+        Show
+            Rarity Magic
+            Class == "Boots"
+            SetFontSize 40
+            SetBorderColor 200 0 30 200
+            SetBackgroundColor 30 0 70 255
+      notes: >
+        NeverSink highlights magic boots only up to AreaLevel 32. The guide calls movement-speed boots the top
+        quality-of-life item, so this keeps magic boots visible for the whole campaign. A filter can't see the
+        movement-speed mod (affix name unverified), so this shows every magic boot; check them by hand.
+
+  endgame:
+    - id: eg_rare_weapon_set_gear_high_tier
+      anchor_section: "0600"
+      block_text: |
+        Show
+            Rarity Rare
+            Class == "One Hand Swords" "Two Hand Swords" "Targes"
+            UnidentifiedItemTier >= 4
+            AreaLevel >= 65
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 220 0 40 255
+            SetBackgroundColor 90 0 15 255
+            PlayAlertSound 3 300
+            PlayEffect Red
+            MinimapIcon 0 Red Diamond
+      notes: >
+        Bleed pivot gear (both weapon sets): Set 1 = 1H sword + Targe, Set 2 = big 2H sword. A high
+        unidentified tier means the rare rolled good mods: always worth identifying.
+
+    - id: eg_rare_weapon_set_gear
+      anchor_section: "0600"
+      block_text: |
+        Show
+            Rarity Rare
+            Class == "One Hand Swords" "Two Hand Swords" "Targes"
+            AreaLevel >= 65
+            SetFontSize 40
+            SetBorderColor 200 0 30 230
+            SetBackgroundColor 50 0 10 230
+            MinimapIcon 2 Red Diamond
+      notes: >
+        All other rares of the three classes stay visible in every strictness, with a quiet crimson border, no
+        sound. They're cheap upgrade checks in early maps, when the Set 1 / Set 2 pieces are bought or found.
+        If this gets noisy once geared, delete this rule and keep only the high-tier one.
+
+    - id: eg_identified_merciless_1h_sword
+      anchor_section: "0400"
+      block_text: |
+        Show
+            Mirrored False
+            Corrupted False
+            Identified True
+            Rarity Magic Rare
+            Class == "One Hand Swords"
+            HasExplicitMod >=1 "Merciless"
+            SetFontSize 45
+            SetTextColor 255 255 255 255
+            SetBorderColor 220 0 40 255
+            SetBackgroundColor 47 0 74 255
+            PlayAlertSound 3 300
+            PlayEffect Red
+            MinimapIcon 0 Red Star
+      notes: >
+        Identified Set 1 swords with "Merciless", the affix NeverSink 1.0 treats as top-tier on martial weapons
+        (its [[0400]] rule for Spears and 2H swords). NeverSink has no 1H sword version of that rule, so this
+        adds one. It fires on vendor items and anything identified, any area level.
+
+    - id: eg_crafting_bases_ilvl81
+      anchor_section: "0600"
+      block_text: |
+        Show
+            Rarity Normal
+            Class == "One Hand Swords" "Two Hand Swords" "Targes"
+            ItemLevel >= 81
+            AreaLevel >= 65
+            SetFontSize 40
+            SetTextColor 200 200 200 255
+            SetBorderColor 200 0 30 230
+            SetBackgroundColor 30 30 30 230
+            MinimapIcon 2 White Diamond
+      notes: >
+        White crafting bases for the build's weapon slots. NeverSink 1.0's economy crafting tiers ([[0700]])
+        use ilvl 82 / 81 / 79 thresholds but list no sword or Targe bases yet (no 1.0 prices), so this covers
+        that gap at its second threshold, 81. Exceptional bases (quality or sockets) are still caught earlier
+        by NeverSink's [[0300]].
+
+vendor_tips:
+  - "Campaign: check every vendor in every town for a 2H sword with ~20% higher pDPS than yours, or flat lightning at similar pDPS (guide weapon rule)."
+  - "Early maps: buy a 1H sword with flat physical damage and a Targe with life + resistances before switching to bleed; keep 75% resistances."

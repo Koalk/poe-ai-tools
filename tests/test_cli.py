@@ -112,3 +112,34 @@ def test_unknown_strictness_raises():
                 "--check",
             ]
         )
+
+
+POE2_VENDOR_PATH = REPO_ROOT / "vendor" / "poe2" / "neversink-filter"
+
+
+def _poe2_vendor_available() -> bool:
+    return (POE2_VENDOR_PATH / "NeverSink's filter 2 - 1-REGULAR.filter").is_file()
+
+
+@pytest.mark.skipif(not _poe2_vendor_available(), reason="PoE2 submodule not checked out")
+def test_poe2_game_uses_poe2_filenames_and_build_folder(tmp_path):
+    output_path = tmp_path / "poe2.filter"
+    exit_code = main(
+        [
+            "apply",
+            "--game",
+            "poe2",
+            "--build",
+            "storm_blade_master_at_arms_1_0",
+            "--strictness",
+            "uber_plus_strict",
+            "--neversink-path",
+            str(POE2_VENDOR_PATH),
+            "--output",
+            str(output_path),
+        ]
+    )
+    assert exit_code == 0
+    content = output_path.read_text(encoding="utf-8")
+    assert "# Game Type: Path of Exile 2" in content
+    assert 'Class == "One Hand Swords" "Two Hand Swords" "Targes"' in content
