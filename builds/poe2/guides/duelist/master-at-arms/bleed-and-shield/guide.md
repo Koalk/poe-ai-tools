@@ -116,6 +116,19 @@ valid Tier 1–2 support, and the real support replaces it as it unlocks. PoB's 
 stops it counting your evasion (27.9k → 26.0k EHP at Lv 85), which isn't true while you're not parrying. So the
 loadout DPS numbers are unchanged. The group is there so the gems and the in-game planner list it.
 
+### Bleed nodes and a jewel socket (2026-12-12, late) `[PoB-dev]`
+
+**Staggering Wounds** (15% increased Bleeding magnitude, 4 points from the loadout 11 tree) and **Non Lethal** (20%
+increased Bleeding duration, +1 point once you hold Staggering Wounds): both together are **+9.1% DPS (20.3k → 22.2k)**,
++18.4% bleed DPS, for 5 points. **Not for Phase 1**: Charged Slash has no bleed source, and Bloodied Blade's bleed is only
+2.8–3.9k DPS. Take them in the pivot (loadout 10) and Phase 2 (loadout 11), or as soon as Perforate is your main skill.
+Nothing is allocated in the loadouts yet.
+
+**Jewel sockets:** at the Lv 16 tree the nearest socket is **7 points** away (node 60735); from the Lv 45 tree (Act 3 end)
+**node 36044 is 1 point** off the path, and still is at Lv 85. So keep a jewel in your bag until about Act 3, then take
+36044. Loadouts 03, 04 and 06–09 weren't checked. The tool call `tree_path_to` **allocates** the node it reports on
+(it is not a preview): use `tree_allocate` with `preview` to look, and `tree_path_to` only to commit.
+
 ## What changed on 2026-12-12
 
 From your Lv 12 feedback (Sand Scour's backstep breaks the flow, Charged Slash supports feel weak, mana is fine),
