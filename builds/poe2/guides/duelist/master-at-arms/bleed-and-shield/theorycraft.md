@@ -109,6 +109,24 @@ lowers this further.
 | Spear: Blood Hunt (T7, consumes Bleeding), Rake | Another Blood Loss payoff | Rending Dash (70% of Blood Loss), Haemorrhage | No |
 | Dagger: Shroud (T1, 9 s cooldown) / Talisman: Pounce | Movement | Rending Dash (5 s cooldown, usable in Ready Stance) | No |
 
+### Leveling plan from Lv 10, applied 2026-12-12 (late; text only, PoB not reachable)
+
+The player's goal is a smooth campaign, not top-ladder numbers. Applied in guide.md ("Gems per stage from Lv 10"):
+
+| Socket / slot | Before | Now | Evidence |
+|---|---|---|---|
+| Charged Slash 2nd (Lv ~10–20) | Innervate | **Elemental Armament II** once a level-2 uncut support drops | `[PoB data]`: EA II = 25% more elemental, no condition. Innervate = 25% gain as lightning, conditional (PoB: "killed a Shocked enemy recently"), and **−50% Shock chance**. The PoB Lv 12 test had the condition forced on (119.6 vs 115.6), which flatters Innervate. `[LADDER]` 79% vs 8% at Lv 20–35 |
+| Charged Slash 3rd (Lesser, Act 3) | Elemental Armament II | **Rapid Attacks I** | `[LADDER]` 61% at Lv 20–35. Not measured against Innervate here `[Unknown]` |
+| Charged Slash 4th (Greater, Lv 45+) | Rapid Attacks II | RA I → **II** + **Ancestral Call I** (T4) | `[LADDER]` AC I 26% at Lv 45–64. AC not modelled `[Unknown]` |
+| Charged Slash 5th (Perfect, maps) | Elemental Penetration | AC I → **II** (T5) + Elemental Penetration | EP measured `[PoB-dev]`; AC II 60% at 65+ `[LADDER]` |
+| Bloodied Blade | Rage I, Defensive Stance, Cleaving Stance (Lesser #3) | Same supports, Cleaving Stance from **Lesser #2**; Rage III (T5) in maps | `[LADDER]` Rage III 52% at 65+ |
+| Spirit 30 / 60 / 100 | Seething Metal / Herald of Thunder / free | **Herald of Ash / War Banner / Herald of Blood (from Lv 64) or Seething Metal** | `[LADDER]` Herald of Ash 44%, War Banner 22% → 44% → 61%. Herald of Thunder needs 147 Dex at gem 19 `[PoB-dev]` |
+| Earthrend, Rending Dash | Core | **Optional** | `[LADDER]` 13–18% and 14–26% on Charged Slash |
+
+Loadouts to update when PoB is back: 02–09 (gems and Spirit only; trees, gear and config unchanged). The exact list is
+in guide.md under "PoB loadouts". Expected effect on `[PoB-dev]` numbers: lower for 02–05 if PoB keeps Innervate's
+condition forced on, unknown for 06–09 (Ancestral Call isn't modelled).
+
 ### Ladder time series (poe.ninja time machine + level brackets, 2026-12-12 evening) `[LADDER]`
 
 Method and full tables: [research/community-1.0-launch.md](research/community-1.0-launch.md#ladder-over-time-and-by-level-poeninja-pulled-2026-12-12-1730-utc).
