@@ -1,5 +1,8 @@
 # Sword archetypes in PoE2 1.0.0: patch theorycraft (pre-launch)
 
+> **Updated 2026-12-12:** new Charged Slash supports raise Phase 1 to **31.7k** at Lv 85 (was 21.2k), so the pivot is
+> now a defence-for-damage trade. See [Launch review 2026-12-12](#launch-review-2026-12-12-player-feedback-at-lv-12-pob-dev--community-data).
+>
 > **Superseded in part (2026-12-11):** PoB's dev branch now runs both phases. Results (leveling loadouts 09 and 11): Charged Slash
 > tap 21.2k DPS / 27.9k EHP vs Perforate sword and board 20.3k / 60.3k at Lv 85. Damage is about even; the pivot more
 > than doubles EHP. (An earlier 30.0k for Perforate had "enemy Shocked" left on by mistake.) Bleed comes from Perforate itself (Bleed I–IV are gone), and
@@ -15,6 +18,96 @@
 > still on 0.5.5 (checked 2026-12-10); expected shortly before release (L848). See "Passive tree" below.
 > **Launch-day re-check list:** [the last section](#launch-day-re-check-list). Re-run this file once the datamine is
 > complete.
+
+## Launch review 2026-12-12 (player feedback at Lv 12, PoB-dev + community data)
+
+Player report: Sand Scour's backstep breaks the flow through maps, Charged Slash's supports "don't do much", mana is
+fine outside bosses. Questions: better T1/T3 skills, Titan's Grip, and what to do with Manifold Master's third set.
+Community sources and their trust: [research/community-1.0-launch.md](research/community-1.0-launch.md).
+
+### Verdicts
+
+| Question | Verdict | Confidence | Reason |
+|---|---|---|---|
+| Replace Sand Scour as the Ready Stance entry | **Yes: Bloodied Blade (T1)** | `[PoB data]` text + poe.ninja + 3 guides | Bloodied Blade "whirls forward" and enters Ready Stance when held, so the combo moves you toward the pack instead of back. 92% of 5,058 Charged Slash Master at Arms on poe.ninja run it. Sand Scour becomes an optional boss stun finisher |
+| Charged Slash supports | **Lightning Attunement + Innervate**, then Elemental Armament II, Rapid Attacks II, Elemental Penetration | `[PoB-dev]` | +20% at Lv 12, +32% at Lv 45, +55% at Lv 53, **+49% at Lv 85** over the old set (Chain I/II and Lightning Exposure add 0 to hit damage in PoB) |
+| Titan's Grip in 1.0 | **Exists as Giant's Blood**; worth it only for Phase 2 (2H + Targe) after Vaal Artefacts | `[PoB-dev]` + `[Estimate]` on requirements | 8 points, +13.9% Perforate DPS, −10.9% life/EHP, keeps 43% block and Parry. 2H + 2H gives up block and Parry |
+| Third weapon set | **Real. Use it with the same weapon in every set**, different mastery per set | `[PoB data]` + live characters | Gains a mastery and 30 weapon set points per skill group for no gear cost. A mace or spear set adds nothing this build lacks (Parry already breaks armour; Rending Dash already cashes in Blood Loss) |
+| Pivot to bleed sword and board | **Now a defensive trade, not a damage-neutral one** | `[PoB-dev]` | With the new supports Phase 1 is 31.7k vs Phase 2's 20.3k (Giant's Blood: 23.1k), for 27.9k vs 60.3k EHP |
+
+### Charged Slash support test `[PoB-dev]`
+
+Method: a local `supportrank` hook swaps the supports of one skill group, recalculates and reads the main skill's DPS
+(loadout config: Standard Boss, act res penalty, enemy Shocked, enemy 30% lightning res unless noted). Tap = the plain
+slash, the main-skill number of every loadout.
+
+| Loadout (sockets) | Old supports | DPS | New supports | DPS | Change |
+|---|---|---|---|---|---|
+| 01 Lv 12 (2) | Innervate, Chain I | 119.6 | **Lightning Attunement, Innervate** | 143.2 | +19.7% |
+| 01 Lv 12 (2), enemy 0% res | Innervate, Chain I | 163.7 | Lightning Attunement, Innervate | 197.4 | +20.6% |
+| 01 Lv 12, spin projectiles | Innervate, Chain I | 69.5 | Lightning Attunement, Innervate | 83.0 | +19.4% |
+| 05 Lv 45 (3) | Innervate, Chain I, Rapid Attacks I | 2,313 | **+ Elemental Armament II** (no RA) | 3,056 | +32.1% |
+| 06 Lv 53 (4) | Innervate, Chain I, Rapid Attacks I, Lightning Exposure | 4,624 | **+ Rapid Attacks II** | 7,162 | +54.9% |
+| 09 Lv 85 (5) | Innervate, Chain II, Rapid Attacks II, Lightning Exposure, Elemental Penetration | 21,207 | **LA, Innervate, EA II, RA II, Elemental Penetration** | 31,692 | +49.4% |
+
+Single supports at Lv 12 (no other support, 30% res): none 96.1 · Innervate 119.6 · Lightning Attunement 119.6 ·
+Elemental Armament II 115.6 · Elemental Armament I 111.6 · Elemental Penetration 130.1 (0 against 0%-res packs) ·
+Concentrated Area 124.4 (smaller area) · Rapid Attacks I 109.5 · Amplification 100.9 · **Chain I, Magnified Area I,
+Momentum, Stun I, Lightning Exposure-type and conditional supports: +0** (PoB). That matches the player's report: Chain
+I only adds one chain to the spin projectiles, and nothing to the tap.
+
+Second-order notes:
+- Elemental Penetration and Lightning Exposure add **0** at Lv 45–65, because Flash Storm + Forces of Nature already take
+  the enemy's 30% to 0 (penetration doesn't go below 0). They come back after Flash Storm is refunded at Lv 75, which
+  is why Elemental Penetration is the 5th support, not the 4th.
+- Mana cost per second barely moves (Lv 85: 144/s either way). The player reports mana is fine with a flask, so no
+  sustain support is planned.
+- poe.ninja agrees: Charged Slash Master at Arms link Elemental Armament II 85%, Lightning Attunement 74%, Rapid Attacks I
+  41%, Innervate 8%, Chain II 11% (5,058 characters, 2026-12-12).
+
+### Stance-entry skill test (Lv 12, gem 4, no supports) `[PoB-dev]`
+
+| Skill (tier) | DPS | Moves you | Enters Ready Stance | Notes |
+|---|---|---|---|---|
+| Sand Scour (T1) | 109.7 | **back** (backstep) | yes (Sand Stance on Heavy Stun / Frenzy Charge) | Blind, Heavy Stuns Primed targets |
+| **Bloodied Blade** (T1) | 98.7 | **forward** (whirl) | yes (Blood Stance on Parried / Frenzy Charge) | Two Strikes; gore explosion only on Parried targets |
+| Engage (T1) | 109.7 | stab | no | Needs a Parried target for its explosion (Parry needs a shield or a 1H sword off hand) |
+| Haemorrhage (T3) | 56.3 | no | uses it (instant Final Strike) | Bleed payoff; no bleed source in Phase 1 |
+| Earthrend (T3), Intimidate / Infernal Cry (T3 warcries) | – | no | no | Warcries Empower attacks; Ruin makes them Empower one more |
+
+PoB models neither Rage (Rage I) nor Intimidate's or War Banner's buffs on Charged Slash in these loadouts, so those are
+community-backed, not PoB-backed.
+
+### Giant's Blood and the endgame sets `[PoB-dev]`, loadout 11 (Perforate, Lv 85)
+
+| Set 1 weapons | Points | Perforate DPS (hit + bleed) | Life | EHP | Block |
+|---|---|---|---|---|---|
+| Machete (1H) + Runeforged Soaring Targe (current) | 0 | 20.3k | 2,565 | 60.3k | 43% |
+| Balanced Longsword (2H, same-tier mods) alone | 0 | 21.4k (+5.4%) | 2,387 | 24.4k (−60%) | 0% |
+| **Balanced Longsword + Targe with Giant's Blood** | +8 | **23.1k (+13.9%)** | 2,286 | 53.9k (−10.7%) | 43% |
+| 2H + 2H (Giant's Blood dual wield) | +8 | PoB can't place a 2H in the off hand: `[Unknown]` | | | 0%, no Parry |
+
+Attribute requirement for the Giant's Blood row (PoB doesn't parse the Master at Arms reductions), Balanced Longsword
+104 Str / 74 Dex `[PoB data]`:
+
+| Reductions | Str | Dex | Loadout 11 has 266 / 106 |
+|---|---|---|---|
+| none (×3) | 312 | 222 | fails both |
+| Manifold Master 20% only | 250 | 178 | Dex short by 72 |
+| Manifold 20% + Vaal Artefacts 30%, additive (×1.5) `[Estimate]` | 156 | 111 | Dex short by 5 |
+| Manifold + Vaal, multiplicative (×1.68) `[Estimate]` | 175 | 124 | Dex short by 18 |
+
+So Giant's Blood is a **post-Vaal Artefacts** upgrade that needs ~20 more Dex on gear. A Dex-light 2H sword base
+lowers this further.
+
+### Three weapon sets: what each candidate weapon adds
+
+| Set 3 candidate | Adds | Already covered by | Verdict |
+|---|---|---|---|
+| Same sword, different mastery (p4wnyhof's setup) | A mastery + 30 weapon set points for the skills pinned to it | – | **Take it** |
+| 2H mace: Armour Breaker (T3), Fully Broken Armour = +25% phys damage taken | Armour break on bosses | Parry + **Shattering Parry** + Armour Demolisher I on the Targe set (p4wnyhof) | Only for a 2H build without Parry |
+| Spear: Blood Hunt (T7, consumes Bleeding), Rake | Another Blood Loss payoff | Rending Dash (70% of Blood Loss), Haemorrhage | No |
+| Dagger: Shroud (T1, 9 s cooldown) / Talisman: Pounce | Movement | Rending Dash (5 s cooldown, usable in Ready Stance) | No |
 
 ## Sources used
 

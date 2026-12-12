@@ -1,6 +1,6 @@
 {
   "ascendancy": "Duelist1",
-  "description": "Charged Slash two-handed sword through the campaign, then pivot to Perforate bleed with a one-handed sword and Targe around Lv 72-75. Each stage is one PoB loadout. Supports respect socket counts: 2 until a Lesser Jeweller's Orb (Act 3), 4 after a Greater, 5 after a Perfect. Quest points in 1.0 are weapon set points: put them on the same nodes in both sets.",
+  "description": "Storm Blade Duelist (Master at Arms), bleed route, updated 2026-12-12. Campaign as the Charged Slash route (Bloodied Blade hold -> Charged Slash; Lightning Attunement + Innervate, then Elemental Armament II, Rapid Attacks II, Elemental Penetration). Pivot to Perforate sword and board in maps. With Manifold Master, keep the same weapons in all three sets and give each set its own mastery (see guide). Quest points are weapon set points.",
   "inventory_slots": [
     {
       "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nBastard Sword}}\n<rgb(136, 136, 255)>{45% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 3 to 6 Physical Damage}\n<rgb(136, 136, 255)>{Adds 1 to 12 Lightning Damage}\n<rgb(136, 136, 255)>{+11 to Strength}",
@@ -1673,6 +1673,13 @@
       ],
       "support_skills": [
         {
+          "id": "Metadata/Items/Gems/SupportGemLightningInfusion",
+          "level_interval": [
+            1,
+            71
+          ]
+        },
+        {
           "id": "Metadata/Items/Gem/SupportGemInnervate",
           "level_interval": [
             1,
@@ -1680,37 +1687,16 @@
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemChain",
-          "level_interval": [
-            1,
-            65
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+          "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
           "level_interval": [
             31,
-            65
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemLightningExposure",
-          "level_interval": [
-            46,
-            71
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemChainTwo",
-          "level_interval": [
-            66,
             71
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
           "level_interval": [
-            66,
+            46,
             71
           ]
         },
@@ -1724,12 +1710,15 @@
       ]
     },
     {
-      "id": "Metadata/Items/Gems/SkillGemSandScour",
-      "level_interval": [
-        1,
-        71
-      ],
+      "id": "Metadata/Items/Gems/SkillGemBloodiedBlade",
       "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemRage",
+          "level_interval": [
+            1,
+            71
+          ]
+        },
         {
           "id": "Metadata/Items/Gems/SupportGemDefensiveStance",
           "level_interval": [
@@ -1738,17 +1727,17 @@
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemOverpower",
+          "id": "Metadata/Items/Gems/SupportGemCleavingStance",
           "level_interval": [
-            17,
+            54,
             71
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemMomentum",
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
           "level_interval": [
-            54,
-            71
+            72,
+            100
           ]
         }
       ]
@@ -1812,6 +1801,22 @@
       ]
     },
     {
+      "id": "Metadata/Items/Gems/SkillGemIntimidate",
+      "level_interval": [
+        17,
+        71
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemTireless",
+          "level_interval": [
+            17,
+            71
+          ]
+        }
+      ]
+    },
+    {
       "id": "Metadata/Items/Gems/SkillGemRendingDash",
       "level_interval": [
         17,
@@ -1822,7 +1827,7 @@
           "id": "Metadata/Items/Gems/SupportGemMomentum",
           "level_interval": [
             31,
-            53
+            71
           ]
         }
       ]
@@ -1873,22 +1878,6 @@
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemMomentum",
-          "level_interval": [
-            72,
-            100
-          ]
-        }
-      ]
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemBloodiedBlade",
-      "level_interval": [
-        72,
-        100
-      ],
-      "support_skills": [
-        {
-          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
           "level_interval": [
             72,
             100

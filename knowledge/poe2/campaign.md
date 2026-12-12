@@ -25,6 +25,46 @@ likely moved into Acts 5–6. `VERIFY-1.0`.
 **League mechanic (Conquerors of Wraeclast)**: there are supply caches in every campaign area (kill the guards, bring
 them to Varric) and 70+ points of interest. This is optional XP and loot; a guide can mention it but not rely on it.
 
+## 1b. 1.0 reward locations seen in creator quest trackers (added 2026-12-12)
+
+Source: the Mobalytics "Quest Rewards" tracker on three 1.0 build pages updated 2026-12-12 (Ulfhednar's
+[GIGA Duelist](https://mobalytics.gg/poe-2/builds/ulfhednar-duelist-league-starter) with a Lv 72 live character,
+Ronarray's [Trinity Cyclone](https://mobalytics.gg/poe-2/builds/cyclone-duelist-build-leveling-starter), Cliptis'
+[League Start Duelist](https://mobalytics.gg/poe-2/profile/cliptis/builds/1-0-league-start-duelist-leveling)). The
+tracker is site data, not a player report, so trust it as **secondary**. It matches PoB's 1.0 data where both exist.
+Rows confirmed here can drop `VERIFY-1.0`; rows not listed keep it.
+
+| Act | Area / quest | Reward (1.0) |
+|---|---|---|
+| 1 | Clearfell: Beira of the Rotten Pack | +10% cold res |
+| 1 | Hunting Grounds: The Crowbell | +2 weapon set points |
+| 1 | Freythorn: King in the Mists | +30 Spirit (needs the starter quest with Finn first, per Cliptis) |
+| 1 | Ogham Farmlands: Una's Hut | +2 weapon set points |
+| 1 | Ogham Manor: Candlemass | +20 max life |
+| 2 | Keth: Kabala | +2 weapon set points |
+| 2 | Deshar: Final Letter | +2 weapon set points |
+| 2 | Spires of Deshar: Sisters of Garukhan | +10% lightning res |
+| 2 | Valley of the Titans: Medallion | 30% increased charm charges + 1 charm slot (or the other choice) |
+| 3 | Jungle Ruins: Mighty Silverfist | +2 weapon set points |
+| 3 | Venom Crypts: Venom Draught | 3 choices; Ronarray lists 25% increased stun threshold |
+| 3 | Jiquani's Machinarium: Blackjaw | +10% fire res |
+| 3 | Azak Bog: Ignagduk, the Bog Witch | +30 Spirit (one guide, p4wnyhof, says "Bark Witch in Matlan Waterways"; two trackers say Azak Bog) |
+| 3 | Aggorat: Blood Sacrifice | +2 weapon set points |
+| 4 | Journey's End: Captain Hartlin | +2 weapon set points and a level 13 skill gem |
+| 4 | Whakapanu Island: Great White One | choice; one option is +15% armour also applies to elemental damage, deflection 12% of evasion, +12% faster ES recharge |
+| 4 | Eye of Hinekora: Navali's Rest | 5% increased maximum mana |
+| 4 | Halls of the Dead: Yama the White | +2 weapon set points |
+| 4 | Halls of the Dead: Tawhoa / Tasalio / Ngamahu | +5% lightning / cold / fire res (or the attribute choice) |
+| 4 | Abandoned Prison: Goddess of Justice | 30% increased life recovery from flasks (or mana) |
+| 5 | Den of Pleasure: Theater of Flesh | +2 weapon set points |
+| 5 | The Grand Arena: Thrax / Cyclops Trarthus | +2 weapon set points |
+| 5 | Blighted Crypt: Source of Blight | **+40 Spirit** (PoB's data names Kriar Village; both agree on +40 in Act 5) |
+| 6 | Oriana's Dream: Church of the Fractured | +2 weapon set points |
+
+That is 11 point rewards (22 points) where PoB counts 12 (24): one is missing from the tracker or moved. Spirit is
+30 + 30 + 40 = **100 by Act 5**. The 0.5 Omniphobia, Silent Hall and Interlude rows below are superseded by this
+table where they disagree.
+
 ## 2. Permanent rewards (0.5 baseline; `VERIFY-1.0` on all)
 
 Every "+2 passive points" quest reward below is a **weapon set passive point** reward (Book of Specialisation and

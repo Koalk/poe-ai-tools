@@ -62,6 +62,26 @@ transcription. Weapon sets are one of PoE2's biggest build levers. **Every guide
 - **[1.0] Master at Arms, Manifold Master notable**: gain an **additional (third) weapon set**, 1 free Weapon Mastery per
   set, and **6 regular passive points become weapon set points** (new-ascendancies.md line ~113). The wiki says
   "6 additional", but the official text is a conversion, not extra points.
+  **Verified 2026-12-12:** the third set is real and in use. PoB-PoE2 dev parses "Gain an additional Weapon Set" as the
+  `AdditionalWeaponSet` flag and shows Set 3 (skill groups get a `set3` pin, specs get `WeaponSet3` nodes). Live 1.0
+  characters run it (Mobalytics: p4wnyhof Lv 63, Ulfhednar Lv 72, Ronarray's gear tab has Set 3), and poe.ninja shows
+  Manifold Master on 57–74% of Master at Arms sword builds. Each set picks its own mastery, and creators read the
+  mastery as **active only while its set is active**. Common uses: the **same weapon in all three sets**, each with a
+  different mastery and its own weapon set points, with skills pinned per set (p4wnyhof: Ruin for Bloodied Blade,
+  Conviction for Perforate, Determination for Rending Dash); or a utility weapon in set 2/3 (dagger for Shroud, talisman
+  for Pounce, 2H mace for warcries). How to cycle three sets by hand (one key vs a new bind) is not documented.
+  PoB does **not** parse Manifold Master's "Martial Weapons have 20% reduced Attribute Requirements", and it misreads
+  Vaal Artefacts' "30% reduced Attribute Requirements" as +10 to each requirement, so check weapon requirements by
+  hand on Master at Arms.
+- **[1.0] Two-handed weapons in one hand: Giant's Blood keystone** (PoE2's Titan's Grip). Text in the 1.0 tree
+  (PoB 1.0 data, poe2way 1.0.0 data): "You can wield Two-Handed Axes, Maces and Swords in one hand · Triple Attribute
+  requirements of Martial Weapons · Inherent Life granted by Strength is halved". It allows 2H + shield and 2H + 2H
+  (dual wield). The weapon still counts as two-handed for passives (poe2wiki / forum). Not changed in the 1.0 notes.
+  Bottom-left of the tree; 8–15 points from the Duelist's usual paths `[PoB]`. Requirement reductions apply to the
+  tripled value (Ulfhednar takes Vaal Artefacts for this reason). Treefingers grants it as an item.
+- **[1.0] Which weapon pairs grant Parry** `[PoB data, CharacterMeleeSkills.lua]`: any Buckler or Targe off hand;
+  **1H sword + 1H sword**; **2H sword + 1H sword** (Giant's Blood). A lone 2H sword and 2H + 2H get **no** Parry. Dagger
+  pairs have their own Parry. So a sword build that wants Parry without a shield dual-wields swords.
 
 ### 3.2 Weapon set passive skill points
 

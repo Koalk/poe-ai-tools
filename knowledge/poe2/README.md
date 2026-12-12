@@ -9,8 +9,8 @@ Read this index first, then open only the files the task needs.
 |---|---|
 | Game version this KB targets | **PoE2 1.0.0 "Conquerors of Wraeclast"** (launch 2026-12-11 11:00 PST) |
 | Baseline the KB was written from | 0.5.x knowledge + the official 1.0.0 patch notes |
-| Last reviewed | 2026-12-08 (pre-launch) |
-| Path of Building (PoE2) 1.0 support | **Not yet** (latest dev commit 2026-12-08 has no 1.0 tree, Duelist or Shadow). Re-check: <https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/commits/dev> |
+| Last reviewed | 2026-12-12 (launch +1 day): campaign.md §1b reward locations from creator trackers, mechanics.md §3.1 third weapon set / Giant's Blood / sword Parry verified |
+| Path of Building (PoE2) 1.0 support | **Partial**: release 0.25.0 has the 1.0 tree but no 1.0 sword gems; the **dev branch** has both (used through a local checkout with a data fix, see the Storm Blade guide). PoB doesn't parse Manifold Master's or Vaal Artefacts' attribute-requirement reductions. Re-check: <https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/commits/dev> |
 | Solved Exile 1.0 support | 1.0 **PTR mode** with Shadow/Duelist placeholders since 2026-12-08 |
 
 When this stamp is older than the current patch, run the **KB refresh checklist** at the bottom before trusting any file.
