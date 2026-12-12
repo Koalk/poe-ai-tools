@@ -25,15 +25,22 @@ plus the in-game Build Planner export if PoB supports the patch.
    ascendancy order. That tells you which tree regions and weapon type leveling must reach.
 4. **Design the leveling path** with the stage model S0–S7 (playbook §2):
    - Choose a leveling skill per stage, and the transition point (use Hooded One gem reshaping in 1.0).
-   - Assign supports without duplicates, limited to what the uncut gem tiers allow at each stage.
+   - Assign supports without duplicates, limited to what the uncut gem tiers allow at each stage **and to the socket
+     count**: 2 per skill gem until a Jeweller's Orb is used on it (Lesser → 3, first one guaranteed in Act 3, drop
+     level 25; Greater → 4, drop level 45; Perfect → 5, drop level 65 `[poe2db]`). Say which orb unlocks each extra
+     support and which skill gets each orb.
+   - Check every support can support its skill (its required skill types: Shield, Strike, Channelling, Projectile…).
+     PoB accepts invalid supports silently.
    - Plan the Spirit use at 30 / 60 / 100 (check the `VERIFY-1.0` locations in campaign.md).
    - Choose the first trial (Sekhemas vs Chaos) and the ascendancy node at each 2-point step.
    - Decide the **weapon set plan** per stage (playbook §3b, mechanics §3): default to "single set" in the campaign
      (S0–S5), and add a second set as a maps/endgame min-max step unless the core build needs it earlier. Otherwise give what each set holds, which skills are pinned to which set, where the weapon set
      passive points go, and the Spirit on each set.
    - Pick each permanent campaign choice (Venom Crypts, Halls of the Dead, etc.) with a reason.
-5. **Build it in PoB** (follow the `poe2-pob-workflow` skill): one tree spec per stage, labelled skill groups, item sets,
-   verification loop per stage, real numbers in the guide. If PoB doesn't support the patch, build what's possible on
+5. **Build it in PoB** (follow the `poe2-pob-workflow` skill): one **loadout** per milestone in a single build (tree +
+   item set + skill set + config with the same title, e.g. `03 Act 2 end Lv 30`), the pivot as its own loadout,
+   verification loop per loadout, real numbers in the guide. Let early picks (res, defensive notables, effects you
+   can't get from gear or gems yet) be refunded in later loadouts, and list each refund with its reason. If PoB doesn't support the patch, build what's possible on
    the old patch as `[PoB-sim]`, or skip PoB and say so in the header.
 6. **Write the guide** from the template. Requirements:
    - Every stage has: skills table, passive allocation order (node names), gear priorities, Spirit, choices, safety
@@ -41,7 +48,9 @@ plus the in-game Build Planner export if PoB supports the patch.
    - Every number has a confidence label, or comes from PoB.
    - Every `VERIFY-*` fact you used is listed under "Open questions".
    - Cite patch-note lines for anything that changed in the current patch.
-7. **Export**: `pob.txt`, the in-game `.build` (`build_export_game`), and optionally a summary in the build notes.
+7. **Export**: `pob.txt`, and the in-game Build Planner `.build` (`build_export_game` with `stages`: each loadout's
+   starting level = the previous loadout's level + 1; a branching build (pivot vs no pivot) gets one file per route).
+   Copy the `.build` files into the guide folder too, and optionally put a summary in the build notes.
 8. **Hand-off message**: a 5-line summary, the file paths, what is unverified, and what to re-check after launch day or
    the first hotfix.
 
@@ -50,6 +59,8 @@ plus the in-game Build Planner export if PoB supports the patch.
 - [ ] A new player could follow S0→S5 without opening another guide.
 - [ ] No stage asks for gear, gems or Spirit the character can't plausibly have by then.
 - [ ] No duplicate supports across simultaneously used skills.
+- [ ] No skill has more supports than its sockets at that stage (2 until a Lesser Jeweller's, Act 3).
+- [ ] Every support is valid for its skill (checked in PoB, not by eye).
 - [ ] Every stage states the weapon set plan: "single set", or Set 1 / Set 2 contents, skill bindings and weapon set
       point allocation, with the reason two sets are worth it. No keystones or jewel sockets on weapon set points. With
       two sets, Spirit is checked on both.

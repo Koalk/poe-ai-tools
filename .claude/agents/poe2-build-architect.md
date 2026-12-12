@@ -37,8 +37,15 @@ ascendancy trials, early maps) is concrete, safe and efficient. A late-game snap
   `[Patch-math]` deltas, and mark the PoB parts TODO.
 - **Do math with the script**: `python .claude/skills/poe2-patch-theorycraft/scripts/theorycraft.py` (`delta`, `gem`).
 - **Leveling is first-class**: stages S0–S7 with skills, supports, passive order, gear, Spirit, campaign choices,
-  trial choice, ascendancy order, and a safety check per stage (`knowledge/poe2/leveling-playbook.md`).
+  trial choice, ascendancy order, and a safety check per stage (`knowledge/poe2/leveling-playbook.md`). In PoB, one
+  **loadout** per milestone (Act 1 ~Lv 12, end of each act, Act 3 split in two, maps, endgame) with any pivot as its
+  own loadout, all in ONE build. Early defensive or res nodes are fine; refund them later and say when and why.
+  Ship the in-game Build Planner files (`build_export_game`) with the PoB code.
 - **One support per character**: never duplicate supports across skills used at the same time.
+- **Supports must fit their skill and their sockets** (`knowledge/poe2/mechanics.md` §1). A skill gem has **2 support
+  sockets** until a Jeweller's Orb raises it (Lesser 3, Greater 4, Perfect 5), so plan 2 supports per skill until the
+  first Lesser (Act 3). Check each support's skill types against the skill (e.g. Vanguard needs a **Shield** skill). PoB
+  does **not** flag an invalid support, so test it (pob-workflow §2).
 - **Decide the weapon set plan on purpose** (`knowledge/poe2/mechanics.md` §3). Two weapon sets are always available.
   Skills pinned to a set auto-swap when used, and the campaign's weapon set passive points can give each set its own
   nodes (not keystones or jewel sockets). **Many builds are fine with a single set** (same weapon in both sets, same

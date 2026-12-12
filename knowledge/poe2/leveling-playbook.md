@@ -40,6 +40,10 @@ and a PoB spec for it), **Gear** (bases, key mods, uniques worth using, vendor t
 - Never plan a support twice (one support per character; see mechanics.md §1).
 - Plan the **supports by uncut-gem availability**: early guides should prefer the low-tier supports that the
   gemcutting menu actually offers at that tier.
+- Plan the **supports by socket count** (mechanics.md §1): **2 per skill gem until Act 3**. The first Lesser
+  Jeweller's (guaranteed at Orok Camp, Act 3) gives the main skill its 3rd; Greater (~Lv 45+) the 4th; Perfect (maps)
+  the 5th. Say which orb goes on which skill, in order.
+- Check each support **can support** that skill (its required skill types). PoB won't tell you; the game will.
 - If the endgame skill is bad with low gem level or missing supports, give a **leveling skill** of the same weapon type,
   so the tree and weapon carry over.
 - Mark which gems are worth a **Gemcutter's Prism** during leveling (usually none before maps, except the main skill).
@@ -83,8 +87,12 @@ you use two sets (mechanics.md §3):
 
 ## 5. Passive tree progression
 
-- Build a **PoB tree spec per stage** (Lv ~15, ~28, ~40, ~50, ~62, ~80, final). Use the same order every time, so
-  `build_export_game` can merge them into one in-game levelling guide.
+- Build **one PoB loadout per milestone** in a single build: Act 1 ~Lv 12, end of Act 1, end of Act 2, Act 3 split in
+  two, end of Act 4, end of Act 6, early maps, endgame, plus a separate loadout for any pivot. `build_export_game` merges
+  them into one in-game levelling guide.
+- **Temporary picks are fine.** Early on, take nodes that cap resistances, add a defensive layer, or give an effect you
+  can't get from gear or gems yet, then refund them as gear and gems take over or at a pivot. Name each refund and
+  its reason in the guide.
 - Order the allocation: **damage first in Act 1, then life/defence**, but never go past Act 2 with fewer life nodes
   than the level × ~0.1 rule of thumb (very rough; check the EHP numbers in PoB).
 - Pick up **attributes** needed for gem/gear requirements before you need them. Name the attribute nodes.
@@ -108,6 +116,6 @@ Before each act boss, the guide states the targets and how to reach them:
 - Taking the endgame skill too early (low gem level, missing supports).
 - Ignoring stun threshold as melee.
 - Running out of Spirit after picking a unique that **[1.0]** lost Spirit.
-- Duplicated supports.
+- Duplicated supports, more supports than the gem has sockets, or a support that can't support that skill.
 - Skipping the permanent passive point quests (cheap and huge).
 - Trying the Trial of the Sekhemas with an ES/Ward-reliant character after the **[1.0]** Ward → Honour change.

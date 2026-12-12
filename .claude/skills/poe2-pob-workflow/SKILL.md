@@ -21,10 +21,15 @@ show up live, and Ctrl+Z undoes them in PoB. Nothing is saved unless you call `b
 
 ## 1. Build layout convention (needed for leveling guides)
 
-One PoB build per guide, with:
-- **Tree specs**, one per stage and named exactly: `S1 Act1 Lv15`, `S2 Act2 Lv28`, `S3 Act3 Lv40`, `S4 Act4 Lv50`,
-  `S5 Act6 Lv63`, `S6 Maps Lv80`, `S7 Final`. Each spec has the correct point count for its level (points from level +
-  campaign quest points up to that stage) and only the ascendancy points available by then.
+One PoB build per guide, with **one loadout per milestone** (the user asked for this, 2026-12-11): a tree spec, item
+set, skill set and config set sharing one title, e.g. `01 Act 1 to Lv 12`, `02 Act 1 end Lv 16`, `03 Act 2 end Lv 30`,
+`04 Act 3 first half Lv 37`, `05 Act 3 end Lv 45`, … `09 Phase 1 endgame Lv 85`, and a pivot as its own loadout
+(`10 Pivot to bleed Lv 75`). Selecting the loadout in PoB switches all four together. Keep level on Auto so each
+loadout shows its own level. Each tree has the correct point count for its level (level points + quest points, which
+are **weapon set points** in 1.0, 24 in total) and only the ascendancy points available by then. Each config has that
+act's resistance penalty (`resistancePenalty`: Act 1 0, Act 2 −10, Act 3 −20, Act 4 −30, Act 5 −40, Act 6 −50, maps
+−60) and only the conditions that phase can actually cause (don't carry "enemy Shocked" into a build with no Shock).
+Older guides used tree specs named `S1 Act1 Lv15` … `S7 Final`; loadouts replace them.
 - **Skill sets / socket groups** labelled with the stage they belong to (use `skill_group_edit` labels such as
   `[S1-S2] Lightning Arrow`). Disable groups that aren't used in the stage being checked.
 - **Item sets** per stage where the gear changes a lot (`S1-S3 leveling gear`, `S6 maps`, `S7 final`). Use realistic
@@ -53,8 +58,11 @@ Workflow: allocate shared nodes through the MCP tools. Then either (a) `build_ex
 `tree_get`/`skills_list`), or (b) give the user a short click list. Say which you did. If you can't set them, write the
 weapon-set plan in the guide anyway and mark the PoB numbers as "shared-tree approximation".
 
-`build_export_game` turns a build with **one tree per act** into a single in-game Build Planner levelling guide with
-level ranges, so the user can follow it inside PoE2. Keep spec names in act order for this.
+`build_export_game` turns the loadouts into an in-game Build Planner levelling guide with level ranges, written to
+`Documents/My Games/Path of Exile 2/BuildPlanner` (the game picks it up while running). Pass `stages` explicitly
+(loadout + starting level = previous loadout's level + 1, first = 1), since titles like "Act 1 to Lv 12" are ambiguous.
+A branching build (pivot vs stay) gets one file per route. Copy the `.build` files into the guide's `game/` folder.
+Limit: nodes are exported as shared tree; weapon-set points must be explained in the guide.
 
 ## 2. Verification loop per stage
 
@@ -63,6 +71,16 @@ For each stage spec:
    enemy level ≈ area level, boss vs normal).
 2. `stats_get` (DPS, life, ES, res, spirit, attributes) and `build_issues` (pass the act/level). Fix anything it finds:
    unmet attribute requirements, over-reserved Spirit, uncapped res, duplicate supports.
+2b. **Supports: PoB doesn't check these, you must.**
+   - *Compatibility*: PoB keeps an invalid support in the group and silently ignores it (e.g. Vanguard I on Sand Scour;
+     Vanguard needs a Shield skill). Test each support with PoB's own rule,
+     `calcLib.canGrantedEffectSupportActiveSkill(supportEffect, activeSkill)` against the group's `displaySkillList`
+     (the local `__stage … compat` hook does this for every loadout). Or read the support's description ("Supports
+     Shield Skills / Strikes / Channelling Skills …").
+   - *Sockets*: PoB lets you put 5 supports on any gem. In game a skill gem has **2 support sockets**; Lesser Jeweller's
+     Orb → 3 (drop level 25, first one guaranteed at Orok Camp, Act 3), Greater → 4 (drop level 45), Perfect → 5
+     (drop level 65) `[poe2db]`. Cap each loadout's groups accordingly and say in the guide which orb unlocks each
+     extra support.
 3. Compare against the stage targets in the guide (safety check). Record the numbers in the guide as `[PoB]`.
 4. Use `build_simulate` for what-ifs (next node, alternative support, weapon upgrade) instead of editing and reverting.
 5. Use `affix_rank` to write the "gear priorities" section with real numbers (% DPS / % EHP per affix).

@@ -13,8 +13,16 @@ Patch-note line numbers refer to `builds/poe2/patch-notes/1.0.0/patch-notes-full
 - **Uncut gems**: drops are *Uncut Skill / Support / Spirit Gems* with a level (tier). You "cut" them into any gem of
   that tier or lower that your class/page offers. This means skill *availability* during leveling is gated by
   uncut gem level and drops, not by quest rewards.
-- **Support sockets** on a skill gem are added with Jeweller's Orbs (Lesser / Greater / Perfect), up to 5 supports
-  (6-link equivalent) (verify).
+- **Support sockets**: a cut skill gem has **2 support sockets**. Jeweller's Orbs *set* the count: **Lesser → 3**
+  (drop level 25; one guaranteed at Orok Camp, Act 3, per Game8, VERIFY-1.0), **Greater → 4** (drop level 45),
+  **Perfect → 5**, the maximum (drop level 65) `[poe2db 2026-12-12]`. An orb only works on a gem with fewer sockets
+  than it sets, so a Perfect can take a 2-socket gem straight to 5. Consequence for leveling: **plan 2 supports per
+  skill until Act 3**, 3 on the main skill after the first Lesser, 4 around Lv 45+, 5 in maps. Ascendancy-granted skills
+  gain sockets at character levels 36, 64 and 90 (guide sites, VERIFY).
+- **Support compatibility**: every support lists the skill types it can support (e.g. Vanguard I/II: Shield skills
+  only; Steadfast: Channelling; Vampirism/Stunforged: Strikes; Defensive Stance: skills that enter Ready Stance). The
+  in-game panel refuses a wrong pairing; **PoB keeps it and silently ignores it**, so check every pairing (see the
+  pob-workflow skill §2b).
 - **Each support gem can only be socketed once across the whole character** (verify). Plan support allocation across
   skills; don't give two skills the same support.
 - **Support tiers** (I / II / III) and **Lineage supports** (unique-like supports from endgame bosses) exist. 1.0 changes

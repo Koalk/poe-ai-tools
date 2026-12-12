@@ -1,5 +1,11 @@
 # Sword archetypes in PoE2 1.0.0: patch theorycraft (pre-launch)
 
+> **Superseded in part (2026-12-11):** PoB's dev branch now runs both phases. Results (leveling loadouts 09 and 11): Charged Slash
+> tap 21.2k DPS / 27.9k EHP vs Perforate sword and board 20.3k / 60.3k at Lv 85. Damage is about even; the pivot more
+> than doubles EHP. (An earlier 30.0k for Perforate had "enemy Shocked" left on by mistake.) Bleed comes from Perforate itself (Bleed I–IV are gone), and
+> the 2H Haemorrhage set is unproven. See guide.md "Stats snapshot" and "Phase 2 in PoB". The patch-math below
+> stays as the reasoning record.
+>
 > **Written:** 2026-12-08 · **Updated:** 2026-12-10 (Master at Arms tree published, weapon-set plan, new 1.0 supports,
 > passive tree status) · **Calc engine:** Patch-math + poe2db datamine only.
 > **PoB:** not usable. PoB-PoE2 has no 1.0 support (latest release v0.24.0, 2026-12-08; dev commits on 2026-12-10 are
