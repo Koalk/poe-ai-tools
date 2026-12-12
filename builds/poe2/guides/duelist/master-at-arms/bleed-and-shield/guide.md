@@ -27,6 +27,95 @@
 > **Launch review 2026-12-12 (player feedback at Lv 12):** see [What changed on 2026-12-12](#what-changed-on-2026-12-12)
 > and [research/community-1.0-launch.md](research/community-1.0-launch.md) (poe.ninja + creator guides, with trust tags).
 
+## Parry swap: boss and single-target plan (2026-12-12, from your play test)
+
+**Your loop:** Parry (buckler set) → **Bloodied Blade** (2H set) → Parry → Bloodied Blade …
+- **Parry** `[your tooltip]`: the target takes **50% more Attack damage**, **can't evade**, for **2 s** (+1 s on two sword
+  bases, +1 s Determination mastery, +% from jewels/runes). In Ready or Blood Stance it **dashes to the target** first.
+  Its hit also builds a lot of Heavy Stun (stun multiplier +400%) and breaks armour with **Shattering Parry**.
+- **Bloodied Blade** on a Parried target **consumes Parried**: the second statset ("Explosion", 235%→ at gem 19 about
+  2.4× weapon, radius 1.5 m) **bleeds**, and you enter **Blood Stance**, which counts as Ready Stance, so the next
+  **Parry dashes again**. That is why the two-button loop works without standing still.
+- **Blood Stance** also makes **Perforate** fire a **Blood Nova** (5 waves, bleeds). That is the "something else"
+  to add: Parry → Bloodied Blade → **Perforate** → Bloodied Blade …
+- Facts from PoB's skill data: Bloodied Blade and Engage are the only skills that consume Parried; Charged Slash and
+  Sword Slash don't. Parry is a real gem (Tier 0, levels 1–20, 65%→171%), so **supports fit it** (below).
+  A patch note (L1771) says multiplicative duration now applies to the Parried debuff, so **Prolonged Duration I**
+  (30% more duration) works on it.
+
+### What PoB says about the loop `[PoB-dev]`, Lv 85, Standard Boss Lv 83
+
+PoB has no Parried value in its data, so I applied your **+50% to hits** by hand. I assumed it does **not** apply to
+the bleed (Parried is "attack damage taken"; a bleed is damage over time) `[Unknown]`. Per use:
+
+| | Hit per use | Bleed |
+|---|---|---|
+| Charged Slash tap (2H, Shocked) | 13.1k (30.8k DPS at 2.36/s) | none |
+| Bloodied Blade, 2H gear: Strikes + Explosion | 5.4k + 7.0k | 2.8k DPS for 8 s |
+| Bloodied Blade, 1H + Targe, phys gear: Strikes + Explosion | 2.75k + 3.4k | 3.9k DPS for 8 s |
+| Perforate Blood Waves, 1H + Targe | 4.6k | **10.1k DPS** |
+| Parry | about 0.26k | none (utility) |
+
+| Loop (cycle length) | Sustained DPS, with Parried | Versus |
+|---|---|---|
+| **A. Parry ↔ Bloodied Blade, 2H gear** (1.2 s) | **about 18.6k** (15.8k hits + 2.8k bleed) | Charged Slash tap 30.8k |
+| **A. Parry ↔ Bloodied Blade, 1H + Targe** (1.15 s) | **about 12k** | Phase 2 Perforate 20.3k |
+| **B. Bloodied Blade → Perforate, no Parry** (1.0 s) | **about 21k** | – |
+| **C. Parry → Bloodied Blade → Perforate** (1.6 s) | **about 19k** | B is higher |
+| **D. Bloodied Blade (stance) → Parry → Charged Slash taps for the 3 s window** (4.2 s) | **about 34k**; 35k with a 4 s window | plain taps 30.8k, so **+11–14%** |
+
+**Reading it honestly:**
+- **Bloodied Blade's bleed is small** next to Perforate's (2.8–3.9k vs 10.1k DPS), and its explosion hit is about half
+  a Charged Slash tap. On these numbers the Parry ↔ Bloodied Blade loop does **less** sustained damage than either
+  Charged Slash (30.8k) or Perforate from Blood Stance (21k), because Parried is spent on the one Bloodied Blade that
+  consumes it. Parry in front of every cycle costs 0.6 s for +3 k of hit damage, so it **loses** to loop B.
+- **What the loop still gives, and PoB doesn't count:** a big Heavy Stun from Parry's hit (a stunned boss can't act),
+  armour break, no evasion for the boss, Guard and block from the buckler, and a bleed you can start from range.
+  If what you saw in play was "the boss stops attacking and melts", that is probably the stun, not the bleed.
+- **Best damage use of Parried is loop D:** the debuff lasts 2–4 s, so use it on **fast, big hits**: Charged Slash taps
+  (13.1k each → 19.6k). Don't use Bloodied Blade while it's up; use it only to re-enter stance.
+- **Test in game:** the bleed tooltip on the boss after one Bloodied Blade, and whether bleed damage counts as "attack
+  damage taken" for Parried. If it does, loop A rises by about 1.4k–2k DPS.
+
+### Shattering Parry, and what the supports do
+
+- **Shattering Parry** (T1) on Parry: breaks armour whenever Parry inflicts Parried. Fully broken armour (5,684 → 600
+  on the config boss) gave **+9.8%** to Perforate's hit and **+12.6%** to Bloodied Blade's explosion hit `[PoB-dev]`.
+  **Bleed ignores armour**, so it adds nothing there. Worth it, but it's a +10% on hits, not a game-changer. Armour
+  break amount scales with Parry's gem level (range 3 → 5,361 on poe2db), so level the Parry gem.
+- **Prolonged Duration I** (T1, 30% more duration): lengthens Parried (and Parry's own duration). Best second support.
+- **Vanguard I** (T1): Guard when Parry stuns. Third socket.
+- Frenzied Riposte can't be used: it excludes skills that already consume Parried.
+
+### Weapon sets for this plan
+
+| Set | Items | Pinned skills | Mastery |
+|---|---|---|---|
+| 1 | 2H sword | Charged Slash, Bloodied Blade, Intimidate (and Perforate in the bleed route) | Ruin |
+| 2 | 1H sword (ideally the +1 s Parried implicit) + **Buckler** (Phase 2: Targe) | **Parry** | Determination (+1 s Parried) |
+| 3 | spare | Rending Dash | Pinpoint |
+
+Parry is gated by the buckler, so the 2H sword alone gets none. Earthrend and Seething Metal are **out of the plan**.
+
+### Filler supports: every socket is filled in PoB (2026-12-12)
+
+Done in all 11 loadouts. A skill gem has 2 support sockets until Jeweller's Orbs raise it; each socket now holds a
+valid Tier 1–2 support, and the real support replaces it as it unlocks. PoB's own compatibility test: nothing ignored.
+
+| Skill | Fillers (until the real one unlocks) |
+|---|---|
+| Charged Slash | Lightning Attunement + **Innervate** (Lv 1–10) → Elemental Armament II |
+| Bloodied Blade | Rage I + **Magnified Area I** (Lv 1–12) → Defensive Stance (Lv 13+) → Cleaving Stance; **Rage III** in maps |
+| Intimidate | Tireless + **Magnified Area I** |
+| Rending Dash (optional) | Momentum + **Thrill of the Kill I** |
+| Parry (from Act 1 end, once you have a buckler) | **Shattering Parry** + **Prolonged Duration I**; + Vanguard I with the Greater Jeweller's |
+| Engage, Rending Dash (bleed route) | Momentum + Thrill of the Kill I |
+| Sword Slash, spirit gems, Blood of the Arena | no sockets |
+
+**PoB state:** the **Parry group is disabled** in every loadout. PoB can't model the weapon swap, and an enabled Parry
+stops it counting your evasion (27.9k → 26.0k EHP at Lv 85), which isn't true while you're not parrying. So the
+loadout DPS numbers are unchanged. The group is there so the gems and the in-game planner list it.
+
 ## What changed on 2026-12-12
 
 From your Lv 12 feedback (Sand Scour's backstep breaks the flow, Charged Slash supports feel weak, mana is fine),
@@ -1020,7 +1109,7 @@ Statuses updated 2026-12-08 from [research/](research/). **Resolved** items stay
 18. Uncut Spirit Gem level from the King in the Mist (needs level 4+ for Seething Metal).
 
 **Stances and supports (launch day, see [research](research/stances-and-supports-1.0.md))**
-19. Does a weapon-set swap end Ready / Blood / Sand Stance? This decides whether Bloodied Blade (Ruin set) →
+19. (Your Parry test suggests **no**: confirm.) Does a weapon-set swap end Ready / Blood / Sand Stance? This decides whether Bloodied Blade (Ruin set) →
     Perforate / Charged Slash (another set) keeps the stance. p4wnyhof's boss combo implies it does. **Test:** pin
     Bloodied Blade to Set 1 and Charged Slash to Set 2, hold Bloodied Blade, press Charged Slash: do you get the spin?
 20. Are supports character-unique in 1.0, or reusable (see S0 note)?
@@ -1048,3 +1137,8 @@ Statuses updated 2026-12-08 from [research/](research/). **Resolved** items stay
   re-export the two in-game `.build` files from the release build.
 - poe.ninja after week 1: if Charged Slash Duelists are absent from the top ladders, check for a hidden weakness;
   look at what Master at Arms players run.
+
+**Parry swap (2026-12-12)**
+- P1. Parried is 50% more Attack damage taken, 2 s (your tooltip). Still unknown: does it scale with Parry's gem level, and does it apply to bleed?
+- P2. Does Parried survive the swap back to the 2H, and for how many seconds? Does Charged Slash really leave it up?
+- P3. Parry is a gem in PoB's data (supports pass its compatibility test). Confirm in game that the support sockets show on it.

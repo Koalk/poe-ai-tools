@@ -1,6 +1,7 @@
 {
   "ascendancy": "Duelist1",
-  "description": "Storm Blade Duelist (Master at Arms), Charged Slash route, updated 2026-12-12 (PoB re-run). Bloodied Blade (hold) -> Charged Slash. Charged Slash supports: Lightning Attunement + Elemental Armament II from Lv 13, Rapid Attacks I/II (3rd socket, Lesser Jeweller's), Close Combat I then II (4th, Greater), Elemental Penetration (5th, Perfect). Spirit: Herald of Ash, then War Banner (plant it on bosses), then Herald of Blood. Intimidate (Tireless) as the boss warcry. Quest points are weapon set points: allocate them the same in every set.",
+  "author": "Claude",
+  "description": "Storm Blade Duelist (Master at Arms), Charged Slash route, updated 2026-12-12 (Parry swap). Set 1: 2H sword with Charged Slash and Bloodied Blade. Set 2: 1H sword + Buckler with Parry (Shattering Parry, Prolonged Duration I, Vanguard I). Boss loop: hold Bloodied Blade into Ready Stance, Parry (dashes in, Parried = +50% attack damage taken, no evading, 2 s), then Charged Slash taps. Bloodied Blade on a Parried boss consumes it for a bleeding gore explosion and Blood Stance. Every support socket is filled with a Tier 1-2 filler until the real support unlocks. Quest points are weapon set points.",
   "inventory_slots": [
     {
       "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nBastard Sword}}\n<rgb(136, 136, 255)>{45% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 3 to 6 Physical Damage}\n<rgb(136, 136, 255)>{Adds 1 to 12 Lightning Damage}\n<rgb(136, 136, 255)>{+11 to Strength}",
@@ -1604,6 +1605,13 @@
           ]
         },
         {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+          "level_interval": [
+            1,
+            12
+          ]
+        },
+        {
           "id": "Metadata/Items/Gems/SupportGemDefensiveStance",
           "level_interval": [
             13,
@@ -1627,27 +1635,40 @@
       ]
     },
     {
-      "additional_text": "Level 4",
-      "id": "Metadata/Items/Gems/SkillGemEarthrend",
-      "level_interval": [
-        1,
-        12
-      ],
-      "support_skills": [
-        {
-          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
-          "level_interval": [
-            1,
-            12
-          ]
-        }
-      ]
-    },
-    {
       "id": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
       "level_interval": [
         13,
         100
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemParry",
+      "level_interval": [
+        13,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemShatteringParry",
+          "level_interval": [
+            13,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemPersistence",
+          "level_interval": [
+            13,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemVanguard",
+          "level_interval": [
+            46,
+            100
+          ]
+        }
       ]
     },
     {
@@ -1659,6 +1680,13 @@
       "support_skills": [
         {
           "id": "Metadata/Items/Gem/SupportGemTireless",
+          "level_interval": [
+            17,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
           "level_interval": [
             17,
             100
@@ -1676,7 +1704,14 @@
         {
           "id": "Metadata/Items/Gems/SupportGemMomentum",
           "level_interval": [
-            31,
+            17,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemThrillOfTheKill",
+          "level_interval": [
+            17,
             100
           ]
         }
