@@ -1,6 +1,6 @@
 {
   "ascendancy": "Duelist1",
-  "description": "Storm Blade Duelist (Master at Arms), bleed route, updated 2026-12-12. Campaign as the Charged Slash route (Bloodied Blade hold -> Charged Slash; Lightning Attunement + Innervate, then Elemental Armament II, Rapid Attacks II, Elemental Penetration). Pivot to Perforate sword and board in maps. With Manifold Master, keep the same weapons in all three sets and give each set its own mastery (see guide). Quest points are weapon set points.",
+  "description": "Storm Blade Duelist (Master at Arms), bleed route, updated 2026-12-12 (PoB re-run). Campaign as the Charged Slash route (Bloodied Blade hold -> Charged Slash; Lightning Attunement + Elemental Armament II, Rapid Attacks, Close Combat, Elemental Penetration; Herald of Ash, War Banner, Herald of Blood). Pivot to Perforate sword and board in maps. With Manifold Master, keep the same weapons in all three sets and give each set its own mastery (see guide). Quest points are weapon set points.",
   "inventory_slots": [
     {
       "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nBastard Sword}}\n<rgb(136, 136, 255)>{45% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 3 to 6 Physical Damage}\n<rgb(136, 136, 255)>{Adds 1 to 12 Lightning Damage}\n<rgb(136, 136, 255)>{+11 to Strength}",
@@ -1683,20 +1683,41 @@
           "id": "Metadata/Items/Gem/SupportGemInnervate",
           "level_interval": [
             1,
-            71
+            12
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
           "level_interval": [
-            31,
+            13,
             71
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+          "level_interval": [
+            31,
+            45
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
           "level_interval": [
             46,
+            71
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemCloseCombat",
+          "level_interval": [
+            46,
+            65
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemCloseCombatTwo",
+          "level_interval": [
+            66,
             71
           ]
         },
@@ -1716,7 +1737,7 @@
           "id": "Metadata/Items/Gems/SupportGemRage",
           "level_interval": [
             1,
-            71
+            65
           ]
         },
         {
@@ -1729,7 +1750,14 @@
         {
           "id": "Metadata/Items/Gems/SupportGemCleavingStance",
           "level_interval": [
-            54,
+            31,
+            71
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemRageThree",
+          "level_interval": [
+            66,
             71
           ]
         },
@@ -1743,58 +1771,24 @@
       ]
     },
     {
+      "additional_text": "Level 4",
       "id": "Metadata/Items/Gems/SkillGemEarthrend",
       "level_interval": [
         1,
-        71
+        12
       ],
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
           "level_interval": [
             1,
-            65
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemThrillOfTheKill",
-          "level_interval": [
-            17,
-            65
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemGalvanisingBlades",
-          "level_interval": [
-            38,
-            65
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
-          "level_interval": [
-            66,
-            71
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemThrillOfTheKillTwo",
-          "level_interval": [
-            66,
-            71
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemGalvanisingBladesTwo",
-          "level_interval": [
-            66,
-            71
+            12
           ]
         }
       ]
     },
     {
-      "id": "Metadata/Items/Gems/SkillGemSeethingMetal",
+      "id": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
       "level_interval": [
         13,
         71
@@ -1830,6 +1824,20 @@
             71
           ]
         }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemWarBanner",
+      "level_interval": [
+        17,
+        71
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",
+      "level_interval": [
+        54,
+        100
       ]
     },
     {
@@ -1906,13 +1914,6 @@
             100
           ]
         }
-      ]
-    },
-    {
-      "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",
-      "level_interval": [
-        72,
-        100
       ]
     }
   ]

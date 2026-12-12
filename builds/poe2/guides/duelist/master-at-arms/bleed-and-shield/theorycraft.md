@@ -1,6 +1,7 @@
 # Sword archetypes in PoE2 1.0.0: patch theorycraft (pre-launch)
 
-> **Updated 2026-12-12:** new Charged Slash supports raise Phase 1 to **31.7k** at Lv 85 (was 21.2k), so the pivot is
+> **Updated 2026-12-12 (late, PoB re-run):** the final Charged Slash supports (LA, EA II, RA II, Close Combat II,
+> Elemental Penetration) give Phase 1 **30.8k** at Lv 85 (was 21.2k; War Banner planted adds +28.8%), so the pivot is
 > now a defence-for-damage trade. See [Launch review 2026-12-12](#launch-review-2026-12-12-player-feedback-at-lv-12-pob-dev--community-data).
 >
 > **Superseded in part (2026-12-11):** PoB's dev branch now runs both phases. Results (leveling loadouts 09 and 11): Charged Slash
@@ -33,7 +34,7 @@ Community sources and their trust: [research/community-1.0-launch.md](research/c
 | Charged Slash supports | **Lightning Attunement + Innervate**, then Elemental Armament II, Rapid Attacks II, Elemental Penetration | `[PoB-dev]` | +20% at Lv 12, +32% at Lv 45, +55% at Lv 53, **+49% at Lv 85** over the old set (Chain I/II and Lightning Exposure add 0 to hit damage in PoB) |
 | Titan's Grip in 1.0 | **Exists as Giant's Blood**; worth it only for Phase 2 (2H + Targe) after Vaal Artefacts | `[PoB-dev]` + `[Estimate]` on requirements | 8 points, +13.9% Perforate DPS, −10.9% life/EHP, keeps 43% block and Parry. 2H + 2H gives up block and Parry |
 | Third weapon set | **Real. Use it with the same weapon in every set**, different mastery per set | `[PoB data]` + live characters | Gains a mastery and 30 weapon set points per skill group for no gear cost. A mace or spear set adds nothing this build lacks (Parry already breaks armour; Rending Dash already cashes in Blood Loss) |
-| Pivot to bleed sword and board | **Now a defensive trade, not a damage-neutral one** | `[PoB-dev]` | With the new supports Phase 1 is 31.7k vs Phase 2's 20.3k (Giant's Blood: 23.1k), for 27.9k vs 60.3k EHP |
+| Pivot to bleed sword and board | **Now a defensive trade, not a damage-neutral one** | `[PoB-dev]` | With the new supports Phase 1 is 30.8k vs Phase 2's 20.3k (Giant's Blood: 23.1k), for 27.9k vs 60.3k EHP |
 
 ### Charged Slash support test `[PoB-dev]`
 
@@ -48,7 +49,10 @@ slash, the main-skill number of every loadout.
 | 01 Lv 12, spin projectiles | Innervate, Chain I | 69.5 | Lightning Attunement, Innervate | 83.0 | +19.4% |
 | 05 Lv 45 (3) | Innervate, Chain I, Rapid Attacks I | 2,313 | **+ Elemental Armament II** (no RA) | 3,056 | +32.1% |
 | 06 Lv 53 (4) | Innervate, Chain I, Rapid Attacks I, Lightning Exposure | 4,624 | **+ Rapid Attacks II** | 7,162 | +54.9% |
-| 09 Lv 85 (5) | Innervate, Chain II, Rapid Attacks II, Lightning Exposure, Elemental Penetration | 21,207 | **LA, Innervate, EA II, RA II, Elemental Penetration** | 31,692 | +49.4% |
+| 09 Lv 85 (5) | Innervate, Chain II, Rapid Attacks II, Lightning Exposure, Elemental Penetration | 21,207 | LA, Innervate, EA II, RA II, Elemental Penetration | 31,692 | +49.4% |
+
+The Innervate rows above have its "killed a Shocked enemy recently" condition **on** (always up). The re-run below
+turns it off and replaces Innervate.
 
 Single supports at Lv 12 (no other support, 30% res): none 96.1 · Innervate 119.6 · Lightning Attunement 119.6 ·
 Elemental Armament II 115.6 · Elemental Armament I 111.6 · Elemental Penetration 130.1 (0 against 0%-res packs) ·
@@ -60,7 +64,7 @@ Second-order notes:
 - Elemental Penetration and Lightning Exposure add **0** at Lv 45–65, because Flash Storm + Forces of Nature already take
   the enemy's 30% to 0 (penetration doesn't go below 0). They come back after Flash Storm is refunded at Lv 75, which
   is why Elemental Penetration is the 5th support, not the 4th.
-- Mana cost per second barely moves (Lv 85: 144/s either way). The player reports mana is fine with a flask, so no
+- Mana cost per second: 144/s with the first new set, 175/s with the final set (Rapid Attacks II, Close Combat II). The player reports mana is fine with a flask, so no
   sustain support is planned.
 - poe.ninja agrees: Charged Slash Master at Arms link Elemental Armament II 85%, Lightning Attunement 74%, Rapid Attacks I
   41%, Innervate 8%, Chain II 11% (5,058 characters, 2026-12-12).
@@ -109,39 +113,48 @@ lowers this further.
 | Spear: Blood Hunt (T7, consumes Bleeding), Rake | Another Blood Loss payoff | Rending Dash (70% of Blood Loss), Haemorrhage | No |
 | Dagger: Shroud (T1, 9 s cooldown) / Talisman: Pounce | Movement | Rending Dash (5 s cooldown, usable in Ready Stance) | No |
 
-### Leveling plan from Lv 10, applied 2026-12-12 (late; text only, PoB not reachable)
+### Leveling plan from Lv 10 (2026-12-12, late), PoB re-run `[PoB-dev]`
 
-The player's goal is a smooth campaign, not top-ladder numbers. Applied in guide.md ("Gems per stage from Lv 10"):
+The player's goal is a smooth campaign, not top-ladder numbers. First applied as text from the ladder, then tested in
+PoB and corrected where PoB disagreed (Ancestral Call → Close Combat). Applied in guide.md ("Gems per stage from Lv 10")
+and in pob-leveling.txt loadouts 02–09.
 
 | Socket / slot | Before | Now | Evidence |
 |---|---|---|---|
-| Charged Slash 2nd (Lv ~10–20) | Innervate | **Elemental Armament II** once a level-2 uncut support drops | `[PoB data]`: EA II = 25% more elemental, no condition. Innervate = 25% gain as lightning, conditional (PoB: "killed a Shocked enemy recently"), and **−50% Shock chance**. The PoB Lv 12 test had the condition forced on (119.6 vs 115.6), which flatters Innervate. `[LADDER]` 79% vs 8% at Lv 20–35 |
-| Charged Slash 3rd (Lesser, Act 3) | Elemental Armament II | **Rapid Attacks I** | `[LADDER]` 61% at Lv 20–35. Not measured against Innervate here `[Unknown]` |
-| Charged Slash 4th (Greater, Lv 45+) | Rapid Attacks II | RA I → **II** + **Ancestral Call I** (T4) | `[LADDER]` AC I 26% at Lv 45–64. AC not modelled `[Unknown]` |
-| Charged Slash 5th (Perfect, maps) | Elemental Penetration | AC I → **II** (T5) + Elemental Penetration | EP measured `[PoB-dev]`; AC II 60% at 65+ `[LADDER]` |
-| Bloodied Blade | Rage I, Defensive Stance, Cleaving Stance (Lesser #3) | Same supports, Cleaving Stance from **Lesser #2**; Rage III (T5) in maps | `[LADDER]` Rage III 52% at 65+ |
-| Spirit 30 / 60 / 100 | Seething Metal / Herald of Thunder / free | **Herald of Ash / War Banner / Herald of Blood (from Lv 64) or Seething Metal** | `[LADDER]` Herald of Ash 44%, War Banner 22% → 44% → 61%. Herald of Thunder needs 147 Dex at gem 19 `[PoB-dev]` |
-| Earthrend, Rending Dash | Core | **Optional** | `[LADDER]` 13–18% and 14–26% on Charged Slash |
+| Charged Slash 2nd (Lv ~13+) | Innervate | **Elemental Armament II** once a level-2 uncut support drops | Lv 16: EA II 314 vs Innervate 311 (always on) / 260 (off) `[PoB-dev]`. Innervate also has −50% Shock chance. 79% vs 8% at Lv 20–35 `[LADDER]` |
+| Charged Slash 3rd (Lesser, Act 3) | Elemental Armament II | **Rapid Attacks I** | Lv 45: 2,837 vs Innervate 2,509 (off) / 3,056 (on); Close Combat I 2,815; Ancestral Call I 2,509 (+0) `[PoB-dev]` |
+| Charged Slash 4th (Greater, Lv 45+) | Rapid Attacks II | RA I → **II** + **Close Combat I** (T3) | Lv 53 on LA/EA II/RA II: CC I 6,607 (+12%), CC II 6,969 (+18%), Innervate 5,884 off / 7,162 on, Ancestral Call I/II 5,884 (+0), Rageforged I +0, EP +0 `[PoB-dev]` |
+| Charged Slash 5th (Perfect, maps) | Elemental Penetration | CC I → **II** (T5) + Elemental Penetration | Lv 85: EP + CC II **30,841**; EP + Innervate (off) 26,024; EP + AC II 26,024; CC II + Innervate (off) 26,576; EP + Lightning Exposure / Rageforged II 26,024; EP + Elemental Focus 31,999 (rejected: no Shock) `[PoB-dev]` |
+| Bloodied Blade | Rage I, Defensive Stance, Cleaving Stance (Lesser #3) | Cleaving Stance from **Lesser #2**; Rage III (T5) in maps | Lv 85 own DPS: Rage I 8,558 (1.59 attacks/s), Rage III 9,253 (1.72/s, +8%) `[PoB-dev]` |
+| Spirit 30 / 60 / 100 | Seething Metal / Herald of Thunder / free | **Herald of Ash / War Banner / Herald of Blood** (Seething Metal only with Earthrend) | Each adds 0 to the tap except **War Banner planted: 26,024 → 33,520 (+28.8%)** `[PoB-dev]`. Herald of Thunder needs 147 Dex at gem 19 |
+| Earthrend, Rending Dash | Core | **Optional**; Earthrend removed from loadouts 02–09 | 13–18% and 14–26% on Charged Slash `[LADDER]` |
+| Perforate (10–11) | Deep Cuts II, Heft, Open Wound II, Heavy Swing | **Unchanged** | 20,305 (10.2k hit + 10.1k bleed). Ladder-style mixes: Brutality II + DC II + Heft + Heavy Swing 19,969; CC II + Brutality II + DC II + Heft 18,867; Ancestral Crescendo + Brutality II + DC II + Heft 15,745 `[PoB-dev]` |
 
-Loadouts to update when PoB is back: 02–09 (gems and Spirit only; trees, gear and config unchanged). The exact list is
-in guide.md under "PoB loadouts". Expected effect on `[PoB-dev]` numbers: lower for 02–05 if PoB keeps Innervate's
-condition forced on, unknown for 06–09 (Ancestral Call isn't modelled).
+Why Ancestral Call shows 0: PoB applies an Ancestral Boost on a **Strike** as 2 additional strike targets (on a Slam it
+is 30% more damage and 25% more area), so it helps packs, not a single boss. If the game does more than that, the
+in-game test in open question 24 brings it back.
+
+Per-loadout Charged Slash tap after the re-run (Standard Boss, enemy Shocked, War Banner not planted), old set with
+Innervate always on / off in brackets: 02 314 (311 / 260) · 03 1,258 (1,244 / 1,027) · 04 2,049 (2,181 / 1,793) ·
+05 2,837 (3,056 / 2,509) · 06 6,607 (7,162 / 5,884) · 07 9,333 (10,128 / 8,308) · 08 18,386 (18,906 / 15,519) ·
+09 30,841 (31,692 / 26,024). Life and EHP unchanged. The new set beats the old one everywhere when Innervate isn't
+up (bosses), and loses 3–8% in 04–08 when it is (packs). The compat check passes for all 11 loadouts.
 
 ### Ladder time series (poe.ninja time machine + level brackets, 2026-12-12 evening) `[LADDER]`
 
 Method and full tables: [research/community-1.0-launch.md](research/community-1.0-launch.md#ladder-over-time-and-by-level-poeninja-pulled-2026-12-12-1730-utc).
-PoB was not running for this pass, so this is usage data, not damage data.
+This is usage data; PoB results for the same questions are in the section above.
 
 | Question | Data | Verdict for our plan |
 |---|---|---|
 | Stance button | Bloodied Blade 96% (Lv 20–35) → 87% (65+) → 100% (80+) of Charged Slash Master at Arms | Confirmed |
-| 2nd Charged Slash support | EA II 79% at Lv 20–35, Innervate 8% (20% at Hour 6, then dropped) | Swap Innervate → EA II once a level-2 uncut support drops. PoB at Lv 12 has them close (119.6 vs 115.6, Innervate assumed always on) |
-| Late supports | Ancestral Call II (T5) 60% at 65+, 100% at 80+; Elemental Penetration 5% / 17% | AC II in maps; EP only as the 5th if PoB agrees. Untested |
-| Spirit | War Banner 22% → 44% → 61% → 75%; Seething Metal 5% → 2% | PoB can't model War Banner; Seething Metal is 12.1k in PoB if blades are down. Keep both options |
+| 2nd Charged Slash support | EA II 79% at Lv 20–35, Innervate 8% (20% at Hour 6, then dropped) | Swap Innervate → EA II once a level-2 uncut support drops. PoB at Lv 16: EA II ahead even with Innervate always on |
+| Late supports | Ancestral Call II (T5) 60% at 65+, 100% at 80+; Elemental Penetration 5% / 17% | PoB: AC II adds 0 single-target; Close Combat II (+18%) and EP (5th) kept |
+| Spirit | War Banner 22% → 44% → 61% → 75%; Seething Metal 5% → 2% | PoB: War Banner planted +28.8%; War Banner in the plan, Seething Metal only with Earthrend |
 | Rending Dash | 26% → 25% → 14% on Charged Slash, 82% on Perforate | Optional on Charged Slash |
 | Giant's Blood | 0% (Hour 3) → 2% (now); 8% CS 65+, 12% Perforate 65+, 19% all 80+ | Reachable with Manifold Master alone on a Regalia Longsword (Duel_WASD). Earlier than we planned |
 | Bleed pivot shape | Perforate 65+: 2H 66%, sword + shield 7% | Our sword-and-board pivot is a minority, EHP-driven choice |
-| Perforate supports | Ancestral Crescendo 63%, Brutality II 62% | Test before the pivot |
+| Perforate supports | Ancestral Crescendo 63%, Brutality II 62% | PoB: both +0; our four kept |
 | Duplicate supports | Several top characters do it | KB rule probably wrong for 1.0; check in game |
 | What the top converges on | Lv 80+: warcry/slam with 2H mace + shield (GaulShattering, Lv 89, 20k EHP) and Sunder (Prozuuuuu, 191k DPS, 4.6k EHP) | Not sword builds. No reason to change our skill, but the top end isn't Charged Slash |
 

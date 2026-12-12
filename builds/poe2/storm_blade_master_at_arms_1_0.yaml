@@ -7,22 +7,34 @@
 # NeverSink base: 1.0.0 (2026-12-11). Checked against GGG's 1.0 lists: no removed/renamed bases, no old
 #          "Shields" class, all new classes (swords, Targes, Daggers, Traps) and league currency covered.
 #
-# STAGES:
+# STAGES (guide as of 2026-12-12 late, after the PoB re-run):
 #   1. Campaign (Acts 1-6, single weapon set): a big 2H sword for Charged Slash. Swap at ~20% higher pDPS.
-#   2. Early maps (Lv 65-72): the bleed pivot to Phase 2. Per PoB (guide 2026-12-12) Phase 2 is played as ONE
-#      set, sword and board (1H sword + Targe, Perforate): ~20k DPS with 60k EHP vs Phase 1's 21k with 28k.
-#      Set 2 (a phys-heavy 2H sword for Haemorrhage) is an unproven experiment.
+#      Bloodied Blade (hold) is the Ready Stance button. Charged Slash supports: Lightning Attunement + Innervate,
+#      then Elemental Armament II from the first level-2 uncut support, Rapid Attacks I (Lesser Jeweller's, Act 3),
+#      Rapid Attacks II + Close Combat I (Greater, Act 4+). Intimidate + Tireless for bosses. Spirit: Herald of Ash
+#      (Act 1), War Banner (Act 2), Herald of Blood (Act 5+, from Lv 64). No mana support.
+#   2. Early maps (Lv 65-72): Close Combat II, Elemental Penetration (Perfect Jeweller's), Rage III on Bloodied
+#      Blade. Phase 1 is 30.8k tap DPS / 27.9k EHP at Lv 85 [PoB-dev]. The bleed pivot (Phase 2, sword and board:
+#      1H sword + Targe, Perforate) is optional: 20.3k DPS with 60.3k EHP, i.e. safety, not damage.
 #   3. Endgame: the Charged Slash route stays on a 2H sword, the bleed route on 1H + Targe, so all three weapon
-#      classes keep their rules. Chasing high-tier rares and ilvl 81+ crafting bases.
+#      classes keep their rules. Late bleed option: Giant's Blood with a 2H sword + Targe; the guide's cheap base for
+#      it is a Regalia Longsword (low attribute requirements). Chasing high-tier rares and ilvl 81+ crafting bases.
 #
-# Checked against the guide at commit 0a2a455 (2026-12-12). What the guide's gear section asks of a filter:
+# Checked against the guide on 2026-12-12 (late, after the PoB re-run). What the guide asks of a filter:
 #   - Chieftain Sword (2H, Lv 47+, "Buried Blades are Ancestrally Boosted"): NOT in NeverSink 1.0 (renamed from
 #     Ancient Greatblade), so eg_chieftain_sword_bases adds it. Ancestral Sword, Balanced Longsword, Machete and
 #     Soaring Targe are already in NeverSink's exotic/crafting base lists at Regular, Semi-Strict and Strict.
-#   - Jeweller's Orbs for the 3rd-5th support sockets: NeverSink shows Lesser (campaign), Greater / Gemcutter's
-#     (tier b) and Perfect (tier s) at all three levels. Uncut gems are shown too. Nothing to add.
-#   - Mana is the build's real problem (guide "Mana" section): eg_mana_flask_ultimate keeps Ultimate Mana Flasks
-#     on screen in maps, which NeverSink only shows from ilvl 83 (or at area levels 65-67 in Regular).
+#   - Regalia Longsword (2H, the Giant's Blood base): NOT named in NeverSink 1.0 either; eg_regalia_longsword_bases
+#     adds white/magic ones in maps. Tower Shields are not added: the guide's Giant's Blood plan uses a Targe
+#     (a Tower Shield + Parry is an open question in the guide).
+#   - Uncut gems and Jeweller's Orbs the plan depends on: NeverSink 1.0 shows every Uncut Support Gem (campaign and
+#     up to AreaLevel 78, then a lower tier in maps), every Uncut Spirit Gem in the campaign, and Lesser / Greater /
+#     Perfect Jeweller's Orbs, at Regular, Semi-Strict and Strict. The plan's level-2 (Elemental Armament II),
+#     level-3 (Close Combat I), level-4 (Rapid Attacks II, Herald of Ash, War Banner) and level-5 (Close Combat II,
+#     Rage III) supports and Spirit gems are therefore covered. Nothing to add.
+#   - Mana: the player reports mana is fine with a flask charge or two, so a mana flask is the whole answer (PoB:
+#     175 mana/s at Lv 85 vs 17.6/s regen). eg_mana_flask_ultimate stays, quiet (no sound): it keeps Ultimate Mana
+#     Flasks on screen in maps, which NeverSink only shows from ilvl 83 (or at area levels 65-67 in Regular).
 # Generated for Regular, Semi-Strict and Strict only; the other four NeverSink variants are not used.
 #
 # Design notes:
@@ -175,6 +187,25 @@ layers:
         already covered by the class rules above. No sound: it is a crafting base, not a find. Drop it once you
         wear an Ancestral Sword (req. Lv 76), which NeverSink already highlights.
 
+    - id: eg_regalia_longsword_bases
+      anchor_section: "0600"
+      block_text: |
+        Show
+            Rarity Normal Magic
+            Class == "Two Hand Swords"
+            BaseType == "Regalia Longsword"
+            AreaLevel >= 65
+            SetFontSize 42
+            SetBorderColor 220 0 40 255
+            SetBackgroundColor 60 0 12 235
+            MinimapIcon 1 Red Diamond
+      notes: >
+        Regalia Longsword is the guide's base for the late Giant's Blood option (2H sword + Targe on the bleed
+        route): its low attribute requirements let Giant's Blood work with Manifold Master alone (ladder example
+        shows 68 Str / 48 Dex). NeverSink 1.0 doesn't name the base, so white and magic ones in maps would be
+        hidden below ilvl 81 on Strict. Rares are already covered by the class rules above. No sound: it is a
+        crafting base, not a find. Delete it if you stay on the Charged Slash route.
+
     - id: eg_mana_flask_ultimate
       anchor_section: "0900"
       block_text: |
@@ -187,10 +218,11 @@ layers:
             SetBackgroundColor 0 0 45 230
             MinimapIcon 2 Blue Square
       notes: >
-        Mana is the build's main weakness in PoB (guide "Mana" section: Charged Slash tap costs 61 mana at Lv 85
-        and mana does not keep up), and the answer it gives is "a mana flask". NeverSink shows Ultimate Mana
-        Flasks in maps only from ilvl 83, or at area levels 65-67 in Regular. This keeps every one visible so
-        you can pick a better roll. A filter can't read the flask's mods, so check them by hand.
+        On paper mana doesn't sustain (guide "Mana" section: the Charged Slash tap spends 175 mana/s at Lv 85
+        against 17.6/s regen). In play the player reports a flask charge or two is enough, so the plan carries no
+        mana support and the mana flask is the whole answer. NeverSink shows Ultimate Mana Flasks in maps only
+        from ilvl 83, or at area levels 65-67 in Regular. This keeps every one visible so you can pick a better
+        roll. A filter can't read the flask's mods, so check them by hand.
 
     - id: eg_crafting_bases_ilvl81
       anchor_section: "0600"

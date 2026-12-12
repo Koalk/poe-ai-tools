@@ -1,6 +1,6 @@
 {
   "ascendancy": "Duelist1",
-  "description": "Storm Blade Duelist (Master at Arms), Charged Slash route, updated 2026-12-12. Bloodied Blade (hold) -> Charged Slash replaces the Sand Scour backstep. Charged Slash supports: Lightning Attunement + Innervate, then Elemental Armament II (Lesser Jeweller's), Rapid Attacks II (Greater), Elemental Penetration (Perfect). Intimidate (Tireless) as the boss warcry from Act 2. Quest points are weapon set points: allocate them the same in every set.",
+  "description": "Storm Blade Duelist (Master at Arms), Charged Slash route, updated 2026-12-12 (PoB re-run). Bloodied Blade (hold) -> Charged Slash. Charged Slash supports: Lightning Attunement + Elemental Armament II from Lv 13, Rapid Attacks I/II (3rd socket, Lesser Jeweller's), Close Combat I then II (4th, Greater), Elemental Penetration (5th, Perfect). Spirit: Herald of Ash, then War Banner (plant it on bosses), then Herald of Blood. Intimidate (Tireless) as the boss warcry. Quest points are weapon set points: allocate them the same in every set.",
   "inventory_slots": [
     {
       "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nBastard Sword}}\n<rgb(136, 136, 255)>{45% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 3 to 6 Physical Damage}\n<rgb(136, 136, 255)>{Adds 1 to 12 Lightning Damage}\n<rgb(136, 136, 255)>{+11 to Strength}",
@@ -1542,18 +1542,45 @@
       "id": "Metadata/Items/Gems/SkillGemChargedSlash",
       "support_skills": [
         "Metadata/Items/Gems/SupportGemLightningInfusion",
-        "Metadata/Items/Gem/SupportGemInnervate",
+        {
+          "id": "Metadata/Items/Gem/SupportGemInnervate",
+          "level_interval": [
+            1,
+            12
+          ]
+        },
         {
           "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
           "level_interval": [
-            31,
+            13,
             100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+          "level_interval": [
+            31,
+            45
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
           "level_interval": [
             46,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemCloseCombat",
+          "level_interval": [
+            46,
+            65
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemCloseCombatTwo",
+          "level_interval": [
+            66,
             100
           ]
         },
@@ -1569,7 +1596,13 @@
     {
       "id": "Metadata/Items/Gems/SkillGemBloodiedBlade",
       "support_skills": [
-        "Metadata/Items/Gems/SupportGemRage",
+        {
+          "id": "Metadata/Items/Gems/SupportGemRage",
+          "level_interval": [
+            1,
+            65
+          ]
+        },
         {
           "id": "Metadata/Items/Gems/SupportGemDefensiveStance",
           "level_interval": [
@@ -1580,61 +1613,38 @@
         {
           "id": "Metadata/Items/Gems/SupportGemCleavingStance",
           "level_interval": [
-            54,
+            31,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemRageThree",
+          "level_interval": [
+            66,
             100
           ]
         }
       ]
     },
     {
+      "additional_text": "Level 4",
       "id": "Metadata/Items/Gems/SkillGemEarthrend",
+      "level_interval": [
+        1,
+        12
+      ],
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
           "level_interval": [
             1,
-            65
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemThrillOfTheKill",
-          "level_interval": [
-            17,
-            65
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemGalvanisingBlades",
-          "level_interval": [
-            38,
-            65
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
-          "level_interval": [
-            66,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemThrillOfTheKillTwo",
-          "level_interval": [
-            66,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemGalvanisingBladesTwo",
-          "level_interval": [
-            66,
-            100
+            12
           ]
         }
       ]
     },
     {
-      "id": "Metadata/Items/Gems/SkillGemSeethingMetal",
+      "id": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
       "level_interval": [
         13,
         100
@@ -1670,6 +1680,20 @@
             100
           ]
         }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemWarBanner",
+      "level_interval": [
+        17,
+        100
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",
+      "level_interval": [
+        54,
+        100
       ]
     }
   ]
