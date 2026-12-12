@@ -44,6 +44,49 @@ checked in PoB and against poe.ninja and creator guides on day 2:
 | **Giant's Blood (PoE2's Titan's Grip) exists**: an optional Phase 2 upgrade to 2H sword + Targe | [Titan's Grip](#titans-grip-giants-blood) | +13.9% DPS, −10.7% EHP for 8 points `[PoB-dev]` |
 | The bleed pivot now costs damage | Phase 1 rose to 31.7k; Phase 2 stays 20.3k (23.1k with Giant's Blood) | Pivot = 2.2× EHP for −36% DPS |
 
+### Ladder check by level and over time (2026-12-12, evening)
+
+poe.ninja's time machine (Hour 3 / 6 / 12 / 18 / latest) and level filters, for Charged Slash Master at Arms. Full
+tables, method and character links: [research/community-1.0-launch.md](research/community-1.0-launch.md#ladder-over-time-and-by-level-poeninja-pulled-2026-12-12-1730-utc).
+All numbers are `[LADDER]` (what people equip, not proof it's best). PoB wasn't running for this pass, so none of
+the new support ideas has a PoB number yet.
+
+| Our plan | Ladder (Lv 20–35 → 45–64 → 65+ → 80+) | Verdict |
+|---|---|---|
+| Bloodied Blade as the stance button | 96% → 89% → 87% → 100% | **Confirmed** |
+| Lightning Attunement on Charged Slash | 77% → 72% → 73% → 75% | **Confirmed** |
+| Innervate as the 2nd support (Lv 12) | 8% → 8% → 7% (20% at Hour 6, then dropped) | **Contradicted.** Players run **Elemental Armament II** from the start (79% → 89% → 95% → 100%). Innervate needs you to kill a Shocked enemy, so it does nothing on a lone boss. Change below |
+| Elemental Armament II, Rapid Attacks II | EA II as above; RA II on Charged Slash 21% → 40% → 58% | Confirmed |
+| Elemental Penetration as the 5th support | 3% → 5% → 5% → 17% | **Contradicted.** Late slots go to **Ancestral Call II** (T5; every 3 s the Strike is Ancestrally Boosted): 1% → 10% (+26% Ancestral Call I) → 60% → 100%. Then Close Combat II or Rageforged II |
+| Intimidate + Tireless | 77% / 61% → 69% / 56% → 64% / 56% | **Confirmed** |
+| Rending Dash as the movement skill | 26% → 25% → 14% (82% on Perforate builds) | **Weaker than we said.** Most Charged Slash players just dodge roll. Optional on Charged Slash; still core for Perforate |
+| Earthrend + Galvanising Blades + Seething Metal for bosses | Earthrend 18% → 13% → 14%; Seething Metal 5% → 4% → 2% | **Contradicted as a default.** Spirit goes to **War Banner** (22% → 44% → 61% → 75%) plus Herald of Blood or Herald of Ash |
+| Bloodied Blade: Rage I, Defensive Stance, Cleaving Stance | Lv 65+: RA II 77%, Rage III 52%, Defensive Stance 32%, Cleaving Stance 22% | Partly. Rage III (T5) replaces Rage I in maps |
+| Third weapon set, same weapon in each | Manifold Master 62% → 82% → 92%. Some top characters put a different item (Talisman, buckler) in one set | Can't be checked fully: poe.ninja doesn't show per-set masteries |
+| Giant's Blood late, after Vaal Artefacts | 0% at Hour 3 → 2% now; 8% of Charged Slash Lv 65+, 12% of Perforate Lv 65+, 19% of all Lv 80+ | **Earlier than we said.** Duel_WASD (Lv 80) runs it with **Karui Artefacts, no Vaal**: a Regalia Longsword (shows 68 Str / 48 Dex) and a Tower Shield at 171 Str / 118 Dex |
+| Bleed pivot to 1H sword + Targe | Perforate Lv 65+: 2H sword 66%, dual sword 15%, sword + shield 7%, 2H sword + shield 3% | **Minority path.** Most bleed players stay 2H. Our pivot is for EHP, and stays optional |
+| Perforate: Deep Cuts II, Heft, Open Wound II, Heavy Swing | Ancestral Crescendo 63%, Brutality II 62%, Deep Cuts II 37%, Heft 21%, Heavy Swing 19% | **Contradicted.** Test Ancestral Crescendo + Brutality II in PoB before the pivot |
+
+What this changes in the plan (text only; the PoB loadouts and `.build` files still show the measured setup, to be
+re-run when PoB is back):
+
+- **Lv 12+:** cut **Elemental Armament II** (T2) as soon as a level-2 uncut support drops and put it in Innervate's
+  socket: Lightning Attunement + Elemental Armament II. Innervate comes back as the 3rd support only if you like it
+  for clearing. In PoB both are close at Lv 12 (Innervate 119.6, EA II 115.6 on their own), but that's with Innervate
+  always active.
+- **Maps (T5 gems):** Charged Slash goes to Lightning Attunement, Elemental Armament II, Rapid Attacks II,
+  **Ancestral Call II**, and then Elemental Penetration or Close Combat II. Untested in PoB.
+- **Spirit:** PoB and the ladder disagree. PoB gives Seething Metal's swords 12.1k DPS at Lv 85, but only if
+  Earthrend blades are down; PoB doesn't model War Banner. The ladder picks War Banner. Rule: Seething Metal if you
+  place Earthrend blades every fight, War Banner if you don't.
+- **Giant's Blood:** a **Regalia Longsword** base is the cheap way in (low base requirements). Vaal Artefacts isn't
+  needed for it.
+- **Bleed:** Phase 2 stays optional. If you pivot, test Ancestral Crescendo and Brutality II on Perforate first.
+- **Rule check:** top characters socket the same support on several skills (Rapid Attacks II and Ancestral Call II
+  on both Charged Slash and Bloodied Blade). The KB's "one support per character" rule was marked "verify" and looks
+  wrong for 1.0. This guide still avoids duplicates until it's checked in game. If it is allowed, Rapid Attacks II on
+  Bloodied Blade (77% of the ladder) is the first duplicate to add.
+
 **Your unfinished sentence** ("I wonder if there is some ideas here we are not exploring about using the …") got cut
 off. Finish it and I'll look into it.
 
@@ -313,7 +356,7 @@ Bloodied Blade.
 **Skills**
 | Slot | Gem | Supports (priority) | Notes |
 |---|---|---|---|
-| Main clear | **Charged Slash** | **Lightning Attunement** (T1) + **Innervate** (T1) (2 sockets) | Sword Slash until both are socketed; then tap Charged Slash (Shock → Innervate) and start the spin combo. +20% over the old Innervate + Chain I `[PoB-dev]` |
+| Main clear | **Charged Slash** | **Lightning Attunement** (T1) + **Innervate** (T1) (2 sockets) → swap Innervate for **Elemental Armament II** (T2) once a level-2 uncut support drops | Sword Slash until both are socketed; then tap Charged Slash (Shock → Innervate) and start the spin combo. +20% over the old Innervate + Chain I `[PoB-dev]`. The ladder runs LA + EA II from Lv 20 (79%; Innervate 8%) `[LADDER]` |
 | Stance | **Bloodied Blade** (starting gem) | **Rage I** (T1) → **Defensive Stance** (T2, from Lv ~13) | Whirls you forward; hold → Ready Stance → press Charged Slash. Releasing early still leaves a short window (Cliptis) |
 | Boss | **Earthrend** (once you have an uncut gem of level 3+) | Magnified Area I (T1) | Hold Bloodied Blade → Earthrend = row of blades; Charged Slash spin charges them |
 | Movement | Dodge roll → **Rending Dash** as soon as you have a level-5 uncut skill gem (p4wnyhof got T5 at The Executioner, end of Act 1) | – | 5 s cooldown, usable inside Ready Stance |
@@ -765,6 +808,14 @@ weapon sat in a set without block). **Dual 2H is not for this build**: it gives 
 ladder runs it. For the **Charged Slash route** Giant's Blood adds nothing: you'd hold a shield for block, and the tree
 has no shield nodes.
 
+**Ladder update (2026-12-12 evening, `[LADDER]`):** Vaal Artefacts isn't required. Duel_WASD (Lv 80, Perforate) runs
+Giant's Blood with **Karui Artefacts**, a **Regalia Longsword** (poe.ninja shows "Requires Level 58, 68 Str, 48 Dex")
+and an Ezomyte Tower Shield at 171 Str / 118 Dex. Tripled and reduced by Manifold Master's 20%, that's 68 × 3 × 0.8 ≈
+163 Str and 48 × 3 × 0.8 ≈ 115 Dex `[Patch-math]`, which matches what he has. Compare Balanced Longsword at about
+250 Str / 178 Dex. So: **if you take Giant's Blood, use a Regalia Longsword; it works with Manifold Master alone.** Giant's Blood
+use rises with level (8% of Charged Slash Lv 65+, 12% of Perforate Lv 65+, 19% of all Master at Arms Lv 80+). At the
+very top it carries 2H maces + shield, not swords. Whether a Tower Shield gives Parry is open (he has Parry socketed).
+
 **Boss loop (Phase 2, three sets):** Set 2 Intimidate and Parry (Shattering Parry breaks armour) → Bloodied Blade into
 Blood Stance → Set 1 Perforate (Conviction: final strike twice) → Set 3 Rending Dash to cash in Blood Loss → repeat.
 
@@ -861,7 +912,7 @@ Statuses updated 2026-12-08 from [research/](research/). **Resolved** items stay
 **Blocking PoB work**
 1. **Mostly resolved 2026-12-11:** PoB-PoE2's dev branch has the 1.0 tree, Master at Arms and the sword gems; the codes
    and `[PoB-dev]` numbers above come from it. Still open: (a) the empty-`baseFlags` data bug (numbers use a local
-   fix); (b) ~~per-stage tree specs~~ done as 11 loadouts in pob-leveling.txt; the in-game `.build` is still TODO; (c) whether Solved Exile imports these codes (not
+   fix); (b) ~~per-stage tree specs~~ done as 11 loadouts in pob-leveling.txt; ~~the in-game `.build`~~ done (two files in [game/](game/), re-exported 2026-12-12); (c) whether Solved Exile imports these codes (not
    tested); (d) Haemorrhage rupture, Herald of Blood, Rending Dash Blood Loss and the Targe implicit aren't modelled.
 2. **Resolved:** the 1.0 passive tree is in PoB (notables listed under Final build). Per-stage node order: see
    [PoB loadouts](#pob-loadouts-one-per-milestone-2026-12-11-pob-dev).
@@ -921,10 +972,22 @@ Statuses updated 2026-12-08 from [research/](research/). **Resolved** items stay
 22. Perforate Blood Nova / Sand Disk numbers: 312% / 326% (sword-gems.md) vs 121–265% / 71–156% (poe2db).
 23. Supports to test: Amplification (Charged Slash), Electromagnetism (pack clear), Cleaving Stance (Bloodied Blade),
     Blade Eruption (Earthrend), Wind Blades on Rending Dash (phase 2). Never put Blood Reave on a bleed applier.
+24. **New 2026-12-12 (ladder), PoB tests to run when PoB is back:** (a) Lv 12–30, LA + EA II vs LA + Innervate on a
+    boss (Innervate off) and on packs; (b) Lv 65+, Ancestral Call II (T5), Close Combat II, Rageforged II vs Elemental
+    Penetration on Charged Slash; (c) Rage III (T5) vs Rage I on Bloodied Blade; (d) Perforate with Ancestral Crescendo
+    + Brutality II vs Deep Cuts II / Heft / Open Wound II / Heavy Swing; (e) War Banner vs Seething Metal (PoB doesn't
+    model War Banner); (f) Giant's Blood on a Regalia Longsword with Manifold Master only. Then update
+    pob-leveling.txt and the `.build` files.
+25. **New 2026-12-12 (ladder):** can the same support go on two skills in 1.0? Top characters do it (Duelistlox: Rapid
+    Attacks II and Ancestral Call II on Charged Slash and Bloodied Blade; GaulShattering: Tireless, Raging Cry and
+    Cooldown Recovery II on three warcries). Check in game: try to socket a second copy. If it works, update
+    `knowledge/poe2/mechanics.md` §1 and add Rapid Attacks II to Bloodied Blade.
+26. **New 2026-12-12:** does a Tower Shield give Parry? Duel_WASD has Parry socketed with 2H sword + Ezomyte Tower
+    Shield; the KB says only Buckler/Targe off hands (or sword pairs) grant it.
 
 **Re-check after launch / the first hotfix**
 - poe2db gem tables → redo the A vs B (bleed) comparison in theorycraft.md.
-- PoB 1.0 release (or upstream baseFlags fix) → re-import pob-leveling.txt, re-check every `[PoB-dev]` number, build
-  the S1–S7 specs and the in-game `.build`.
+- PoB 1.0 release (or upstream baseFlags fix) → re-import pob-leveling.txt, re-check every `[PoB-dev]` number and
+  re-export the two in-game `.build` files from the release build.
 - poe.ninja after week 1: if Charged Slash Duelists are absent from the top ladders, check for a hidden weakness;
   look at what Master at Arms players run.

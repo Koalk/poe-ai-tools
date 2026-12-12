@@ -25,6 +25,12 @@ Patch-note line numbers refer to `builds/poe2/patch-notes/1.0.0/patch-notes-full
   pob-workflow skill §2b).
 - **Each support gem can only be socketed once across the whole character** (verify). Plan support allocation across
   skills; don't give two skills the same support.
+  **Contrary evidence, 2026-12-12 (poe.ninja `[LADDER]`, real characters from the game API):** many top 1.0 characters
+  socket the same support on several skills. Duelistlox (Lv 82) has Rapid Attacks II and Ancestral Call II on both
+  Charged Slash and Bloodied Blade. GaulShattering (Lv 89) has Raging Cry, Cooldown Recovery II and Tireless on three
+  warcries. 1.0 does have a **per-skill family** rule: one support per "family" on a skill, e.g. Rapid Attacks I and II
+  can't share a skill (patch notes lines 1294, 1370). So the per-character rule is probably gone. Confirm in game
+  before guides rely on duplicates.
 - **Support tiers** (I / II / III) and **Lineage supports** (unique-like supports from endgame bosses) exist. 1.0 changes
   many supports; check the Support Gem Changes section (patch notes line 1122+).
 - **Gem level** is capped by character level and needs attributes. Quality comes from Gemcutter's Prisms.
@@ -79,9 +85,14 @@ transcription. Weapon sets are one of PoE2's biggest build levers. **Every guide
   (dual wield). The weapon still counts as two-handed for passives (poe2wiki / forum). Not changed in the 1.0 notes.
   Bottom-left of the tree; 8–15 points from the Duelist's usual paths `[PoB]`. Requirement reductions apply to the
   tripled value (Ulfhednar takes Vaal Artefacts for this reason). Treefingers grants it as an item.
+  Ladder evidence 2026-12-12 `[LADDER]`: Duel_WASD (Lv 80) uses it with Manifold Master and **no Vaal**: a Regalia
+  Longsword (poe.ninja shows 68 Str / 48 Dex) + Ezomyte Tower Shield at 171 Str / 118 Dex, which is about 68×3×0.8 /
+  48×3×0.8. So low-requirement 2H bases make it reachable early. Use: 2% of all Master at Arms, 19% of Lv 80+
+  (mostly 2H mace + shield).
 - **[1.0] Which weapon pairs grant Parry** `[PoB data, CharacterMeleeSkills.lua]`: any Buckler or Targe off hand;
   **1H sword + 1H sword**; **2H sword + 1H sword** (Giant's Blood). A lone 2H sword and 2H + 2H get **no** Parry. Dagger
   pairs have their own Parry. So a sword build that wants Parry without a shield dual-wields swords.
+  Open: Duel_WASD has Parry socketed with 2H sword + Tower Shield. Either Tower Shields also grant it, or another set does.
 
 ### 3.2 Weapon set passive skill points
 

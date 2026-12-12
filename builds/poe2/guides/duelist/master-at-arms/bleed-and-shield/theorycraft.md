@@ -109,6 +109,24 @@ lowers this further.
 | Spear: Blood Hunt (T7, consumes Bleeding), Rake | Another Blood Loss payoff | Rending Dash (70% of Blood Loss), Haemorrhage | No |
 | Dagger: Shroud (T1, 9 s cooldown) / Talisman: Pounce | Movement | Rending Dash (5 s cooldown, usable in Ready Stance) | No |
 
+### Ladder time series (poe.ninja time machine + level brackets, 2026-12-12 evening) `[LADDER]`
+
+Method and full tables: [research/community-1.0-launch.md](research/community-1.0-launch.md#ladder-over-time-and-by-level-poeninja-pulled-2026-12-12-1730-utc).
+PoB was not running for this pass, so this is usage data, not damage data.
+
+| Question | Data | Verdict for our plan |
+|---|---|---|
+| Stance button | Bloodied Blade 96% (Lv 20–35) → 87% (65+) → 100% (80+) of Charged Slash Master at Arms | Confirmed |
+| 2nd Charged Slash support | EA II 79% at Lv 20–35, Innervate 8% (20% at Hour 6, then dropped) | Swap Innervate → EA II once a level-2 uncut support drops. PoB at Lv 12 has them close (119.6 vs 115.6, Innervate assumed always on) |
+| Late supports | Ancestral Call II (T5) 60% at 65+, 100% at 80+; Elemental Penetration 5% / 17% | AC II in maps; EP only as the 5th if PoB agrees. Untested |
+| Spirit | War Banner 22% → 44% → 61% → 75%; Seething Metal 5% → 2% | PoB can't model War Banner; Seething Metal is 12.1k in PoB if blades are down. Keep both options |
+| Rending Dash | 26% → 25% → 14% on Charged Slash, 82% on Perforate | Optional on Charged Slash |
+| Giant's Blood | 0% (Hour 3) → 2% (now); 8% CS 65+, 12% Perforate 65+, 19% all 80+ | Reachable with Manifold Master alone on a Regalia Longsword (Duel_WASD). Earlier than we planned |
+| Bleed pivot shape | Perforate 65+: 2H 66%, sword + shield 7% | Our sword-and-board pivot is a minority, EHP-driven choice |
+| Perforate supports | Ancestral Crescendo 63%, Brutality II 62% | Test before the pivot |
+| Duplicate supports | Several top characters do it | KB rule probably wrong for 1.0; check in game |
+| What the top converges on | Lv 80+: warcry/slam with 2H mace + shield (GaulShattering, Lv 89, 20k EHP) and Sunder (Prozuuuuu, 191k DPS, 4.6k EHP) | Not sword builds. No reason to change our skill, but the top end isn't Charged Slash |
+
 ## Sources used
 
 | Source | What it gave | Trust |
