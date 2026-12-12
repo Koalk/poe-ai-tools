@@ -9,8 +9,21 @@
 #
 # STAGES:
 #   1. Campaign (Acts 1-6, single weapon set): a big 2H sword for Charged Slash. Swap at ~20% higher pDPS.
-#   2. Early maps (Lv 65-72): the bleed pivot. Set 1 = 1H sword + Targe, Set 2 = a phys-heavy 2H sword.
-#   3. Endgame: same three weapon classes, now chasing high-tier rares and ilvl 81+ crafting bases.
+#   2. Early maps (Lv 65-72): the bleed pivot to Phase 2. Per PoB (guide 2026-12-12) Phase 2 is played as ONE
+#      set, sword and board (1H sword + Targe, Perforate): ~20k DPS with 60k EHP vs Phase 1's 21k with 28k.
+#      Set 2 (a phys-heavy 2H sword for Haemorrhage) is an unproven experiment.
+#   3. Endgame: the Charged Slash route stays on a 2H sword, the bleed route on 1H + Targe, so all three weapon
+#      classes keep their rules. Chasing high-tier rares and ilvl 81+ crafting bases.
+#
+# Checked against the guide at commit 0a2a455 (2026-12-12). What the guide's gear section asks of a filter:
+#   - Chieftain Sword (2H, Lv 47+, "Buried Blades are Ancestrally Boosted"): NOT in NeverSink 1.0 (renamed from
+#     Ancient Greatblade), so eg_chieftain_sword_bases adds it. Ancestral Sword, Balanced Longsword, Machete and
+#     Soaring Targe are already in NeverSink's exotic/crafting base lists at Regular, Semi-Strict and Strict.
+#   - Jeweller's Orbs for the 3rd-5th support sockets: NeverSink shows Lesser (campaign), Greater / Gemcutter's
+#     (tier b) and Perfect (tier s) at all three levels. Uncut gems are shown too. Nothing to add.
+#   - Mana is the build's real problem (guide "Mana" section): eg_mana_flask_ultimate keeps Ultimate Mana Flasks
+#     on screen in maps, which NeverSink only shows from ilvl 83 (or at area levels 65-67 in Regular).
+# Generated for Regular, Semi-Strict and Strict only; the other four NeverSink variants are not used.
 #
 # Design notes:
 # - Class names "One Hand Swords", "Two Hand Swords" and "Targes" are from GGG's 1.0 filter post. Targes do NOT
@@ -142,6 +155,42 @@ layers:
         Identified Set 1 swords with "Merciless", the affix NeverSink 1.0 treats as top-tier on martial weapons
         (its [[0400]] rule for Spears and 2H swords). NeverSink has no 1H sword version of that rule, so this
         adds one. It fires on vendor items and anything identified, any area level.
+
+    - id: eg_chieftain_sword_bases
+      anchor_section: "0600"
+      block_text: |
+        Show
+            Rarity Normal Magic
+            Class == "Two Hand Swords"
+            BaseType == "Chieftain Sword"
+            AreaLevel >= 65
+            SetFontSize 42
+            SetBorderColor 220 0 40 255
+            SetBackgroundColor 60 0 12 235
+            MinimapIcon 1 Red Diamond
+      notes: >
+        Chieftain Sword is the guide's mid-game 2H pick (req. Lv 47, 39-72 phys) because it makes Buried Blades
+        Ancestrally Boosted for Earthrend. It was renamed from "Ancient Greatblade" in 1.0 and NeverSink's 1.0
+        lists don't name it, so white and magic ones in maps would be hidden below ilvl 81 on Strict. Rares are
+        already covered by the class rules above. No sound: it is a crafting base, not a find. Drop it once you
+        wear an Ancestral Sword (req. Lv 76), which NeverSink already highlights.
+
+    - id: eg_mana_flask_ultimate
+      anchor_section: "0900"
+      block_text: |
+        Show
+            BaseType == "Ultimate Mana Flask"
+            ItemLevel >= 65
+            AreaLevel >= 65
+            SetFontSize 40
+            SetBorderColor 90 130 255 255
+            SetBackgroundColor 0 0 45 230
+            MinimapIcon 2 Blue Square
+      notes: >
+        Mana is the build's main weakness in PoB (guide "Mana" section: Charged Slash tap costs 61 mana at Lv 85
+        and mana does not keep up), and the answer it gives is "a mana flask". NeverSink shows Ultimate Mana
+        Flasks in maps only from ilvl 83, or at area levels 65-67 in Regular. This keeps every one visible so
+        you can pick a better roll. A filter can't read the flask's mods, so check them by hand.
 
     - id: eg_crafting_bases_ilvl81
       anchor_section: "0600"
