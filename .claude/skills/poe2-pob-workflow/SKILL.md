@@ -70,7 +70,7 @@ For each stage spec:
 1. Select the spec, item set and skill set for the stage, then `set level` / config to match (`build_set`, `config_set`:
    enemy level ≈ area level, boss vs normal).
 2. `stats_get` (DPS, life, ES, res, spirit, attributes) and `build_issues` (pass the act/level). Fix anything it finds:
-   unmet attribute requirements, over-reserved Spirit, uncapped res, duplicate supports.
+   unmet attribute requirements, over-reserved Spirit, uncapped res, the same support twice on one gem.
 2b. **Supports: PoB doesn't check these, you must.**
    - *Compatibility*: PoB keeps an invalid support in the group and silently ignores it (e.g. Vanguard I on Sand Scour;
      Vanguard needs a Shield skill). Test each support with PoB's own rule,

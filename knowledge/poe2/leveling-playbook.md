@@ -37,7 +37,7 @@ and a PoB spec for it), **Gear** (bases, key mods, uniques worth using, vendor t
 ## 3. Skill timeline rules
 
 - Have **one clear skill + one single-target skill + one movement/defensive skill** from Act 1 onward.
-- Never plan a support twice (one support per character; see mechanics.md §1).
+- The same support may be used on several skills, but never twice on one skill gem (user-confirmed 2026-12-13).
 - Plan the **supports by uncut-gem availability**: early guides should prefer the low-tier supports that the
   gemcutting menu actually offers at that tier.
 - Plan the **supports by socket count** (mechanics.md §1): **2 per skill gem until Act 3**. The first Lesser

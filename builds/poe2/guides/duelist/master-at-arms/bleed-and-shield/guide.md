@@ -77,6 +77,17 @@ the bleed (Parried is "attack damage taken"; a bleed is damage over time) `[Unkn
 - **Test in game:** the bleed tooltip on the boss after one Bloodied Blade, and whether bleed damage counts as "attack
   damage taken" for Parried. If it does, loop A rises by about 1.4k–2k DPS.
 
+### Rapid Attacks on Bloodied Blade (2026-12-13)
+
+The same support can sit on several skills (never twice on one gem), and Bloodied Blade is your way into Ready and
+Blood Stance and one of the two loop buttons, so it gets **Rapid Attacks** (I in the campaign, II from Act 4) next to
+Rage. In PoB at Lv 85 it takes Bloodied Blade from **1.72 to 1.98 casts/s on 2H gear (+15%)** and **1.86 to 2.13 on
+1H + Targe gear (+15%)**. That shortens every combo. Revised loop estimates (same method as above): **A 2H about 19.7k**
+(was 18.6k), **A 1H about 12.7k** (was 12k), **B about 21.8k** (was 21k), **C about 19.3k**, **D about 34.5k**.
+Cleaving Stance (extra area) and Defensive Stance's early slot gave way to it: Defensive Stance returns at the 3rd
+socket (Act 3), Cleaving Stance only fits in the 4-socket Phase 2 setup. This supersedes the older Bloodied Blade
+rows in the stage tables.
+
 ### Shattering Parry, and what the supports do
 
 - **Shattering Parry** (T1) on Parry: breaks armour whenever Parry inflicts Parried. Fully broken armour (5,684 → 600
@@ -105,7 +116,7 @@ valid Tier 1–2 support, and the real support replaces it as it unlocks. PoB's 
 | Skill | Fillers (until the real one unlocks) |
 |---|---|
 | Charged Slash | Lightning Attunement + **Innervate** (Lv 1–10) → Elemental Armament II |
-| Bloodied Blade | Rage I + **Magnified Area I** (Lv 1–12) → Defensive Stance (Lv 13+) → Cleaving Stance; **Rage III** in maps |
+| Bloodied Blade | Rage I + **Rapid Attacks I** (T1) → Rapid Attacks II (Act 4+), + Defensive Stance (3rd socket), **Rage III** in maps. Same support as Charged Slash: repeats across skills are allowed |
 | Intimidate | Tireless + **Magnified Area I** |
 | Rending Dash (optional) | Momentum + **Thrill of the Kill I** |
 | Parry (from Act 1 end, once you have a buckler) | **Shattering Parry** + **Prolonged Duration I**; + Vanguard I with the Greater Jeweller's |
@@ -185,10 +196,9 @@ smooth campaign, not top-ladder numbers. Summary:
 - **Giant's Blood:** a **Regalia Longsword** base is the cheap way in (low base requirements). Vaal Artefacts isn't
   needed for it. Not a campaign pick.
 - **Bleed:** Phase 2 stays optional. If you pivot, test Ancestral Crescendo and Brutality II on Perforate first.
-- **Rule check:** top characters socket the same support on several skills (Rapid Attacks II and Ancestral Call II
-  on both Charged Slash and Bloodied Blade). The KB's "one support per character" rule was marked "verify" and looks
-  wrong for 1.0. This guide still avoids duplicates until it's checked in game. If it is allowed, Rapid Attacks II on
-  Bloodied Blade (77% of the ladder) is the first duplicate to add.
+- **Rule check (settled 2026-12-13):** the same support can sit on several skills (never twice on one gem), as top
+  characters do with Rapid Attacks II and Ancestral Call II on Charged Slash and Bloodied Blade. The old "one support
+  per character" rule is gone. **Rapid Attacks is now on Bloodied Blade too** (see the Parry swap section).
 - **PoB status:** done (late 2026-12-12). pob-leveling.txt loadouts 02–09 and both `.build` files now carry these
   gems and Spirit. Results: [PoB loadouts](#pob-loadouts-one-per-milestone-2026-12-12-pob-dev).
 
@@ -358,7 +368,7 @@ General rules for the whole campaign:
   for gold. Use this for the Earthrend/Rending Dash upgrades and for a bleed pivot.
 - **Attributes:** sword gems need equal Str and Dex (51/51 at gem 13, 86/86 at gem 20 `[poe2db]`). Take +Str/+Dex small
   nodes on your path whenever a gem level-up is blocked.
-- **Supports are character-unique:** every support appears once in the tables below. Don't copy one to a second skill.
+- **Supports repeat across skills** (user-confirmed 2026-12-13): the same support can go on several skills, never twice on one gem. Rapid Attacks sits on both Charged Slash and Bloodied Blade.
   `[VERIFY-1.0]` One guide site says regular supports can be reused on several skills since 0.3, and only lineage and
   Spirit supports are unique. Check the gem panel on launch. If reuse is allowed, put Elemental Penetration and
   Lightning Exposure on Earthrend too ([research](research/stances-and-supports-1.0.md)).
@@ -428,11 +438,11 @@ Slash Master at Arms, 2026-12-12), `[Unknown]` not measured.
 
 | Stage (loadout) | Charged Slash | Bloodied Blade | Other skills | Spirit |
 |---|---|---|---|---|
-| Lv 10–~16, Act 1 (01–02) | **Lightning Attunement + Innervate** → swap Innervate for **Elemental Armament II** when a level-2 uncut support drops | Rage I → + **Defensive Stance** (T2) | Sword Slash on a key (0 mana) | +30 Freythorn → **Herald of Ash** (T4) |
-| Lv 17–30, Act 2 (03) | Lightning Attunement + **Elemental Armament II** | Rage I + Defensive Stance | **Intimidate** (T3) + Tireless · optional: Rending Dash (T5), Earthrend (T3) | +30 Azak Bog → **War Banner** (T4) |
-| Lv 31–45, Act 3 (04–05) | + **Rapid Attacks I** (Lesser #1, Orok Camp) | + **Cleaving Stance** (Lesser #2) | Intimidate + Tireless | Herald of Ash, War Banner |
-| Lv 46–64, Acts 4–6 (06–07) | Rapid Attacks I → **II**, + **Close Combat I** (T3, Greater #1) | same | same | +40 Kriar (Act 5) → **Herald of Blood** from Lv 64 (Blood of the Arena), or Seething Metal if you use Earthrend |
-| Lv 65+, maps (08–09) | Close Combat I → **II** (T5), + **Elemental Penetration** (Perfect, after Flash Storm is refunded) | Rage I → **Rage III** (T5) | same | same |
+| Lv 10–~16, Act 1 (01–02) | **Lightning Attunement + Innervate** → swap Innervate for **Elemental Armament II** when a level-2 uncut support drops | Rage I + **Rapid Attacks I** (T1) | Sword Slash on a key (0 mana) | +30 Freythorn → **Herald of Ash** (T4) |
+| Lv 17–30, Act 2 (03) | Lightning Attunement + **Elemental Armament II** | Rage I + Rapid Attacks I | **Intimidate** (T3) + Tireless · optional: Rending Dash (T5), Earthrend (T3) | +30 Azak Bog → **War Banner** (T4) |
+| Lv 31–45, Act 3 (04–05) | + **Rapid Attacks I** (Lesser #1, Orok Camp) | + **Defensive Stance** (Lesser #2) | Intimidate + Tireless | Herald of Ash, War Banner |
+| Lv 46–64, Acts 4–6 (06–07) | Rapid Attacks I → **II**, + **Close Combat I** (T3, Greater #1) | Rapid Attacks I → **II** (T4) | same | +40 Kriar (Act 5) → **Herald of Blood** from Lv 64 (Blood of the Arena), or Seething Metal if you use Earthrend |
+| Lv 65+, maps (08–09) | Close Combat I → **II** (T5), + **Elemental Penetration** (Perfect, after Flash Storm is refunded) | Rage I → **Rage III** (T5), keeps Rapid Attacks II + Defensive Stance | same | same |
 
 **Why each change:**
 - **Elemental Armament II over Innervate.** EA II is 25% more elemental damage with no condition; Innervate is 25%
@@ -511,7 +521,7 @@ Bloodied Blade.
 | Slot | Gem | Supports (priority) | Notes |
 |---|---|---|---|
 | Main clear | **Charged Slash** | **Lightning Attunement** (T1) + **Innervate** (T1) (2 sockets) → swap Innervate for **Elemental Armament II** (T2) as soon as a level-2 uncut support drops | LA + Innervate is +20% over the old Innervate + Chain I `[PoB-dev]`. EA II is the long-term 2nd support (79% of Lv 20–35 `[LADDER]`) |
-| Stance | **Bloodied Blade** (starting gem) | **Rage I** (T1) → **Defensive Stance** (T2, from Lv ~13) | Whirls you forward; hold → Ready Stance → press Charged Slash. Releasing early still leaves a short window (Cliptis) |
+| Stance | **Bloodied Blade** (starting gem) | **Rage I** + **Rapid Attacks I** (T1) | Whirls you forward; hold → Ready Stance → press Charged Slash. Releasing early still leaves a short window (Cliptis) |
 | Boss (optional) | Earthrend (uncut level 3+) | Magnified Area I (T1) | Only if you like the blades; spend early level-3 uncut gems on Intimidate first (Act 2) |
 | Movement | Dodge roll. **Rending Dash** (uncut level 5+) is optional | – | 5 s cooldown, usable inside Ready Stance. p4wnyhof got a T5 gem at The Executioner (end of Act 1) |
 
@@ -544,7 +554,7 @@ with 2+ supports · a weapon upgrade within the last ~5 levels.
 | Slot | Gem | Supports (priority) | Notes |
 |---|---|---|---|
 | Main clear | Charged Slash | Lightning Attunement + **Elemental Armament II** | Still 2 sockets. If no level-2 uncut support has dropped yet, keep Innervate until one does |
-| Stance | Bloodied Blade | Rage I + Defensive Stance | |
+| Stance | Bloodied Blade | Rage I + Rapid Attacks I | |
 | Boss buff | **Intimidate** (T3 warcry, uncut level 3+) | **Tireless** (T1) | Empowers your next melee attacks to trigger a shockwave; Ruin makes it Empower one more. 77% of Lv 20–35 Charged Slash Master at Arms run it `[LADDER]`. Not modelled in PoB |
 | Boss (optional) | Earthrend | Magnified Area I → Thrill of the Kill I (T1; II is T3) | |
 | Movement (optional) | Rending Dash (uncut level 5+) | Momentum (T2) if spare | Usable inside Ready Stance |
@@ -588,7 +598,7 @@ Place War Banner once Glory is full; roll out of ground effects.
 | Slot | Gem | Supports (priority) | Notes |
 |---|---|---|---|
 | Main clear | Charged Slash | Lightning Attunement → Elemental Armament II → **Rapid Attacks I** (T1) | 3rd socket: first **Lesser Jeweller's** (Orok Camp). 61% of Lv 20–35 `[LADDER]`; +13% over Innervate on a boss at Lv 45 `[PoB-dev]` |
-| Stance | Bloodied Blade | Rage I → Defensive Stance → **Cleaving Stance** (T3) | 3rd socket: second Lesser. Bigger spin area from Ready Stance |
+| Stance | Bloodied Blade | Rage I + Rapid Attacks I → + **Defensive Stance** (3rd socket) | 3rd socket: second Lesser. Rapid Attacks makes the stance entry faster; Cleaving Stance dropped (area, not single target) |
 | Boss buff | Intimidate | Tireless | |
 | Optional | Earthrend / Rending Dash | as in S2 (Galvanising Blades I if a third Lesser is spare) | |
 | Spirit 60 | Herald of Ash + War Banner | – | Herald of Thunder is skipped: at gem 19 it needs 147 Dex `[PoB-dev]` |
@@ -693,7 +703,7 @@ Years, Traditions and Defensive Styles. See "Final build" below.
 |---|---|---|---|
 | Charged Slash | Lightning Attunement, Elemental Armament II, Rapid Attacks II, Close Combat II, Elemental Penetration | Clear + main damage | tap **30.8k** (old setup 21.2k); about +29% with War Banner planted |
 | Earthrend (optional) | Magnified Area II (T3), Thrill of the Kill II (T3), Galvanising Blades II (T3) | Boss blades, Seething Metal fuel | fissure 6.2k |
-| Bloodied Blade | Rage III, Defensive Stance, Cleaving Stance | Ready Stance entry (forward), Guard | not measured (stance button) |
+| Bloodied Blade | Rage III, Rapid Attacks II, Defensive Stance | Ready Stance entry (forward), Guard | not measured (stance button) |
 | Intimidate | Tireless | Boss warcry (Empower) | not modelled |
 | Rending Dash (optional) | Momentum | Movement | 2.8k per hit |
 | Herald of Ash, War Banner | – | Spirit 60 (from the campaign) | War Banner planted: +28.8% to the tap; Herald of Ash: clear only (0 on the boss number) |
@@ -1125,7 +1135,7 @@ Statuses updated 2026-12-08 from [research/](research/). **Resolved** items stay
 19. (Your Parry test suggests **no**: confirm.) Does a weapon-set swap end Ready / Blood / Sand Stance? This decides whether Bloodied Blade (Ruin set) →
     Perforate / Charged Slash (another set) keeps the stance. p4wnyhof's boss combo implies it does. **Test:** pin
     Bloodied Blade to Set 1 and Charged Slash to Set 2, hold Bloodied Blade, press Charged Slash: do you get the spin?
-20. Are supports character-unique in 1.0, or reusable (see S0 note)?
+20. ~~Are supports character-unique?~~ Settled: reusable across skills, not twice on one gem.
 21. Innervate's "50% less chance to Shock": is Shock uptime on Charged Slash still near-permanent?
 22. Perforate Blood Nova / Sand Disk numbers: 312% / 326% (sword-gems.md) vs 121–265% / 71–156% (poe2db).
 23. Supports to test: Amplification (Charged Slash), Electromagnetism (pack clear), Cleaving Stance (Bloodied Blade),

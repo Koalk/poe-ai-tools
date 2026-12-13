@@ -1,7 +1,7 @@
 {
   "ascendancy": "Duelist1",
   "author": "Claude",
-  "description": "Storm Blade Duelist (Master at Arms), bleed route, updated 2026-12-12 (Parry swap). Campaign as the Charged Slash route, then pivot in maps to 1H sword + Targe: Parry, Bloodied Blade (consumes Parried, bleeding explosion, Blood Stance), Perforate Blood Waves from Blood Stance, Engage, Haemorrhage. Parry carries Shattering Parry. Every support socket is filled with a Tier 1-2 filler until the real support unlocks. Quest points are weapon set points.",
+  "description": "Storm Blade Duelist (Master at Arms), bleed route, updated 2026-12-13. Campaign as the Charged Slash route, then pivot in maps to 1H sword + Targe: Parry, Bloodied Blade (consumes Parried, bleeding explosion, Blood Stance; Rapid Attacks II on it for speed), Perforate Blood Waves from Blood Stance, Engage, Haemorrhage. Parry carries Shattering Parry. Every support socket is filled with a Tier 1-2 filler until the real support unlocks. Quest points are weapon set points.",
   "inventory_slots": [
     {
       "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nBastard Sword}}\n<rgb(136, 136, 255)>{45% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 3 to 6 Physical Damage}\n<rgb(136, 136, 255)>{Adds 1 to 12 Lightning Damage}\n<rgb(136, 136, 255)>{+11 to Strength}",
@@ -1742,23 +1742,23 @@
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+          "id": "Metadata/Items/Gems/SupportGemMartialTempo",
           "level_interval": [
             1,
-            12
+            45
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemDefensiveStance",
           "level_interval": [
-            13,
+            31,
             100
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemCleavingStance",
+          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
           "level_interval": [
-            31,
+            46,
             100
           ]
         },
@@ -1766,6 +1766,13 @@
           "id": "Metadata/Items/Gems/SupportGemRageThree",
           "level_interval": [
             66,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemCleavingStance",
+          "level_interval": [
+            72,
             100
           ]
         }

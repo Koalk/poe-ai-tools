@@ -25,7 +25,7 @@ plus the in-game Build Planner export if PoB supports the patch.
    ascendancy order. That tells you which tree regions and weapon type leveling must reach.
 4. **Design the leveling path** with the stage model S0–S7 (playbook §2):
    - Choose a leveling skill per stage, and the transition point (use Hooded One gem reshaping in 1.0).
-   - Assign supports without duplicates, limited to what the uncut gem tiers allow at each stage **and to the socket
+   - Assign supports (the same support may repeat across different skills, never twice on one gem), limited to what the uncut gem tiers allow at each stage **and to the socket
      count**: 2 per skill gem until a Jeweller's Orb is used on it (Lesser → 3, first one guaranteed in Act 3, drop
      level 25; Greater → 4, drop level 45; Perfect → 5, drop level 65 `[poe2db]`). Say which orb unlocks each extra
      support and which skill gets each orb.
@@ -58,7 +58,7 @@ plus the in-game Build Planner export if PoB supports the patch.
 
 - [ ] A new player could follow S0→S5 without opening another guide.
 - [ ] No stage asks for gear, gems or Spirit the character can't plausibly have by then.
-- [ ] No duplicate supports across simultaneously used skills.
+- [ ] No skill holds the same support twice (repeats across different skills are fine).
 - [ ] No skill has more supports than its sockets at that stage (2 until a Lesser Jeweller's, Act 3).
 - [ ] Every support is valid for its skill (checked in PoB, not by eye).
 - [ ] Every stage states the weapon set plan: "single set", or Set 1 / Set 2 contents, skill bindings and weapon set

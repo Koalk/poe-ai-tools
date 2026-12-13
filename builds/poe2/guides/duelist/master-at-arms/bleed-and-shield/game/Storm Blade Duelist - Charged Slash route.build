@@ -1,7 +1,7 @@
 {
   "ascendancy": "Duelist1",
   "author": "Claude",
-  "description": "Storm Blade Duelist (Master at Arms), Charged Slash route, updated 2026-12-12 (Parry swap). Set 1: 2H sword with Charged Slash and Bloodied Blade. Set 2: 1H sword + Buckler with Parry (Shattering Parry, Prolonged Duration I, Vanguard I). Boss loop: hold Bloodied Blade into Ready Stance, Parry (dashes in, Parried = +50% attack damage taken, no evading, 2 s), then Charged Slash taps. Bloodied Blade on a Parried boss consumes it for a bleeding gore explosion and Blood Stance. Every support socket is filled with a Tier 1-2 filler until the real support unlocks. Quest points are weapon set points.",
+  "description": "Storm Blade Duelist (Master at Arms), Charged Slash route, updated 2026-12-13. Set 1: 2H sword with Charged Slash and Bloodied Blade. Set 2: 1H sword + Buckler with Parry (Shattering Parry, Prolonged Duration I, Vanguard I). Boss loop: hold Bloodied Blade into Ready Stance, Parry (dashes in, Parried = +50% attack damage taken, no evading, 2 s), then Charged Slash taps. Bloodied Blade on a Parried boss consumes it for a bleeding gore explosion and Blood Stance. Rapid Attacks is on both Charged Slash and Bloodied Blade (the same support can sit on several skills). Every support socket is filled with a Tier 1-2 filler until the real support unlocks. Quest points are weapon set points.",
   "inventory_slots": [
     {
       "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nBastard Sword}}\n<rgb(136, 136, 255)>{45% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 3 to 6 Physical Damage}\n<rgb(136, 136, 255)>{Adds 1 to 12 Lightning Damage}\n<rgb(136, 136, 255)>{+11 to Strength}",
@@ -1605,23 +1605,23 @@
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+          "id": "Metadata/Items/Gems/SupportGemMartialTempo",
           "level_interval": [
             1,
-            12
+            45
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemDefensiveStance",
           "level_interval": [
-            13,
+            31,
             100
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemCleavingStance",
+          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
           "level_interval": [
-            31,
+            46,
             100
           ]
         },
