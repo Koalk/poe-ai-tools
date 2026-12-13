@@ -1,7 +1,5 @@
 {
   "ascendancy": "Duelist1",
-  "author": "Claude",
-  "description": "Storm Blade Duelist (Master at Arms), Charged Slash route, updated 2026-12-13. Set 1: 2H sword with Charged Slash and Bloodied Blade. Set 2: 1H sword + Buckler with Parry (Shattering Parry, Prolonged Duration I, Vanguard I). Boss loop: hold Bloodied Blade into Ready Stance, Parry (dashes in, Parried = +50% attack damage taken, no evading, 2 s), then Charged Slash taps. Bloodied Blade on a Parried boss consumes it for a bleeding gore explosion and Blood Stance. Rapid Attacks is on both Charged Slash and Bloodied Blade (the same support can sit on several skills). Every support socket is filled with a Tier 1-2 filler until the real support unlocks. Quest points are weapon set points.",
   "inventory_slots": [
     {
       "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nBastard Sword}}\n<rgb(136, 136, 255)>{45% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 3 to 6 Physical Damage}\n<rgb(136, 136, 255)>{Adds 1 to 12 Lightning Damage}\n<rgb(136, 136, 255)>{+11 to Strength}",
@@ -757,13 +755,6 @@
     "armour_and_evasion2",
     "armour_and_evasion29",
     {
-      "id": "armour_and_evasion31",
-      "level_interval": [
-        13,
-        100
-      ]
-    },
-    {
       "id": "melee23_",
       "level_interval": [
         13,
@@ -785,22 +776,29 @@
       ]
     },
     {
-      "id": "elemental_attacks10",
+      "id": "melee21",
+      "level_interval": [
+        13,
+        16
+      ]
+    },
+    {
+      "id": "two_handed17",
       "level_interval": [
         17,
         100
       ]
     },
     {
-      "id": "lightning35",
+      "additional_text": "Choose <b>{Strength}",
+      "id": "dexterity70",
       "level_interval": [
         17,
-        65
+        100
       ]
     },
     {
-      "additional_text": "Choose <b>{Strength}",
-      "id": "dexterity70",
+      "id": "two_handed7",
       "level_interval": [
         17,
         100
@@ -852,8 +850,23 @@
       ]
     },
     {
+      "id": "two_handed18",
+      "level_interval": [
+        17,
+        100
+      ]
+    },
+    {
       "additional_text": "Choose <b>{Strength}",
       "id": "dexterity66",
+      "level_interval": [
+        17,
+        100
+      ]
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength36",
       "level_interval": [
         17,
         100
@@ -864,6 +877,13 @@
       "level_interval": [
         17,
         37
+      ]
+    },
+    {
+      "id": "two_handed6",
+      "level_interval": [
+        17,
+        100
       ]
     },
     {
@@ -903,6 +923,13 @@
       ]
     },
     {
+      "id": "two_handed5_",
+      "level_interval": [
+        17,
+        100
+      ]
+    },
+    {
       "id": "AscendancyDuelist1ThreeWeaponSetsNode_",
       "level_interval": [
         17,
@@ -910,35 +937,15 @@
       ]
     },
     {
-      "id": "elemental_attacks5",
+      "id": "two_handed20",
       "level_interval": [
         17,
         100
       ]
     },
     {
-      "id": "lightning27",
-      "level_interval": [
-        17,
-        65
-      ]
-    },
-    {
-      "id": "elemental_attacks7",
-      "level_interval": [
-        17,
-        100
-      ]
-    },
-    {
-      "id": "elemental_attacks1",
-      "level_interval": [
-        17,
-        100
-      ]
-    },
-    {
-      "id": "elemental_attacks4",
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength37",
       "level_interval": [
         17,
         100
@@ -1101,6 +1108,13 @@
       ]
     },
     {
+      "id": "elemental_attacks10",
+      "level_interval": [
+        46,
+        100
+      ]
+    },
+    {
       "additional_text": "Choose <b>{Strength}",
       "id": "strength38",
       "level_interval": [
@@ -1109,32 +1123,10 @@
       ]
     },
     {
-      "id": "two_handed17",
+      "id": "lightning35",
       "level_interval": [
         46,
-        100
-      ]
-    },
-    {
-      "id": "two_handed7",
-      "level_interval": [
-        46,
-        100
-      ]
-    },
-    {
-      "id": "two_handed18",
-      "level_interval": [
-        46,
-        100
-      ]
-    },
-    {
-      "additional_text": "Choose <b>{Strength}",
-      "id": "strength36",
-      "level_interval": [
-        46,
-        100
+        65
       ]
     },
     {
@@ -1145,10 +1137,10 @@
       ]
     },
     {
-      "id": "two_handed6",
+      "id": "elemental_attacks3",
       "level_interval": [
         46,
-        100
+        53
       ]
     },
     {
@@ -1173,14 +1165,7 @@
       ]
     },
     {
-      "id": "two_handed5_",
-      "level_interval": [
-        46,
-        100
-      ]
-    },
-    {
-      "id": "two_handed20",
+      "id": "elemental_attacks5",
       "level_interval": [
         46,
         100
@@ -1194,8 +1179,28 @@
       ]
     },
     {
-      "additional_text": "Choose <b>{Strength}",
-      "id": "strength37",
+      "id": "lightning27",
+      "level_interval": [
+        46,
+        65
+      ]
+    },
+    {
+      "id": "elemental_attacks7",
+      "level_interval": [
+        46,
+        100
+      ]
+    },
+    {
+      "id": "elemental_attacks1",
+      "level_interval": [
+        46,
+        100
+      ]
+    },
+    {
+      "id": "elemental_attacks4",
       "level_interval": [
         46,
         100
@@ -1310,6 +1315,13 @@
       ]
     },
     {
+      "id": "armour_and_evasion25",
+      "level_interval": [
+        54,
+        100
+      ]
+    },
+    {
       "additional_text": "Choose <b>{Strength}",
       "id": "attributes30_",
       "level_interval": [
@@ -1404,14 +1416,14 @@
       ]
     },
     {
-      "id": "armour_and_evasion25",
+      "id": "area_attacks18",
       "level_interval": [
         66,
         100
       ]
     },
     {
-      "id": "area_attacks18",
+      "id": "armour_and_evasion9",
       "level_interval": [
         66,
         100
@@ -1642,36 +1654,6 @@
       ]
     },
     {
-      "id": "Metadata/Items/Gem/SkillGemParry",
-      "level_interval": [
-        13,
-        100
-      ],
-      "support_skills": [
-        {
-          "id": "Metadata/Items/Gems/SupportGemShatteringParry",
-          "level_interval": [
-            13,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemPersistence",
-          "level_interval": [
-            13,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gem/SupportGemVanguard",
-          "level_interval": [
-            46,
-            100
-          ]
-        }
-      ]
-    },
-    {
       "id": "Metadata/Items/Gems/SkillGemIntimidate",
       "level_interval": [
         17,
@@ -1722,6 +1704,78 @@
       "level_interval": [
         17,
         100
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemPerforate",
+      "level_interval": [
+        17,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemOpenWound",
+          "level_interval": [
+            17,
+            65
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+          "level_interval": [
+            17,
+            45
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDeepCuts",
+          "level_interval": [
+            31,
+            65
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+          "level_interval": [
+            46,
+            65
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+          "level_interval": [
+            46,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDeepCutsTwo",
+          "level_interval": [
+            66,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemHeft",
+          "level_interval": [
+            66,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemOpenWoundTwo",
+          "level_interval": [
+            66,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemCloseCombatTwo",
+          "level_interval": [
+            66,
+            100
+          ]
+        }
       ]
     },
     {

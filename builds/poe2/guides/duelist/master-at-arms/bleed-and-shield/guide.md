@@ -24,6 +24,9 @@
 > [creator-previews](research/creator-previews.md). Every fact there carries a source and a trust tag. No named creator
 > (Zizaran, Carn, fubgun…) had indexed preview content; most opinions come from guide sites.
 > **Launch-day pass:** see [Launch-day decision board](#launch-day-decision-board) before playing.
+> **Update 2026-12-13 (night):** Charged Slash stays for trash, Cyclone rejected, tree unchanged, and **Perforate is added
+> to the boss kit on the 2H set from Lv 17**. See
+> [Perforate as the boss payoff](#perforate-as-the-boss-payoff-on-the-2h-set-and-what-we-checked-about-cyclone-2026-12-13-late).
 > **Launch review 2026-12-12 (player feedback at Lv 12):** see [What changed on 2026-12-12](#what-changed-on-2026-12-12)
 > and [research/community-1.0-launch.md](research/community-1.0-launch.md) (poe.ninja + creator guides, with trust tags).
 
@@ -123,6 +126,68 @@ Empowered; (2) **again whenever it is off cooldown and the boss is busy**: recov
 Blade is not something to execute; each piece is a reaction. Parry's hit has a ×4 stun multiplier, so the clean windows
 come when the boss is **Heavy Stunned**: nothing is threatening you, so that's when to throw Intimidate and, if the
 boss is nearly dead, a Rending Dash cash-in. Otherwise: **loop, and dash when something dangerous is coming.**
+
+### Perforate as the boss payoff on the 2H set, and what we checked about Cyclone (2026-12-13, late)
+
+**Decisions:** Charged Slash stays the trash skill (no stance setup). **Cyclone is out** (your call after seeing it: too
+tricky to keep clear speed up). The passive tree is **unchanged**. The boss and rare kit gains **Perforate** on the 2H
+set, cut from Lv 17 (Act 2) with filler supports in every socket.
+
+**Tree: Overwhelm first, the elemental branch later (decided 2026-12-13).** Flash Storm and Forces of Nature are not
+2 points: the path to them is 7 nodes (4 Elemental Attack Damage, Lightning Penetration and the two notables), all
+elemental-specific. At Lv 30 that branch is worth +62% to Charged Slash but only about +12% to the Perforate boss kit,
+while **Overwhelm** (8 points, 25% damage with two-handed weapons) is generic and lifts Perforate +18% (Charged Slash
+-18% against the branch) `[PoB-dev]`. So loadouts 03-05 take the Overwhelm path first (Charged Slash 1.03k / 1.68k /
+2.35k instead of 1.26k / 2.05k / 2.84k) and the elemental branch moves to loadout 06 (Lv 46-53), which is point-neutral
+because Overwhelm no longer costs points there. At Lv 85 the branch is down to 5 nodes (Flash Storm is gone by 08) and
+is worth 10.6% to Charged Slash and 3.3% to the boss kit. Overwhelm is 2H-only and is refunded at the pivot, with the
+branch. I also removed the +2% Lightning Resistance / 8% Armour and Evasion filler node next to Saqawal's Hide from every
+loadout: it connects nothing, and the freed point went to Melee Damage (02), Elemental Attack Damage (06), Critical
+Bleeding Damage (10) or another Armour and Evasion node (07-09, 11).
+
+**Perforate Blood Waves on the 2H set, per loadout `[PoB-dev]`** (Blood Stance, the Blood Nova stat set only: no
+Parried bonus, no drill or strikes, Standard Boss Lv 83; Charged Slash is the tap DPS from the same loadout):
+
+| Loadout | Sockets and supports on Perforate | Charged Slash | Perforate (hit + bleed) |
+|---|---|---|---|
+| 03 Lv 30 | 2: Open Wound, Rapid Attacks I | 1,258 | **1,474** (1,228 + 246) |
+| 04 Lv 37 | 3: + Deep Cuts I | 2,049 | 1,780 (1,294 + 486) |
+| 05 Lv 45 | 3: same | 2,837 | 2,395 (1,737 + 658) |
+| 06 Lv 53 | 4: Open Wound, Rapid Attacks II, Deep Cuts I, Heavy Swing | 6,607 | 6,039 (4,365 + 1,674) |
+| 07 Lv 65 | 4: same | 9,333 | 8,659 (6,052 + 2,606) |
+| 08 Lv 75 | 5: Deep Cuts II, Heft, Open Wound II, Heavy Swing, Close Combat II | 18,386 | **22,564** (12,409 + 10,156) |
+| 09 Lv 85 | 5: same | 30,841 | **29,536** (19,675 + 9,861) |
+
+So on a 2H sword Perforate from Blood Stance is level with a Charged Slash tap, and it adds the bleed and a pack-wide
+nova. With **Perfectly Placed Knife** (4 points) it reaches 36.7k at Lv 85, and with **Staggering Wounds + Non Lethal**
+(9 points in total) 40.1k. Those are bleed-route nodes, so they wait for the pivot unless Perforate becomes your main.
+PoB's bleed jump from Perfectly Placed Knife (+73% bleed, hit unchanged) looks too generous: treat 36–40k as a ceiling.
+The groups are in PoB loadouts 03–09 (Perforate gem level equals the Charged Slash gem level) and in both planner files.
+
+**How you get into the stances** (datamine and guide sites, **not yet tested in game**):
+- **Blood Stance:** hold Bloodied Blade after it inflicts bleeding: on a **Parried** target (set 2 buckler Parry, your
+  loop), or on every target when it **spends a Frenzy Charge**. A 2H sword can't Parry, so the 2H-only route needs a
+  Frenzy Charge (Rending Dash kills give one; Blood Rage from about Lv 31–40; Defensive Styles later).
+- **Sand Stance:** hold **Sand Scour** after it **Heavy Stuns** an enemy, or after it spends a Frenzy Charge. No Parry
+  needed: hit the target until it is Primed (stun bar full), then Sand Scour. It backsteps, which you said breaks
+  your flow, so use it on bosses and tough rares only.
+- You have to keep the button held after the skill lands. Only **Blood Stance** gives Perforate its Blood Nova; Sand
+  Stance gives Sand Disks.
+
+**Perforate by stance at Act 2, 2 supports `[PoB-dev]`** (components added by me; PoB reports each stat set alone):
+Ready Stance only (drill, bleed) about **490**, Sand Stance (drill + disks) about **960**, Blood Stance (drill + waves)
+about **2,000**, against Charged Slash **1,258**. Only Blood Stance beats the tap, which is why the boss kit needs the
+Parry opener or a Frenzy Charge.
+
+**Cyclone, checked and rejected `[PoB-dev]` + `[LADDER]`.** After patching its data (it had no weapon flags), plain
+Cyclone with the best two physical supports does **514–594** at Lv 30 (Charged Slash 1,258) and **15.5k** at Lv 85
+(30.8k). Its Blood-Enhanced version shows 75.7k at Lv 85, but that is a few seconds of burst per channel that PoB
+probably over-counts, and Sand-Enhanced is only 7.6k. The ladder says Cyclone is the **most common main skill at
+Lv 20–40** (24% of 4,451 Master at Arms, Hour 12 snapshot; Charged Slash 21%, Bloodied Blade 10%, Perforate 5%), 89% on a
+2H sword, linked Burgeon I 71%, Rapid Attacks I 49%, Close Combat I 41%, Rage I 34%, Brutality II 23%. But its median
+displayed DPS at Lv 35 equals Charged Slash's (700 for both), so its popularity doesn't show it hits harder. PoB also
+ran Cyclone on a 1H sword and shield although the skill is tagged "requires both hands": the game may not allow it.
+Burgeon I also raised the Intelligence requirement (your Act 2 build has 7).
 
 ### Gear: what to look for when a vendor refreshes (2026-12-13)
 
@@ -466,14 +531,14 @@ from a rule of thumb. Gear in loadouts 01–08 is **example** level-appropriate 
 |---|---|---|---|---|---|---|
 | **01 Act 1 to Lv 12** | 15 | Armed to the Teeth → Saqawal's Talon → Saqawal's Hide → Guts and Glory | – | – | 143 (was 120) / 433 / 1.1k | 30/35/35 |
 | **02 Act 1 end Lv 16** | 19 | Heavy Weaponry | – | – | 314 (was 311; 260 with Innervate off) / 597 / 1.7k | 36/38/38 |
-| **03 Act 2 end Lv 30** | 38 | Prolonged Assault, Flash Storm, Forces of Nature, Careful Consideration | – | Manifold Master + **Ruin** | 1.26k (was 1.24k; 1.03k off) / 953 / 3.0k | 46/45/47 |
-| **04 Act 3 first half Lv 37** | 45 | Brinerot Ferocity, Mutewind Agility | – | – | 2.05k (was 2.18k; 1.79k off) / 1,136 / 4.5k | 44/57/54 |
-| **05 Act 3 end Lv 45** | 57 | Redblade Discipline, Path of the Renegade, Tolerant Equipment, Insulated Treads, Strong Chin, Untouchable | **Prolonged Assault** | – | 2.84k (was 3.06k; 2.51k off) / 1,341 / 9.8k | 64/63/65 |
-| **06 Act 4 end Lv 53** | 69 | Backup Plan, Overwhelm, Colossal Weapon | – | Formative Years → **Pit Fighter** | 6.61k (was 7.16k; 5.88k off) / 1,611 / 12.4k | 68/73/70 |
-| **07 Acts 5-6 end Lv 65** | 89 | Afterimage, Defiance, Knight of Tarcus, Knight of Izaro, Knight of Chitus | – | – | 9.33k (was 10.1k; 8.31k off) / 1,976 / 20.3k | 75/75/75 |
+| **03 Act 2 end Lv 30** | 38 | Prolonged Assault, **Overwhelm** (8-point path), Careful Consideration | – | Manifold Master + **Ruin** | 1.03k (was 1.26k with the elemental branch) / 974 / 2.9k | 46/45/45 |
+| **04 Act 3 first half Lv 37** | 45 | Brinerot Ferocity, Mutewind Agility | – | – | 1.68k (was 2.05k with the branch) / 1,157 / 4.4k | 44/57/52 |
+| **05 Act 3 end Lv 45** | 57 | Redblade Discipline, Path of the Renegade, Tolerant Equipment, Insulated Treads, Strong Chin, Untouchable | **Prolonged Assault** | – | 2.35k (was 2.84k with the branch) / 1,362 / 9.4k | 64/63/63 |
+| **06 Act 4 end Lv 53** | 69 | Backup Plan, Colossal Weapon, **the elemental branch** (Flash Storm, Forces of Nature and their 5 path nodes, 7 points) | – | Formative Years → **Pit Fighter** | 6.83k / 1,611 / 12.2k | 68/73/68 |
+| **07 Acts 5-6 end Lv 65** | 89 | Afterimage, Defiance, Knight of Tarcus, Knight of Izaro, Knight of Chitus | – | – | 9.33k / 1,976 / 20.3k | 75/75/75 |
 | **08 Early maps Lv 75** | 99 | Leather Bound Gauntlets, General's Bindings, Crushing Judgement | **Flash Storm** | Traditions → **Karui** | 18.4k (was 18.9k; 15.5k off) / 2,440 / 21.8k | 75/75/75 |
 | **09 Phase 1 endgame Lv 85** | 109 | Impenetrable Shell, Effortless Grace, Prolonged Assault (back) | – | Defensive Styles → **Bait and Switch** | **30.8k** (was 31.7k; 26.0k off) / 2,597 / **27.9k** | 75/75/75 |
-| **10 Pivot to bleed Lv 75** (from 08) | 99 | Perfectly Placed Knife, Swift Blocking, Combatant | **Colossal Weapon, Overwhelm, Forces of Nature** | **Karui → Vaal**, **Ruin → Conviction** | 9.7k (4.8k hit + 4.9k bleed) / 2,321 / 46.9k | 75/75/75 |
+| **10 Pivot to bleed Lv 75** (from 08) | 99 | Perfectly Placed Knife, Swift Blocking, Combatant | **Colossal Weapon, Overwhelm, Forces of Nature** | **Karui → Vaal**, **Ruin → Conviction** | 10.1k (4.8k hit + 5.4k bleed) / 2,321 / 46.0k | 75/75/75 |
 | **11 Phase 2 endgame Lv 85** | 109 | Coated Arms, Shield Expertise | – | Defensive Styles → **Abundance** | **20.3k** (10.2k hit + 10.1k bleed) / 2,565 / **60.3k** | 75/75/75 |
 
 DPS is the main skill: Charged Slash tap in 01–09 (Standard Boss, enemy Shocked, War Banner **not** planted),
@@ -538,7 +603,7 @@ Slash Master at Arms, 2026-12-12), `[Unknown]` not measured.
 - **Prolonged Assault** (16% attack damage, 16% skill duration) carries Act 2, then gives way to **Untouchable** (15%
   armour, 10% block, +5 Str/Dex) at the end of Act 3, when the search values defence more. It comes **back** at Lv 85
   with the spare points. If you'd rather not respec it twice, keep it and skip Untouchable until maps.
-- **Flash Storm** (30% Shock chance, 15% lightning penetration) carries Acts 2–6 and goes in early maps for
+- **Flash Storm** (30% Shock chance, 15% lightning penetration) comes in at loadout 06 with its 7-point branch (Overwhelm is taken first), carries Acts 4–6 and goes in early maps for
   **Crushing Judgement** (25% attack area damage) once Elemental Penetration is socketed.
 - **The pivot (loadout 10)** refunds the two-hand and elemental picks: Colossal Weapon, Overwhelm and Forces of Nature
   (12 points) for Perfectly Placed Knife, Swift Blocking and Combatant. Respec cost is `[Unknown]` until gold costs
@@ -606,6 +671,7 @@ with 2+ supports · a weapon upgrade within the last ~5 levels.
 | Main clear | Charged Slash | Lightning Attunement + **Elemental Armament II** | Still 2 sockets. If no level-2 uncut support has dropped yet, keep Innervate until one does |
 | Stance | Bloodied Blade | Rage I + Rapid Attacks I | |
 | Boss buff | **Intimidate** (T3 warcry, uncut level 3+) | **Tireless** (T1) | Empowers your next melee attacks to trigger a shockwave; Ruin makes it Empower one more. 77% of Lv 20–35 Charged Slash Master at Arms run it `[LADDER]`. Not modelled in PoB |
+| Boss payoff (new 2026-12-13) | **Perforate** (cut it as soon as you have the gem; Lv 14+) | Open Wound (T1) + Rapid Attacks I | Fire it from Blood Stance (Parry → Bloodied Blade, or a Frenzy Charge). PoB: 1,474 vs a Charged Slash tap 1,258 at Lv 30. More supports per stage: see [the boss payoff table](#perforate-as-the-boss-payoff-on-the-2h-set-and-what-we-checked-about-cyclone-2026-12-13-late) |
 | Boss (optional) | Earthrend | Magnified Area I → Thrill of the Kill I (T1; II is T3) | |
 | Movement (optional) | Rending Dash (uncut level 5+) | Momentum (T2) if spare | Usable inside Ready Stance |
 | Spirit 30 | Herald of Ash | – | Clear |
@@ -852,7 +918,9 @@ while running.
 - **Storm Blade Duelist - Charged Slash route**: loadouts 01–09, no pivot.
 
 Both files were re-exported late on 2026-12-12 after the PoB re-run (Elemental Armament II from Lv 13, Rapid
-Attacks, Close Combat, Elemental Penetration; Herald of Ash, War Banner, Herald of Blood; same stage levels).
+Attacks, Close Combat, Elemental Penetration; Herald of Ash, War Banner, Herald of Blood; same stage levels) and
+again on 2026-12-13 (night) with the **Perforate boss group from Lv 17** (Open Wound, Rapid Attacks, Deep Cuts, Heavy
+Swing, then Heft, Close Combat II). The trees did not change.
 
 Each passive, gem, support and gear hint carries the level range of the loadouts it is used in. A node refunded later
 (e.g. Prolonged Assault at Lv 38) shows a range that ends there. To use them on another PC, copy the `.build` files
@@ -1088,11 +1156,15 @@ at trial 2 if that holds) → **Honourbound** → **Oathsworn** (or Righteous Ba
 
 **Day-2 community notes (2026-12-12, [research](research/community-1.0-launch.md)):**
 - **Cyclone (T7, Lv ~23)**: Ronarray reports it was nerfed before launch and needs a two-stance setup; p4wnyhof
-  dropped it in Act 2. Stay on Charged Slash.
+  dropped it in Act 2. Stay on Charged Slash. **Corrected 2026-12-13:** the ladder shows Cyclone as the most common
+  main skill at Lv 20–40 (24%), and a Mobalytics bleed guide uses it with Burgeon I in Act 2, so "dropped it" was
+  too strong. We still stay on Charged Slash (PoB: Cyclone does about half its damage here, see
+  [Perforate as the boss payoff](#perforate-as-the-boss-payoff-on-the-2h-set-and-what-we-checked-about-cyclone-2026-12-13-late)).
 - **Perforate from Lv 14** (T5, first level-5 uncut gem): p4wnyhof ran it Acts 1–6 with Bloodied Blade, Rending Dash,
   Blood Rage and Echoing Strikes (Lv 63 character). If you want bleed **now** rather than in maps, that is the proven
   early route; it skips the Charged Slash phase entirely. This guide keeps Charged Slash (PoB at Lv 85: 30.8k vs 20.3k
-  for sword-and-board Perforate; a 2H Perforate tree was not modelled).
+  for sword-and-board Perforate; since 2026-12-13 a 2H Perforate from Blood Stance is modelled too: 29.5k at Lv 85, see
+the boss payoff section).
 
 ### D3: Spirit budget
 Known: Seething Metal 30, Herald of Blood 30 `[poe2db]`, **Herald of Thunder exists in 1.0** (T4, 30 Spirit,
@@ -1215,3 +1287,8 @@ Statuses updated 2026-12-08 from [research/](research/). **Resolved** items stay
 - P1. Parried is 50% more Attack damage taken, 2 s (your tooltip). Still unknown: does it scale with Parry's gem level, and does it apply to bleed?
 - P2. Does Parried survive the swap back to the 2H, and for how many seconds? Does Charged Slash really leave it up?
 - P3. Parry is a gem in PoB's data (supports pass its compatibility test). Confirm in game that the support sockets show on it.
+- P4 (2026-12-13). Perforate from Blood Stance on the 2H set: does the Blood Nova fire, and how big is the bleed on a boss
+  (tooltip) compared with a Charged Slash tap? Does Parried boost it? PoB's Blood Waves numbers are the most generous part
+  of this plan.
+- P5. How do you get Blood Stance without Parry (2H only): is a Rending Dash kill's Frenzy Charge enough for Bloodied Blade,
+  and does Sand Scour on a Primed enemy reliably give Sand Stance? Both are datamine only.
