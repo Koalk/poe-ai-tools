@@ -88,6 +88,56 @@ Cleaving Stance (extra area) and Defensive Stance's early slot gave way to it: D
 socket (Act 3), Cleaving Stance only fits in the 4-socket Phase 2 setup. This supersedes the older Bloodied Blade
 rows in the stage tables.
 
+### How to play it: boss loop, pack loop, Intimidate and Rending Dash (2026-12-13)
+
+**Boss loop (your version).** Open once with **Bloodied Blade** (hold it: Ready Stance) → **Parry** (dashes in, Parried
+lands) → **Bloodied Blade** (consumes Parried: Strikes and bleeding explosion at +50%, and you are in **Blood Stance**,
+which counts as Ready Stance) → **Parry** again straight from that stance → Bloodied Blade → … You never leave the
+stance, so the opener happens once and the steady state is the **Parry ↔ Bloodied Blade** cycle. That is exactly the
+cycle my "loop A" numbers model (Parry about 0.6 s + Bloodied Blade about 0.5 s per cycle, +50% on the Bloodied Blade
+hits only, bleed not boosted), so the table above is the steady state of your loop, not of a different one. What PoB
+can't see and you can: the real cycle time (Parry's dash and swap), the real bleed size, and whether Parried boosts the
+bleed. **Read three numbers off the boss in game** (bleed DPS after one Bloodied Blade, Bloodied Blade hit on a Parried
+boss, seconds per Parry + Bloodied Blade) and I'll recalibrate. If the bleed is much bigger than PoB's 2.8–3.9k DPS, the
+loop moves up.
+**Pack loop:** Bloodied Blade → Charged Slash (spin, projectiles). No Parry: Parried is one target.
+
+**Intimidate (8 s cooldown, 0.8 s cast)** `[PoB-dev data]`: a warcry, so it **doesn't end Ready Stance**, works while
+moving, and can skip its cooldown by spending an Endurance Charge. Intimidated enemies take **10% more damage and deal 10%
+less**; it also **Empowers your next melee attacks** to trigger a shockwave (Ruin: one more attack). It isn't part of the
+loop. Use it: (1) **at the start of a boss**, just before the first Parry, so the first Bloodied Blade and Parry hits are
+Empowered; (2) **again whenever it is off cooldown and the boss is busy**: recovering, repositioning, or Heavy Stunned. A
+0.8 s cast in the middle of a damage window costs more than the 10% gains, so don't cast it mid-burst.
+
+**Rending Dash (about 4.5 s cooldown)** `[PoB-dev data]`: it **keeps Ready Stance** and does three useful things.
+1. **It replaces the dodge roll while you're in stance.** The boss telegraphs a big hit, you dash out and the stance is
+   still there, so the next Parry or Bloodied Blade continues the loop. This is its main job.
+2. **It closes the gap** when the boss walks away, again without losing the stance.
+3. **It cashes in Blood Loss** (the meter from Blood of the Arena, Lv 64+; 70% of the consumed Blood Loss is dealt at
+   once `[research]`), **culls** low-life enemies, and every kill gives a **Frenzy Charge**. Cashing in turns damage
+   that would tick over seconds into a burst, and the 30% it loses means it is **not extra damage**. Use it where the
+   remaining Blood Loss would be wasted: the boss is about to die or go untargetable, or you are wiping adds and want
+   Frenzy Charges (Bloodied Blade then explodes from every target it hits).
+
+**On the "long combo" worry:** don't plan one. The chain Bloodied Blade → Intimidate → Rending Dash → Parry → Bloodied
+Blade is not something to execute; each piece is a reaction. Parry's hit has a ×4 stun multiplier, so the clean windows
+come when the boss is **Heavy Stunned**: nothing is threatening you, so that's when to throw Intimidate and, if the
+boss is nearly dead, a Rending Dash cash-in. Otherwise: **loop, and dash when something dangerous is coming.**
+
+### Gear: what to look for when a vendor refreshes (2026-12-13)
+
+| Slot | Look for | Why |
+|---|---|---|
+| **2H sword (set 1)** | Higher physical DPS than yours by about 20%, or similar pDPS with **flat lightning**; **+levels to melee skills**; local % physical; attack speed | Charged Slash converts 75% of physical to lightning, and Bloodied Blade's hit and bleed are physical, so local physical and attack speed help both |
+| **1H sword (set 2)** | **Sanctuary Sword** (level 10+, Str 11 / Dex 15) or **Mortuary Sword** (level 67+, Str 57 / Dex 78): their implicit is **+1 s Parried duration** `[PoB-dev]`. The weapon's own damage barely matters (Parry hits for about 0.26k) | Parried goes from 2 s to 3 s for the price of a cheap base |
+| **Buckler (set 2)** | The highest-evasion Buckler you can wear: Wooden 5, Plated 11, Iron 16, Ridged 22, Spiked 26, Ringed 33, Edged 39, Laminate 45. All need Dex only | 20% block on every Buckler. Parry adds physical damage per 5 shield armour and evasion, so a better base helps a little. A Targe replaces it in Phase 2 |
+| **Armour pieces** | Life first, then resistances to 75% by maps; Strength/Dex for the equal Str/Dex your sword gems need; hybrid armour/evasion | Same priorities as the stage table in the Leveling guide |
+| **Boots** | Movement speed | Highest quality-of-life item; stance channelling already costs you speed |
+| **Gloves and rings** | Flat lightning damage to attacks | Added to every Charged Slash hit |
+| **Runes and jewels** | Anything that adds **Parried duration** or **Parried magnitude** (PoB's data has runes with +1 s duration and 30–50% increased magnitude, and jewels with 10–15% increased duration) | Longer Parried is the cheapest way to make Parry count; check which item each rune goes in |
+
+Also: re-check **vendor gems and Jeweller's Orbs** each refresh (the first Lesser is in Act 3).
+
 ### Shattering Parry, and what the supports do
 
 - **Shattering Parry** (T1) on Parry: breaks armour whenever Parry inflicts Parried. Fully broken armour (5,684 → 600
