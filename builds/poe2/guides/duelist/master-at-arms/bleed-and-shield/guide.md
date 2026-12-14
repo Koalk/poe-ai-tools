@@ -2,6 +2,8 @@
 
 > **Update log (newest first).** Every change to the build also goes into the dated log at the top of the public page
 > ([site/index.html](site/index.html)) and the PoB code on it. Keep the three in step.
+> - **2026-12-14 (later):** per-set Weapon Masteries decided by inference (PoB models none of their lines): Set 1
+>   Conviction, Set 2 Determination, Set 3 Ruin, Pinpoint spare. PoB still holds only the one Ruin node it can allocate.
 > - **2026-12-14:** second weapon set modelled (1H sword + Buckler, Parry and Intimidate on Set 2); weapon set points
 >   split between Set 1 (2H nodes) and Set 2 (Parry/warcry nodes) in loadouts 03-09; Overwhelm first, elemental branch
 >   at loadout 06; lightning-res filler node removed; Perforate per-loadout table re-measured. Next investigation (third
@@ -173,8 +175,12 @@ extra points. The nodes I moved to Set 1 were useless in Set 2 anyway (2H damage
 - **Open question (P6):** whether the magnitude and duration stay as Set 2 values after you swap back to the 2H set. The
   wiki says skill modifiers are snapshotted when the skill is used, so a debuff applied by a Set 2 Parry should keep
   Set 2's numbers. Test on a boss in game: Parry, swap, Bloodied Blade, and look at the Parried duration.
-- **Masteries:** Set 1 **Ruin**, Set 2 **Determination** (Parried lasts +1 s, Intimidate on kill) instead of Pinpoint,
-  Set 3 spare. PoB cannot model per-set masteries.
+- **Masteries (revised 2026-12-14, inference; PoB models none of these lines):** Set 1 **Conviction** (Lucky physical
+  hits, Final Strikes twice, Blood Loss leech on kill: the boss kit is Perforate, Bloodied Blade and bleed), Set 2
+  **Determination** (Parried lasts +1 s, Intimidate on kill, Vampiric Strikes: it sits on the set that casts Parry),
+  Set 3 **Ruin** (Strike splash for Charged Slash clear, Glory on kill, one more Empowered attack) once the third set
+  is used for clear. Before Set 3 is worth using, Ruin stays on Set 1 for the campaign trash and Conviction waits
+  for the boss phase. Unverified: that a mastery is active only while its own set is; test in game (P7).
 - At the pivot (loadouts 10-11) the 2H nodes are refunded; Phase 2 is 1H + Targe in every set, so the split goes away.
 
 ### Perforate as the boss payoff on the 2H set, and what we checked about Cyclone (2026-12-13, late)
@@ -267,9 +273,9 @@ Also: re-check **vendor gems and Jeweller's Orbs** each refresh (the first Lesse
 
 | Set | Items | Pinned skills | Mastery |
 |---|---|---|---|
-| 1 | 2H sword | Charged Slash, Bloodied Blade, Perforate, Rending Dash | Ruin |
+| 1 | 2H sword | Charged Slash, Bloodied Blade, Perforate, Rending Dash | Conviction (Ruin until the boss phase) |
 | 2 | 1H sword (Sanctuary Sword, then Mortuary Sword: **+1 s Parried** implicit) + **Buckler** (Phase 2: Targe) | **Parry** and **Intimidate** (both pinned to Set 2 only, 2026-12-14) | Determination (+1 s Parried) |
-| 3 | spare (same 2H sword) | nothing yet | Pinpoint |
+| 3 | spare (same 2H sword) | nothing yet; later the lightning Charged Slash clear set | Ruin (Pinpoint as spare) |
 
 Parry is gated by the buckler, so the 2H sword alone gets none. Earthrend and Seething Metal are **out of the plan**.
 
@@ -742,10 +748,9 @@ Gem on first kill** (L1644). If you lose too much Honour, skip it and do the Tri
 the [transcription](../../../../patch-notes/1.0.0/new-ascendancies.md#duelist--master-at-arms)). Manifold Master works
 immediately:
 - **A third weapon set (confirmed 2026-12-12)** and a free Weapon Mastery **per set**. Put the same 2H sword in all
-  three sets and pick: **Set 1 Ruin** (Strikes deal Splash Damage, Warcries Empower an additional Attack) for Charged
-  Slash, Bloodied Blade and Intimidate · **Set 2 Pinpoint** (20% increased Cooldown Recovery Rate, 20% less movement
-  penalty while using skills) for Intimidate (or Rending Dash and Earthrend if you use them) · **Set 3 Determination** (Vampirically Boosted Strikes
-  every 6 s, Intimidate on kill) as a spare for a boss skill later. Creators read each mastery as active only while
+  three sets and pick (superseded 2026-12-14, see the Masteries bullet in the weapon sets section: Set 1 Conviction,
+  Set 2 Determination, Set 3 Ruin; Pinpoint is the spare). Older text: Set 1 Ruin for Charged
+  Slash, Bloodied Blade and Intimidate, Set 2 Pinpoint, Set 3 Determination. Creators read each mastery as active only while
   its set is active, so pin each skill to its set in the skill's info panel. Keep Bloodied Blade and Charged Slash on
   the **same** set until you've checked that a set swap keeps Ready Stance (see Open questions). Simplest start: pin
   everything to Set 1.
@@ -924,7 +929,7 @@ Perforate, 8% attack speed is +3.9%. Fire/cold/lightning res are capped on the r
 ### Ascendancy order (Master at Arms, 1 point per node)
 | Trial | Points | Nodes | Pick |
 |---|---|---|---|
-| 1 (Act 2, or Trial of Chaos in Act 3) | 1–2 | small 2 → **Manifold Master** (+1 passive point) | Third weapon set + one free mastery per set (0 points `[PoB-dev]`). Phase 1: Ruin / Pinpoint / Determination. Phase 2: Conviction / Ruin / Determination (see Weapon sets) |
+| 1 (Act 2, or Trial of Chaos in Act 3) | 1–2 | small 2 → **Manifold Master** (+1 passive point) | Third weapon set + one free mastery per set (0 points `[PoB-dev]`). Revised 2026-12-14 (inference): Set 1 Conviction, Set 2 Determination, Set 3 Ruin (Pinpoint spare). Ruin stays on Set 1 until the boss phase (see Weapon sets) |
 | 2 (Act 4, `VERIFY-1.0`) | 3–4 | small 1 → **Formative Years** | **Pit Fighter** → Blood of the Arena (active from Lv 64) |
 | 3 (maps) | 5–6 | small 3 → **Traditions of Combat** | Karui (Phase 1, worth ~210 life `[PoB-dev]`) or Vaal (Phase 2) |
 | 4 (maps) | 7–8 | small 4 → **Defensive Styles** | **Bait and Switch** (Phase 1) or **Abundance** (Phase 2) |
@@ -1090,9 +1095,9 @@ every skill group gets the mastery and weapon set points that suit it.
 
 | Set | Phase 1 (Charged Slash, 2H sword in all three) | Phase 2 (bleed, 1H sword + Targe in all three, or 2H + Targe with Giant's Blood) | Weapon set points |
 |---|---|---|---|
-| **1** | **Ruin**: Charged Slash, Bloodied Blade, Intimidate (Strike splash, Warcries Empower +1 Attack) | **Conviction**: Perforate, Haemorrhage (Lucky physical hits, Final Strikes twice) | Damage for that set's skills |
-| **2** | **Pinpoint**: Rending Dash, Earthrend (20% cooldown recovery, 20% less movement penalty while using skills) | **Ruin**: Bloodied Blade, Intimidate, Parry/Engage | Speed, area |
-| **3** | **Determination**: spare for a boss skill (Vampirically Boosted Strikes every 6 s, Intimidate on kill) | **Determination**: Rending Dash (heals with the boost; p4wnyhof) | Defence, life |
+| **1** | **Conviction** (2026-12-14): Perforate, Bloodied Blade (Lucky physical hits, Final Strikes twice); Ruin only while Charged Slash clears from this set | **Conviction**: Perforate, Haemorrhage (Lucky physical hits, Final Strikes twice) | Damage for that set's skills |
+| **2** | **Determination**: Parry, Intimidate (Parried +1 s, Intimidate on kill); Ruin if testing shows the warcry's extra Empower beats +1 s | **Determination** or Ruin: Parry/Engage, Intimidate | Speed, area |
+| **3** | **Ruin**: Charged Slash lightning clear set (splash, Glory on kill); Pinpoint as spare | **Pinpoint** or Determination: Rending Dash | Defence, life |
 
 Rules for it:
 - Keystones and jewel sockets stay in the shared tree (mechanics.md §3.2).
