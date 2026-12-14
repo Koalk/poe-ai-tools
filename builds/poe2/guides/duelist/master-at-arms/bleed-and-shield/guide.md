@@ -3,6 +3,15 @@
 > **Update log (newest first).** This is the only change history. The public page ([site/index.html](site/index.html))
 > is a one-page sheet of the *current* plan with a single "Updated <date>" line: when the build changes, rewrite the
 > affected parts of the page (no log there) and re-embed `pob-leveling.txt`. Keep guide, page and PoB code in step.
+> - **2026-12-14 (validation fixes):** independent check in
+>   [research/validation-2026-12-14.md](research/validation-2026-12-14.md); every number reproduced, fixes applied:
+>   **Concentrated Area** replaces Rapid Attacks II on Perforate (Close Combat II at 07; +10.5% at 07, +17.7% at 09);
+>   **+10 Int** on a ring in 03-08 (+15 at 10) so the Int supports work; **Spirit** per loadout via PoB's quest
+>   checkboxes (30 / 60 / 100; War Banner off in 03); gem levels at 04-06 lowered to 9 / 10 / 12 to match the areas;
+>   loadout 11 now holds **Pit Fighter + Abundance**; gate step 1 kept as an item set on 07 (−41% Perforate, +93% EHP);
+>   Phase 2 is 56% of Phase 1's boss damage at the Lv 75 pivot, 91% at Lv 85; orb plan says which Lessers are
+>   guaranteed. Not issues: skill tier 5 = any uncut level 5+ (Perforate at Act 2 is fine); PoB's level estimate
+>   already uses "shared + largest set"; Machete Dex covered by Manifold Master's 20% (PoB doesn't parse it).
 > - **2026-12-14 (two gear levels):** rule clarified by you: target gear in the build file is fine (it shows what to
 >   hunt and the ceiling), but gates and skill timing must use realistic gear. The PoB loadouts are back on the
 >   **target gear** (+melee levels, flat lightning); the stripped **baseline gear** stays in PoB as item sets
@@ -79,19 +88,24 @@
 This section is the plan to play. Dated sections further down keep the reasoning and the older measurements; where a
 number or pick there disagrees with this section, this section wins. Evidence and test details:
 [research/review-2026-12-14.md](research/review-2026-12-14.md). All numbers `[PoB-dev]`, Standard Boss Lv 83 config per
-loadout. **Two gear levels** (below): every decision (skill jobs, when a skill joins, the gate, refunds) is measured
+loadout, quest rewards ticked only up to the loadout's act (so Spirit is 30 to Act 2, 60 in Acts 3-4, 100 from
+Act 5). **Two gear levels** (below): every decision (skill jobs, when a skill joins, the gate, refunds) is measured
 on **baseline gear**; **target gear** is what the PoB loadouts show, so you can see the stats to hunt and the ceiling.
+Independent check: [research/validation-2026-12-14.md](research/validation-2026-12-14.md) (its fixes are applied here).
 
 ### Two jobs, two skills, one sword
 - **Charged Slash clears** (lightning, Shock, chaining spin from Ready Stance). **Perforate kills bosses and rares**
   (Blood Waves from Blood Stance: hit + bleed). On baseline gear Perforate beats a Charged Slash tap on a boss at every
-  stage from Act 2, so neither skill is there "because it exists": each wins its own job.
+  stage from Act 2, also on the hit alone (+4% at 06, the closest stage), so neither skill is there "because it
+  exists": each wins its own job.
 - **Bloodied Blade** is the stance button (Ready Stance for the spin, Blood Stance for Perforate). **Parry** (Set 2)
   puts Parried on a boss and lets Bloodied Blade enter Blood Stance. **Intimidate** opens fights.
   **Rending Dash** is the in-stance dodge and Blood Loss cash-in.
 
 ### Weapon sets: the same 2H sword, a different tree per skill
-Weapon set points cost only the **largest** set, so three sets are three trees for the price of one.
+Weapon set points cost only the **largest** set, so three sets are three trees for the price of one. (PoB's "used
+points" counter adds all three sets, but its level estimate subtracts all but the largest, so the loadout levels
+below already use this rule; `VERIFY` in game.)
 
 | Set | Weapons | Skills pinned | 03-05 nodes | 06-09 nodes | Phase 2 (10-11) | Mastery |
 |---|---|---|---|---|---|---|
@@ -109,28 +123,34 @@ Weapon set points cost only the **largest** set, so three sets are three trees f
 
 | Loadout | Allocate (S = shared, sets as above) | Refund | Ascendancy | Charged Slash (baseline) | Perforate, hit + bleed (baseline) | Target gear: Charged Slash / Perforate | Life / EHP | Res F/C/L |
 |---|---|---|---|---|---|---|---|---|
-| **03 Act 2 end Lv 30** | S: Prolonged Assault, Careful Consideration · Set 1 Overwhelm · Set 2 Combatant, Grandstanding · Set 3 elemental branch | – | Manifold Master | 789 | **1,609** (1,272 + 337) | 1,154 / 1,927 | 974 / 2.9k | 46/45/45 |
-| **04 Act 3 first half Lv 37** | S: Brinerot Ferocity, Mutewind Agility | – | – | 1,333 | **2,394** (1,889 + 505) | 1,881 / 2,821 | 1,157 / 4.4k | 44/57/52 |
-| **05 Act 3 end Lv 45** | S: Redblade Discipline, Path of the Renegade, Tolerant Equipment, Insulated Treads, Strong Chin, Untouchable | Prolonged Assault | – | 1,781 | **3,617** (2,863 + 754) | 2,601 / 4,452 | 1,362 / 9.4k | 64/63/63 |
-| **06 Act 4 end Lv 53** | S: Backup Plan · Set 1 → bleed nodes · Set 2 + Reverberating Parry, Full Counter · Set 3 → Overwhelm, Colossal Weapon, Flash Storm | Set 1's Overwhelm (it moves to Set 3) | Pit Fighter | 4,326 | **6,246** (4,010 + 2,236) | 6,080 / 7,346 | 1,632 / 12.4k | 68/73/68 |
-| **07 Acts 5-6 end Lv 65** | S: Afterimage, Defiance, Knight of Tarcus, Izaro, Chitus · Set 1 Non Lethal | – | – | 6,601 | **12,480** (6,682 + 5,798) | 9,845 / 14,459 | 1,976 / 20.3k | 75/75/75 |
-| **08 Early maps Lv 75** | S: Leather Bound Gauntlets, General's Bindings, Crushing Judgement | Set 3 Flash Storm + Lightning Penetration, Set 1 Non Lethal | Karui | 10,325 | **29,580** (15,593 + 13,986) | 15,257 / 36,062 | 2,440 / 21.8k | 75/75/75 |
-| **09 Phase 1 endgame Lv 85** | S: Impenetrable Shell, Effortless Grace, Prolonged Assault | – | Bait and Switch | 15,880 | **33,319** (20,767 + 12,551) | 29,607 / 45,182 | 2,597 / 28.0k | 75/75/75 |
-| **10 Pivot Lv 75** (from 08) | nothing new: same regular tree as 08 | Set 3 (dropped) | Karui → **Vaal** | – | **16,567** (10,436 + 6,131) on 1H + Targe | – / 18,304 | 2,331 / **40.3k**, 31% block | 75/75/75 |
-| **11 Phase 2 endgame Lv 85** | S: Swift Blocking, Combatant (now shared) · Set 1 Coated Arms | – | **Abundance** | – | **30,342** (19,664 + 10,678) | – / 39,135 | 2,555 / **52.3k**, 38% block | 75/75/75 |
+| **03 Act 2 end Lv 30** | S: Prolonged Assault, Careful Consideration · Set 1 Overwhelm · Set 2 Combatant, Grandstanding · Set 3 elemental branch | – | Manifold Master | 789 | **1,887** (1,462 + 425) | 1,154 / 2,251 | 928 / 2.7k | 36/45/45 |
+| **04 Act 3 first half Lv 37** | S: Brinerot Ferocity, Mutewind Agility | – | – | 1,277 | **2,677** (2,071 + 606) | 1,778 / 3,151 | 1,102 / 4.0k | 34/57/52 |
+| **05 Act 3 end Lv 45** | S: Redblade Discipline, Path of the Renegade, Tolerant Equipment, Insulated Treads, Strong Chin, Untouchable | Prolonged Assault | – | 1,684 | **4,077** (3,169 + 909) | 2,470 / 5,001 | 1,297 / 9.0k | 64/63/63 |
+| **06 Act 4 end Lv 53** | S: Backup Plan · Set 1 → bleed nodes · Set 2 + Reverberating Parry, Full Counter · Set 3 → Overwhelm, Colossal Weapon, Flash Storm | Set 1's Overwhelm (it moves to Set 3) | Pit Fighter | 4,111 | **6,939** (4,273 + 2,666) | 5,768 / 8,136 | 1,554 / 11.8k | 68/73/68 |
+| **07 Acts 5-6 end Lv 65** | S: Afterimage, Defiance, Knight of Tarcus, Izaro, Chitus · Set 1 Non Lethal | – | – | 6,601 | **13,789** (7,401 + 6,388) | 9,845 / 15,971 | 1,966 / 20.2k | 75/75/75 |
+| **08 Early maps Lv 75** | S: Leather Bound Gauntlets, General's Bindings, Crushing Judgement | Set 3 Flash Storm + Lightning Penetration, Set 1 Non Lethal | Karui | 10,325 | **34,741** (17,366 + 17,375) | 15,257 / 42,306 | 2,430 / 21.7k | 75/75/75 |
+| **09 Phase 1 endgame Lv 85** | S: Impenetrable Shell, Effortless Grace, Prolonged Assault | – | Bait and Switch | 15,880 | **39,212** (23,537 + 15,675) | 29,607 / 53,034 | 2,586 / 27.9k | 75/75/75 |
+| **10 Pivot Lv 75** (from 08) | nothing new: same regular tree as 08 | Set 3 (dropped) | Karui → **Vaal** | – | **19,327** (11,689 + 7,638) on 1H + Targe | – / 21,333 | 2,331 / **40.3k**, 31% block | 75/75/75 |
+| **11 Phase 2 endgame Lv 85** | S: Swift Blocking, Combatant (now shared) · Set 1 Coated Arms | – | Pit Fighter kept, Bait and Switch → **Abundance** | – | **35,635** (22,272 + 13,362) | – / 45,855 | 2,555 / **52.3k**, 38% block | 75/75/75 |
 
-Life, EHP and resistances are the same on both gear levels (the target lines are damage only). Charged Slash is the
-tap's DPS on a Shocked boss. Perforate is Blood Waves only (no Parried, no Intimidate, no planted
-War Banner: those come on top, and PoB's bleed is the most generous number here, see P4). Chaos res 0% to Lv 37,
-8% from Path of the Renegade, 56% on the endgame gear. Loadouts 01-02 (Act 1) are unchanged: Charged Slash 143 / 330.
+Life, EHP and resistances are the same on both gear levels (the target lines are damage only) and are read with
+Perforate as the main skill (Set 1 active; with Charged Slash on Set 3 they differ by under 1%). Charged Slash is the
+tap's DPS on a Shocked boss. Perforate is Blood Waves only (no Parried, no Intimidate, no planted War Banner: those
+come on top, and PoB's bleed is the most generous number here, see P4). Chaos res 0% to Lv 37, 8% from Path of the
+Renegade, 56% on the endgame gear. Loadouts 01-02 (Act 1): Charged Slash 143 / 330, life 392 / 569, EHP 0.9k / 1.5k.
+**Mana:** Charged Slash 109/s at Lv 85; Perforate 87/s (09, 2H) and 103/s (11, 1H + Targe) `[PoB-dev]`.
+**Attributes** (baseline): Concentrated Area, Magnified Area I and Thrill of the Kill I are Int supports (Int 15 needed in
+03-08, 20 from 09): a **+10 Intelligence** roll on a ring covers 03-08, +15 at 10, the endgame belt's Int covers 09
+and 11. Phase 2's Machete asks Dex 94 (you have 87): Manifold Master's "Martial Weapons have 20% reduced Attribute
+Requirements" makes it ~76 `[Patch-math; PoB doesn't parse that line]`.
 
 ### Gear: baseline for decisions, target gear in PoB
 - **Baseline gear** is what you can count on: **life, resistances, attributes, armour/evasion, and physical damage +
   attack speed on the weapon**. Every gate, skill timing and job split in this guide is measured on it. In PoB it is
   the item set `<loadout> (baseline gear)` (Items tab → item set list; not linked to a loadout).
 - **Target gear** is what the PoB loadouts show: the same rares plus **+levels to melee skills** (weapon, amulet) and
-  **flat lightning to attacks** (gloves, rings, the weapon). That's the shopping list. Worth **+41-49% to
-  Charged Slash** through Lv 75 and **+86%** at Lv 85, **+16-23% to Perforate** through Lv 75 and **+36%** at Lv 85,
+  **flat lightning to attacks** (gloves, rings, the weapon). That's the shopping list. Worth **+39-49% to
+  Charged Slash** through Lv 75 and **+86%** at Lv 85, **+16-23% to Perforate** through Lv 75 and **+35%** at Lv 85,
   **+10% / +29%** to Phase 2 Perforate (Lv 75 / 85). None of the decisions change on target gear.
 - Weapon rule: swap when a 2H sword's physical DPS is ~20% higher (`[Estimate]`). The same sword goes in Set 1 and
   Set 3. Set 2's 1H sword barely matters for damage (Parry hits for little): take a Sanctuary or Mortuary Sword base.
@@ -141,36 +161,51 @@ War Banner: those come on top, and PoB's bleed is the most generous number here,
 Support tier = the uncut support gem level that cuts it. Drop levels (poe2wiki, pre-1.0, `VERIFY-1.0`): **level 2 from
 area 16, 3 from 33, 4 from 45, 5 from 55**. Uncut supports are scarce in the campaign: cut them in this order:
 **Charged Slash → Perforate → Bloodied Blade → Parry → Intimidate / Rending Dash**. Skill gem levels in PoB follow the
-uncut skill gems of that area (about 8 at area 27, 10 at 37, 11 at 45, 13 at 55, 15 at 62-66, 17 at 74-78, 19-20 at 80+).
+uncut skill gems of the area you're in during the stage (about 8 at area 27, 9 at 32-33, 10 at 37, 12 at 47, 15 at
+62-66, 17 at 74-78, 19-20 at 80+). **Skill tiers:** skills come in tiers 1/3/5/…/13 and an uncut skill gem of level N
+cuts any skill of tier ≤ N (guide sites for 1.0, `VERIFY` in the Gemcutting window). Perforate and Rending Dash are
+tier 5, so any uncut skill gem of level 5+ (Act 2) cuts them; the level 8 one at area 27 does.
 
 | Loadout (area) | Charged Slash | Perforate | Bloodied Blade | Parry / Intimidate / Rending Dash |
 |---|---|---|---|---|
-| 03 (Act 2, ~26-29) | L8: Lightning Attunement (T1), Elemental Armament II (T2) | L8: **Fire Attunement** (T1, filler), Rapid Attacks I (T1) | Rage I, Rapid Attacks I | Shattering Parry, Prolonged Duration I · Tireless, Magnified Area I · Momentum, Thrill of the Kill I |
-| 04 (Act 3, ~30-35) | L10: + **Rapid Attacks I** (Lesser #1) | L10: same 2 | same 2 | same |
-| 05 (Act 3 end, ~37-40) | L11: same 3 | L11: + **Close Combat I** (T3, Lesser #2) | + **Defensive Stance** (T2, Lesser #3) | same |
-| 06 (Act 4, ~47-50) | L13: Rapid Attacks I → **II** (T4) | L13: **Heavy Swing** (T4), Close Combat I, Rapid Attacks II, Fire Attunement (Greater #1) | Rapid Attacks I → II | Parry + **Vanguard I** (any spare Lesser) |
-| 07 (Acts 5-6, ~55-65) | L15: + **Close Combat II** (T5, Greater #2) | L15: **Pure Brutality, Heavy Swing, Heft, Close Combat II** (T5s replace the fillers) | same | same |
-| 08 (maps, ~66-75) | L17: same 4 | L17: + **Rapid Attacks II** (Perfect #1) | Rage I → **Rage III** (T5) | same |
+| 03 (Act 2, ~26-29) | L8: Lightning Attunement (T1), Elemental Armament II (T2) | L8: **Fire Attunement** (T1, filler), **Concentrated Area** (T1) | Rage I, Rapid Attacks I | Shattering Parry, Prolonged Duration I · Tireless, Magnified Area I · Momentum, Thrill of the Kill I |
+| 04 (Act 3, ~32-35) | L9: + **Rapid Attacks I** (Lesser #1, the guaranteed one) | L9: same 2 | same 2 | same |
+| 05 (Act 3 end, ~37-40) | L10: same 3 | L10: + **Close Combat I** (T3, Lesser #2) | + **Defensive Stance** (T2, Lesser #3) | same |
+| 06 (Act 4, ~47-50) | L12: Rapid Attacks I → **II** (T4) | L12: **Heavy Swing** (T4), Close Combat I, Concentrated Area, Fire Attunement (Greater #1) | Rapid Attacks I → II | Parry + **Vanguard I** (Lesser #4) |
+| 07 (Acts 5-6, ~55-65) | L15: + **Close Combat II** (T5, Greater #2) | L15: **Pure Brutality, Heavy Swing, Heft, Concentrated Area** (T5s replace the fillers) | same | same |
+| 08 (maps, ~66-75) | L17: same 4 | L17: + **Close Combat II** (Perfect #1) | Rage I → **Rage III** (T5) | same |
 | 09 (maps, 80+) | L19: + **Elemental Penetration** (Perfect #2) | L19: same 5 | same | same |
-| 10-11 (Phase 2) | – | same 5 (no new supports at the pivot) | + Cleaving Stance | Engage: Momentum, Thrill of the Kill I · Haemorrhage: Culling Strike II, Rapid Attacks II |
+| 10-11 (Phase 2) | – | same 5 (no new supports at the pivot) | + Cleaving Stance (Greater #3) | Engage: Momentum, Thrill of the Kill I · Haemorrhage: Culling Strike II, Rapid Attacks II |
+
+**Jeweller's Orbs:** a Lesser makes a gem's 3rd socket, a Greater its 4th, a Perfect its 5th, so each skill takes them
+in that order (Perforate's Lesser at 05 is what lets the Greater at 06 add a 4th; nothing is wasted). Only **one**
+Lesser is guaranteed (Act 3, Orok Camp); #2-#4 are drops from area 25 on `[Unknown]` how many. With one Lesser:
+Charged Slash. Each later one: Perforate, then Bloodied Blade, then Parry. Greaters drop from area 45, Perfects from 65.
+**Concentrated Area on Perforate** (−50% area, 30% more area damage in PoB's data): +10.5% at 07, +17.7% at 09
+over the old Close Combat II / Rapid Attacks II pick on baseline gear (same gem levels) `[PoB-dev]`; against one boss the
+smaller area costs nothing. `VERIFY` that the game applies it to the Blood Waves.
 
 **Filler rule:** a support you'll replace later is still worth its socket: Close Combat I → II, Rapid Attacks I → II,
 Rage I → III, Fire Attunement until Perforate's T5s arrive. **Don't use:** Open Wound / Deep Cuts on Perforate (below
-no support in PoB), Hit and Run (only after moving), Concentrated Area and Elemental Focus on Charged Slash (smaller
-area / no Shock), Ancestral Call for bosses (extra targets only).
-**Spirit:** Herald of Ash (Act 1, 30), War Banner (Act 3, 30), Herald of Blood from Lv 64 (Act 5's +40). Phase 2:
-Herald of Blood.
+no support in PoB), Hit and Run (only after moving), Concentrated Area and Elemental Focus on Charged Slash (PoB says
++15-23% on a boss tap, but the clear skill loses half its area / Shock), Ancestral Call for bosses (extra targets only).
+**Spirit:** 30 from Act 1 (Freythorn): Herald of Ash only until Act 3. +30 at Azak Bog (Act 3): War Banner. +40 in Act 5
+(PoB's data: Kriar Village): Herald of Blood from Lv 64. Phase 2: Herald of Blood. PoB's loadouts now hold exactly that
+(War Banner is off in 03).
 
 ### The gate, in two steps
-1. **Step 1 (any time from Act 5-6): a 1H sword + Targe with life/res drops → put them in Set 1.** At Lv 65 that is
-   Perforate **−28%**, EHP **+87%** (37.8k vs 20.2k) `[PoB-dev, measured with the supports of that moment]`. Charged
-   Slash keeps clearing from Set 3 on the 2H, and no passive changes. Do it when you're dying more than you're slow.
+1. **Step 1 (any time from Act 5-6): a 1H sword + Targe with life/res drops → put them in Set 1.** At Lv 65 with a
+   plain Falchion + Grand Targe `[Estimate rolls]` that is Perforate **−41%** (8.1k vs 13.8k), EHP **+93%** (38.9k vs
+   20.2k, 31% block) `[PoB-dev]`, but only while Set 1 is out (bosses); clearing on Set 3 keeps the 2H's 20.3k. Charged
+   Slash is unchanged and no passive changes. Do it when bosses kill you more than they take long. In PoB: item set
+   `07 Acts 5-6 end Lv 65 (gate step 1: 1H + Targe, baseline)` on loadout 07.
 2. **Step 2, the pivot (Lv ~72-75):** Blood of the Arena is up (Lv 64), the third trial is done (Karui → Vaal),
    Perforate has its T5 supports. Drop Set 3 and Charged Slash; Engage and Haemorrhage join Set 1. **No Set 1 or
    regular node is refunded** (08 → 10 is the same regular tree), so the cost is gems and one ascendancy respec.
-3. **Why pivot at all:** Phase 2 doesn't kill bosses faster (Lv 85 baseline gear: Perforate 30.3k on 1H + Targe vs
-   33.3k on the 2H, 91%; target gear 39.1k vs 45.2k, 87%); it **almost doubles EHP** (52.3k vs 28.0k) and adds block.
-   If Phase 1 never dies, stay.
+3. **Why pivot at all:** Phase 2 doesn't kill bosses faster. At the pivot (Lv 75) it does **56%** of Phase 1's boss
+   damage (19.3k vs 34.7k; target gear 50%); by Lv 85, once Coated Arms and the Phase 2 tree are in, **91%** (35.6k vs
+   39.2k; target gear 86%). It **almost doubles EHP** (40.3k vs 21.7k at Lv 75, 52.3k vs 27.9k at Lv 85) and adds
+   block. If Phase 1 never dies, stay; if you pivot at 75, expect bosses to take about twice as long until Lv 85.
 4. **The gate is gear-independent on purpose:** both steps depend on drops you can see (a 1H + Targe with life/res),
    your level, Blood of the Arena and the third trial, never on +levels or flat damage rolls.
 
@@ -523,11 +558,11 @@ Patch-note line numbers refer to `builds/poe2/patch-notes/1.0.0/patch-notes-full
   lightning), Standard Boss Lv 83** (loadouts 09 and 11, after the 2026-12-14 review):
   | | Boss skill DPS | Clear skill | Life | EHP | Block |
   |---|---|---|---|---|---|
-  | Phase 1 (2H in Sets 1 and 3) | Perforate Blood Waves **33.3k** (20.8k hit + 12.6k bleed), 45.2k on target gear | Charged Slash tap 15.9k | 2,597 | 28.0k | 0% |
-  | Phase 2 (1H + Targe in Set 1) | Perforate Blood Waves **30.3k** (19.7k hit + 10.7k bleed), 39.1k on target gear | Perforate / Bloodied Blade | 2,555 | **52.3k** | 38% |
+  | Phase 1 (2H in Sets 1 and 3) | Perforate Blood Waves **39.2k** (23.5k hit + 15.7k bleed), 53.0k on target gear | Charged Slash tap 15.9k | 2,586 | 27.9k | 0% |
+  | Phase 2 (1H + Targe in Set 1) | Perforate Blood Waves **35.6k** (22.3k hit + 13.4k bleed), 45.9k on target gear | Perforate / Bloodied Blade | 2,555 | **52.3k** | 38% |
 
-  Without Parried, Intimidate or a planted War Banner (+28.8% on the old Lv 85 tree). The pivot keeps ~90% of the boss
-  damage and almost doubles EHP. Pivot if you die, not to kill faster.
+  Without Parried, Intimidate or a planted War Banner (+28.8% on the old Lv 85 tree). At Lv 85 the pivot keeps 91% of the boss
+  damage (56% right at the Lv 75 pivot) and almost doubles EHP. Pivot if you die, not to kill faster.
 - **Budget:** day-1 trade league with zero currency: yes. Every core gem is Tier 1–5; no unique is required at any
   stage. SSF: also fine (nothing trade-dependent).
 - **Leveling difficulty:** easy–medium. Easy from Act 1 (plain Charged Slash is fine); the two-button stance combo
@@ -542,8 +577,8 @@ Patch-note line numbers refer to `builds/poe2/patch-notes/1.0.0/patch-notes-full
 | Horizon | Verdict | Confidence | Why |
 |---|---|---|---|
 | Leveling (Acts 1–6) | **Good** | `[PoB-dev]` at Lv 6, `[Estimate]` after | Sword Slash carries Lv 1–~8 (the plain Charged Slash tap is 0.65× Sword Slash until Innervate + Shock); then T1 gem, chaining projectiles, Blind + backstep defence |
-| Early maps | **Good** | `[PoB-dev]` | Lv 75 on baseline rares: Perforate 29.6k, Charged Slash tap 10.3k, 21.8k EHP; Lv 85: 33.3k / 15.9k / 28.0k (banner not planted) |
-| Endgame ceiling | **Good; Phase 2 is as strong and far safer** | `[PoB-dev]` | Phase 1 Perforate 33.3k / 28.0k EHP vs sword and board Perforate 30.3k / 52.3k. Gear upgrades (+levels, flat lightning) add 26-46% on top. The 2H Haemorrhage payoff stays unproven |
+| Early maps | **Good** | `[PoB-dev]` | Lv 75 on baseline rares: Perforate 34.7k, Charged Slash tap 10.3k, 21.7k EHP; Lv 85: 39.2k / 15.9k / 27.9k (banner not planted) |
+| Endgame ceiling | **Good; Phase 2 is as strong and far safer** | `[PoB-dev]` | Phase 1 Perforate 39.2k / 27.9k EHP vs sword and board Perforate 35.6k / 52.3k (Lv 85). Target gear (+levels, flat lightning) adds 29-35% to Perforate on top. The 2H Haemorrhage payoff stays unproven |
 
 Alternatives considered (full table in theorycraft.md): **Knight** (all nodes known: Lead the Crusade ×1.15 vs a lone
 boss from trial 1, Squire at Lv 64; the stronger campaign start, but nothing for bleed; see
@@ -642,8 +677,8 @@ General rules for the whole campaign:
   **~20% higher** than yours `[Estimate rule of thumb]`, or when it has flat lightning damage and similar pDPS. Local
   "% increased Physical Damage" on the weapon always counts. Whether *global* % phys affects the converted lightning
   is `[Unknown]`, so don't path for global phys nodes.
-- **Gem tiers:** guide sites (skycoach 2026-12-06) pair a Tier N gem with an Uncut Gem of level N; one undated snippet
-  says 2N−1. No official or poe2db statement found (`VERIFY-1.0`: check the Gemcutting window on day 1). Tiers `[poe2db]`:
+- **Gem tiers:** skills come in tiers 1/3/5/…/13 and an Uncut Skill Gem of level N cuts any tier ≤ N, starting at level
+  N (several 1.0 guide sites, 2026-12-14; one undated snippet said 2N−1; nothing official, `VERIFY-1.0` in the Gemcutting window). Tiers `[poe2db]`:
   Charged Slash T1, Sand Scour T1, Engage T1, Bloodied Blade T1, Earthrend T3, Rending Dash T5, Seething Metal
   (Spirit) T4, Herald of Blood (Spirit) T4. Haemorrhage is **T3** `[PoB data]`. Support tiers `[PoB data]`: Innervate,
   Chain I, Rapid Attacks I, Magnified Area I, Galvanising Blades I, Thrill of the Kill I, Shattering Parry,
@@ -836,7 +871,7 @@ with 2+ supports · a weapon upgrade within the last ~5 levels.
 | Main clear | Charged Slash | Lightning Attunement + **Elemental Armament II** | Still 2 sockets. If no level-2 uncut support has dropped yet, keep Innervate until one does |
 | Stance | Bloodied Blade | Rage I + Rapid Attacks I | |
 | Boss buff | **Intimidate** (T3 warcry, uncut level 3+) | **Tireless** (T1) | Empowers your next melee attacks to trigger a shockwave; Ruin makes it Empower one more. 77% of Lv 20–35 Charged Slash Master at Arms run it `[LADDER]`. Not modelled in PoB |
-| Boss payoff (new 2026-12-13) | **Perforate** (cut it as soon as you have the gem; Lv 14+) | **Fire Attunement** (T1, filler) + Rapid Attacks I | Fire it from Blood Stance (Parry → Bloodied Blade, or a Frenzy Charge). PoB: 1,609 vs a Charged Slash tap 789 at Lv 30 (baseline gear). Supports per stage: [Supports by stage](#supports-by-stage-tiers-fillers-and-jewellers-orbs) |
+| Boss payoff (new 2026-12-13) | **Perforate** (tier 5: any uncut skill gem of level 5+, Act 2) | **Fire Attunement** (T1, filler) + Concentrated Area | Fire it from Blood Stance (Parry → Bloodied Blade, or a Frenzy Charge). PoB: 1,887 vs a Charged Slash tap 789 at Lv 30 (baseline gear). Supports per stage: [Supports by stage](#supports-by-stage-tiers-fillers-and-jewellers-orbs) |
 | Boss (optional) | Earthrend | Magnified Area I → Thrill of the Kill I (T1; II is T3) | |
 | Movement (optional) | Rending Dash (uncut level 5+) | Momentum (T2) if spare | Usable inside Ready Stance |
 | Spirit 30 | Herald of Ash | – | Clear |
@@ -902,7 +937,7 @@ panic button.
 
 **Skills:** same as S3. When a level-4 uncut support drops (area 45+), **Rapid Attacks I → Rapid Attacks II** (T4) on
 Charged Slash and Bloodied Blade. The first **Greater Jeweller's** (drop level 45) goes on **Perforate** (4th support):
-**Heavy Swing** (T4), Close Combat I, Rapid Attacks II, Fire Attunement (6,246 at Lv 53 `[PoB-dev]`). Charged Slash
+**Heavy Swing** (T4), Close Combat I, Concentrated Area, Fire Attunement (6,939 at Lv 53 `[PoB-dev]`). Charged Slash
 gets its 4th socket from the second Greater (Act 5-6, Close Combat II).
 The ladder's Ancestral Call I adds 0 boss damage in PoB (extra targets only). Not Lightning
 Exposure or Elemental Penetration yet: with Flash Storm and Forces of Nature the enemy's lightning res is already 0.
@@ -931,11 +966,11 @@ it with gear and life nodes instead.
 These acts are new (L8–16: 24 areas, 18 new unique bosses). PoB's 1.0 data puts **+40 Spirit at Kriar Village (Act 5)**
 `[PoB data, VERIFY-1.0]`; other boss names and rewards are unknown. Quest passive points in 1.0 are **+2 Weapon Set
 Passive Skill Points** each, 24 in total `[PoB data]`.
-**Skills:** level-5 uncut supports drop from area 55: **Perforate** gets its T5s (**Pure Brutality, Heavy Swing, Heft,
-Close Combat II**: 12,480 at Lv 65 `[PoB-dev]`), Charged Slash gets the second Greater Jeweller's and **Close Combat II**
+**Skills:** level-5 uncut supports drop from area 55: **Perforate** gets its T5s (**Pure Brutality, Heavy Swing, Heft**,
+with Concentrated Area: 13,789 at Lv 65 `[PoB-dev]`), Charged Slash gets the second Greater Jeweller's and **Close Combat II**
 (Lightning Attunement, Elemental Armament II, Rapid Attacks II, Close Combat II). Bloodied Blade: Rage I, Rapid Attacks II,
 Defensive Stance; Intimidate: Tireless, Magnified Area I.
-**Gate step 1:** if a 1H sword + Targe with life/res drops, put them in Set 1 now (−28% Perforate, +87% EHP); see
+**Gate step 1:** if a 1H sword + Targe with life/res drops, put them in Set 1 now (−41% Perforate, +93% EHP while Set 1 is out); see
 [The gate, in two steps](#the-gate-in-two-steps).
 **Passive tree** (loadout **07**, Lv 65): **Afterimage** and **Defiance** (evasion / armour), then the three
 **Knight** notables (Tarcus, Izaro, Chitus: armour against elemental hits, Deflection); Set 1 takes **Non Lethal**. Res are capped at 75% here on
@@ -952,11 +987,11 @@ telegraphed big hit. Don't hold the stance through a telegraph.
 
 ### Stage S6: Early maps (Lv 65–80)
 
-**Skills:** the first **Perfect Jeweller's** (drop level 65) goes on **Perforate** (+ Rapid Attacks II: 29,580 at
+**Skills:** the first **Perfect Jeweller's** (drop level 65) goes on **Perforate** (+ Close Combat II: 34,741 at
 Lv 75 `[PoB-dev]`), the second on Charged Slash for **Elemental Penetration** (worth it once Flash Storm is refunded
 below). Bloodied Blade: Rage I → **Rage III** (T5; 52% of Lv 65+ Bloodied Blade users `[LADDER]`). Charged Slash on
-baseline gear: 10,325 at Lv 75, 15,880 at Lv 85; Perforate 29,580 / 33,319 `[PoB-dev]` (target gear: 15,257 / 29,607 and
-36,062 / 45,182), War Banner not planted.
+baseline gear: 10,325 at Lv 75, 15,880 at Lv 85; Perforate 34,741 / 39,212 `[PoB-dev]` (target gear: 15,257 / 29,607 and
+42,306 / 53,034), War Banner not planted.
 If map packs feel slow, swap Close Combat II for Ancestral Call II (2 extra targets per boosted Strike, 0 boss DPS).
 **Third ascendancy (points 5–6): small node 3 → Traditions of Combat.** Pick **Karui Artefacts** (+200 life, Guard
 from mana flasks) while you're still on Charged Slash. If you're about to pivot to bleed and choices can't be changed
@@ -990,7 +1025,7 @@ Years, Traditions and Defensive Styles. See "Final build" below.
 | Skill | Supports | Purpose | Lv 85 DPS `[PoB-dev]` |
 |---|---|---|---|
 | Charged Slash (Set 3) | Lightning Attunement, Elemental Armament II, Rapid Attacks II, Close Combat II, Elemental Penetration | Clear | tap **15.9k** on baseline gear, 29.6k on target gear |
-| Perforate (Set 1) | Pure Brutality, Heavy Swing, Heft, Close Combat II, Rapid Attacks II | Boss and rare damage (Blood Stance) | Blood Waves **33.3k** (20.8k hit + 12.6k bleed), 45.2k on target gear |
+| Perforate (Set 1) | Pure Brutality, Heavy Swing, Heft, Close Combat II, Concentrated Area | Boss and rare damage (Blood Stance) | Blood Waves **39.2k** (23.5k hit + 15.7k bleed), 53.0k on target gear |
 | Earthrend (optional) | Magnified Area II (T3), Thrill of the Kill II (T3), Galvanising Blades II (T3) | Boss blades, Seething Metal fuel | fissure 6.2k |
 | Bloodied Blade (Set 1) | Rage III, Rapid Attacks II, Defensive Stance | Ready / Blood Stance entry (forward), Guard | not measured (stance button) |
 | Intimidate | Tireless | Boss warcry (Empower) | not modelled |
@@ -1063,21 +1098,21 @@ now that Innervate is gone); War Banner is **not** planted. Phase 2 has no shock
 
 | Stat | Phase 1 (2H) | Phase 2 Set 1 (1H + Targe) |
 |---|---|---|
-| Boss skill | Perforate Blood Waves **33.3k** (20.8k + 12.6k); Charged Slash tap 15.9k for clear | Perforate Blood Waves **30.3k** (19.7k hit + 10.7k bleed) |
-| Life / EHP | 2,597 / 28.0k | 2,555 / 52.3k |
+| Boss skill | Perforate Blood Waves **39.2k** (23.5k + 15.7k); Charged Slash tap 15.9k for clear | Perforate Blood Waves **35.6k** (22.3k hit + 13.4k bleed) |
+| Life / EHP | 2,586 / 27.9k | 2,555 / 52.3k |
 | Armour / Evasion | 6,583 / 7,983 | 7,325 / 9,065 |
 | Block | 0% | 38% |
 | Res (fire/cold/lightning/chaos) | 75/75/75/56 | 75/75/75/56 |
 | Str / Dex / Int | 241 / 106 / 25 (needs 147 / 80 / 15) | 261 / 106 / 25 (needs 80 / 94 / 15) |
 | Spirit | 100: Herald of Ash, War Banner, Herald of Blood (90), 10 free | 100: Herald of Blood 30, 70 free |
-| Mana | 441, regen ~18/s; Charged Slash **109/s** at full speed | 441, regen ~18/s; Perforate **120/s** |
+| Mana | 441, regen ~18/s; Charged Slash **109/s** at full speed, Perforate 87/s | 441, regen ~18/s; Perforate **103/s** |
 
 #### Mana: PoB says short, play says fine
 **Player report 2026-12-12:** mana is not an issue outside bosses, and a flask charge or two refills it, so the plan
 carries **no mana support** and the fixes below are only for when that changes. The new supports keep the cost the
-raise it a little: 175/s at Lv 85 with Rapid Attacks II and Close Combat II, from 144/s `[PoB-dev]`.
-Neither main skill sustains itself on paper: Phase 1 spends 175 mana/s and Phase 2 spends 125/s against 17.6/s regen, so a
-full pool lasts ~3–5 s of non-stop attacking `[PoB-dev]`. In play you won't attack non-stop, but a boss fight will
+change it: at Lv 85 Charged Slash 109/s, Perforate 87/s (2H) and 103/s (Phase 2) `[PoB-dev, validation 2026-12-14]`.
+Neither main skill sustains itself on paper against 17.6/s regen, so a
+full pool lasts ~4–5 s of non-stop attacking `[PoB-dev]`. In play you won't attack non-stop, but a boss fight will
 drain you. Fixes, cheapest first `[Estimate]`: mana flask nodes and a mana flask in every slot you can spare; "mana
 leech" / "mana on kill" / "% mana regeneration" lines on rings and amulet (the reference gear has none); alternate
 with 0-mana Sword Slash. Check how much each support multiplies the cost on launch day (Rapid Attacks II is the likely
@@ -1167,12 +1202,12 @@ A pivot is a switch to another build at a gate, not a weapon set (definition:
 
 **What the switch costs (08 → 10, `[PoB-dev]`, review 2026-12-14):** no regular or Set 1 / Set 2 node refunded; Set 3
 dropped. Gear: a 1H sword and a Targe in Set 1 (Set 2's sword and Buckler stay). Gems: Perforate keeps its supports;
-Engage and Haemorrhage are new; Charged Slash leaves. Ascendancy: Karui → Vaal. Result at Lv 75: Perforate 29.6k → 16.6k,
-EHP 21.8k → 40.3k; at Lv 85 (11 vs 09): Perforate 33.3k → 30.3k, EHP 28.0k → 52.3k.
+Engage and Haemorrhage are new; Charged Slash leaves. Ascendancy: Karui → Vaal. Result at Lv 75: Perforate 34.7k → 19.3k,
+EHP 21.7k → 40.3k; at Lv 85 (11 vs 09): Perforate 39.2k → 35.6k, EHP 27.9k → 52.3k.
 
 **The gate, in two steps** (the short version is in [Current plan](#the-gate-in-two-steps)):
 1. **Step 1, Set 1 to sword and board (any time from Act 5-6).** When a 1H sword with physical damage and a Targe with
-   life/res drop, equip them in Set 1. Measured at Lv 65 (07): Perforate −28%, EHP +87% (20.2k → 37.8k) `[PoB-dev]`.
+   life/res drop, equip them in Set 1. Measured at Lv 65 (07, Falchion + Grand Targe with `[Estimate]` rolls): Perforate −41% (13.8k → 8.1k), EHP +93% (20.2k → 38.9k) `[PoB-dev]`, while Set 1 is out.
    Charged Slash keeps clearing from Set 3 on the 2H; no passive changes. Take it when deaths, not kill speed, are
    the problem.
 2. **Step 2, the pivot.** All of: **Blood of the Arena is up** (Pit Fighter, Lv 64); the third trial is done (Karui →
@@ -1216,7 +1251,7 @@ Haemocrystals** on an applier: each says "cannot inflict Bleeding".
 
 | Skill (Set 1: Machete 1H + Runeforged Soaring Targe) | Supports | DPS |
 |---|---|---|
-| **Perforate** (main) | Pure Brutality, Heavy Swing, Heft, Close Combat II, Rapid Attacks II (review 2026-12-14) | Blood Waves **30.3k** (19.7k hit + 10.7k bleed, loadout 11, baseline gear; 39.1k on target gear) · Drill and Strikes not re-measured |
+| **Perforate** (main) | Pure Brutality, Heavy Swing, Heft, Close Combat II, Concentrated Area (validation 2026-12-14) | Blood Waves **35.6k** (22.3k hit + 13.4k bleed, loadout 11, baseline gear; 45.9k on target gear) · Drill and Strikes not re-measured |
 | Bloodied Blade | Rage III, Rapid Attacks II, Defensive Stance, Cleaving Stance | stance entry (4.7k strikes on the 2026-12-11 setup) |
 | Engage | Momentum | 5.2k hit |
 | Haemorrhage | Culling Strike II, Rapid Attacks II | strikes 3.2k, Final Strike 2.4k hit; **rupture not modelled** |
@@ -1229,7 +1264,7 @@ II (−6%) > Swift Affliction II (−22%) > Brutality II (no gain: the damage is
 1, and Phase 2 has no shock source. With it off, the same tree gives 22.7k; the loadout tree gives 20.3k. The table above is
 loadout 11 with Shock off.
 
-**Set 1 numbers (loadout 11, review 2026-12-14):** EHP 52.3k (**almost double** Phase 1's 28.0k), 38% block, 2,555 life.
+**Set 1 numbers (loadout 11, review 2026-12-14):** EHP 52.3k (**almost double** Phase 1's 27.9k), 38% block, 2,555 life.
 **Set 2 (2H payoff) is not proven.** On a Balanced Longsword (first run), Haemorrhage's Final Strike went up ~13%, and EHP drops by ~59% while you hold it. Its real value is the rupture (200%/400% of the
 hit as fast bleed `[poe2db]`), which PoB doesn't model. Until a launch test shows the rupture beating Perforate, **play Phase 2 as sword and board with Perforate on Set 1** (re-planned 2026-12-14: Set 1 damage, Set 2 support, Set 3 optional; see [Weapon sets](#weapon-sets-endgame)). Treat a separate 2H set as an experiment; Giant's Blood is the better way to get a 2H.
 
@@ -1283,7 +1318,7 @@ halved". Not changed in the 1.0 notes. 8 points from the Phase 2 tree `[PoB-dev]
 
 | Setup (Set 1, loadout 11, Lv 85) | Points | Perforate DPS | Life | EHP | Block | Parry |
 |---|---|---|---|---|---|---|
-| 1H sword + Targe (pre-review gear and supports; now 30.3k / 52.3k) | 0 | 20.3k | 2,565 | 60.3k | 43% | yes (Targe) |
+| 1H sword + Targe (pre-review gear and supports; now 35.6k / 52.3k) | 0 | 20.3k | 2,565 | 60.3k | 43% | yes (Targe) |
 | **2H sword + Targe (Giant's Blood)** | +8 | **23.1k (+13.9%)** | 2,286 | 53.9k (−10.7%) | 43% | yes (Targe) |
 | 2H sword alone | 0 | 21.4k (+5.4%) | 2,387 | 24.4k (−60%) | 0% | **no** |
 | 2H + 2H (Giant's Blood) | +8 | `[Unknown]` (PoB can't equip it) | lower | much lower | 0% | **no** (2H + 2H grants no Parry `[PoB data]`) |
@@ -1351,7 +1386,7 @@ at trial 2 if that holds) → **Honourbound** → **Oathsworn** (or Righteous Ba
 | Charged Slash spin projectiles **can** hit the same target repeatedly, or the gem-20 spin is ≥ ~150% per projectile | Stay. Charged Slash is the clear **and** single-target skill |
 | Spin projectiles can't overlap on one target, **and** bosses feel slow by Act 3 | Keep Charged Slash for clear; move single target to **Earthrend + Galvanising Blades + Seething Metal** (the "lightning Buried Blade" setup several guide sites propose) |
 | Global % phys **doesn't** apply to converted lightning | Path for lightning / elemental attack nodes only, no phys |
-| You die too often in maps and have a 1H sword + Targe (PoB, Lv 85: Perforate 30.3k vs 33.3k, with 52.3k vs 28.0k EHP) | Switch to **Phase 2, bleed sword and board with Perforate** (see Two-phase plan) via Hooded One reshaping |
+| You die too often in maps and have a 1H sword + Targe (PoB, Lv 85: Perforate 35.6k vs 39.2k, with 52.3k vs 27.9k EHP) | Switch to **Phase 2, bleed sword and board with Perforate** (see Two-phase plan) via Hooded One reshaping |
 | On day 1 another non-channelled sword skill is clearly overtuned (e.g. Earthrend → Blade Plunge) | Use it as the Phase 1 main skill instead; the stage plan stays the same |
 | Cyclone (49 mana/s, 78% `[poe2db, gem 20]`) or Worldcutter turn out to be the only things that work | Not for this guide (channelled). Note: Mobalytics reports Cyclone was bugged to 2× damage and Worldcutter overtuned at the LA event; expect both to be fixed |
 
@@ -1363,7 +1398,7 @@ at trial 2 if that holds) → **Honourbound** → **Oathsworn** (or Righteous Ba
   [Perforate as the boss payoff](#perforate-as-the-boss-payoff-on-the-2h-set-and-what-we-checked-about-cyclone-2026-12-13-late)).
 - **Perforate from Lv 14** (T5, first level-5 uncut gem): p4wnyhof ran it Acts 1–6 with Bloodied Blade, Rending Dash,
   Blood Rage and Echoing Strikes (Lv 63 character). If you want bleed **now** rather than in maps, that is the proven
-  early route; it skips the Charged Slash phase entirely. This guide keeps Charged Slash for clear and uses Perforate for bosses from Act 2 (review 2026-12-14: Perforate 33.3k
+  early route; it skips the Charged Slash phase entirely. This guide keeps Charged Slash for clear and uses Perforate for bosses from Act 2 (validation 2026-12-14: Perforate 39.2k
   on the 2H at Lv 85, Charged Slash tap 15.9k, both on baseline gear).
 
 ### D3: Spirit budget
@@ -1410,7 +1445,7 @@ Statuses updated 2026-12-08 from [research/](research/). **Resolved** items stay
 **Skills and supports**
 3. **Resolved:** per-level tables for every skill in this guide are in
    [research/pob-gem-data-1.0.md](research/pob-gem-data-1.0.md) (from PoB's 1.0 gem data).
-3b. Mana sustain (175/s and 125/s vs 17.6/s regen at Lv 85 on paper). **Player report 2026-12-12:** fine in play with
+3b. Mana sustain (Charged Slash 109/s, Perforate 87-103/s vs 17.6/s regen at Lv 85 on paper). **Player report 2026-12-12:** fine in play with
     flasks; deprioritised.
 3c. **New 2026-12-12:** PoB doesn't model Intimidate's Empower, and Herald of Ash / Herald of Blood only add clear
     (0 on the boss number). **Partly resolved (PoB re-run):** War Banner is modelled when planted (config "banner
@@ -1423,7 +1458,9 @@ Statuses updated 2026-12-08 from [research/](research/). **Resolved** items stay
 5. Does global "% increased Physical Damage" apply to Charged Slash's converted lightning in 1.0? Still open.
 6. **Resolved:** the starting skill is Bloodied Blade; Sword Slash is the weapon's default attack. Starting weapon type
    (1H or 2H) is still open.
-7. Gem tier ↔ uncut gem level rule: guide sites say tier N = uncut N, nothing official. Support tiers (Stun I,
+7. Gem tier ↔ uncut gem level rule: several 1.0 guide sites say skills come in tiers 1/3/5/…/13 and an uncut skill gem of
+   level N cuts tier ≤ N (Perforate and Rending Dash T5: fine from any level-5 uncut, Act 2); nothing official, check the
+   Gemcutting window. Support tiers (Stun I,
    Elemental Penetration) still open. Stun III is renamed Relentless Stun (official).
 8. **Partly resolved:** Galvanising Blades I/II = +3% more melee weapon damage per nearby Buried Blade, max 5
    `[poe2db]`. Blade Eruption and Sharpened Blades: poe2db 404, still open.
@@ -1497,7 +1534,7 @@ Statuses updated 2026-12-08 from [research/](research/). **Resolved** items stay
 - `VERIFY-set-dup`: can one node be allocated in two weapon sets at once? Guide sites say yes `[COMMUNITY]`; PoB can't
   model it. **No longer needed for the plan** (review 2026-12-14: Set 1 and Set 3 hold different nodes). If yes, the 2H
   chain could sit in both Set 1 and Set 3 for free (option C costs 7 regular points without it: +39% Perforate at Lv 65).
-- Earliest gate: **done** (review 2026-12-14): Lv 65 with 1H + Targe on Set 1 = gate step 1 (−28% Perforate, +87% EHP);
+- Earliest gate: **done** (review 2026-12-14): Lv 65 with 1H + Targe on Set 1 = gate step 1 (−41% Perforate, +93% EHP; item set in PoB);
   the pivot itself stays at Blood of the Arena + third trial.
 - `VERIFY-1.0` uncut gem drop levels (pre-1.0 wiki: supports level 2 from area 16, 3 from 33, 4 from 45, 5 from 55):
   note the area level of the first uncut support of each level you find, and shift the Supports by stage table.

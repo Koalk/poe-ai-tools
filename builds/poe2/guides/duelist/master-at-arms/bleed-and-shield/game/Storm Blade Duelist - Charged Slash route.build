@@ -659,7 +659,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Frost Loop\nTopaz Ring}}\n<rgb(136, 136, 255)>{+14% to Cold Resistance}\n<rgb(136, 136, 255)>{+10% to Lightning Resistance}\n<rgb(136, 136, 255)>{+22 to maximum Life}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Frost Loop\nTopaz Ring}}\n<rgb(136, 136, 255)>{+14% to Cold Resistance}\n<rgb(136, 136, 255)>{+10% to Lightning Resistance}\n<rgb(136, 136, 255)>{+22 to maximum Life}\n<rgb(136, 136, 255)>{+10 to Intelligence}",
       "inventory_id": "Ring2",
       "level_interval": [
         17,
@@ -668,7 +668,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Frost Loop\nSapphire Ring}}\n<rgb(136, 136, 255)>{+19% to Cold Resistance}\n<rgb(136, 136, 255)>{+12% to Lightning Resistance}\n<rgb(136, 136, 255)>{+28 to maximum Life}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Frost Loop\nSapphire Ring}}\n<rgb(136, 136, 255)>{+19% to Cold Resistance}\n<rgb(136, 136, 255)>{+12% to Lightning Resistance}\n<rgb(136, 136, 255)>{+28 to maximum Life}\n<rgb(136, 136, 255)>{+10 to Intelligence}",
       "inventory_id": "Ring2",
       "level_interval": [
         31,
@@ -677,7 +677,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Frost Loop\nSapphire Ring}}\n<rgb(136, 136, 255)>{+21% to Cold Resistance}\n<rgb(136, 136, 255)>{+15% to Lightning Resistance}\n<rgb(136, 136, 255)>{+32 to maximum Life}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Frost Loop\nSapphire Ring}}\n<rgb(136, 136, 255)>{+21% to Cold Resistance}\n<rgb(136, 136, 255)>{+15% to Lightning Resistance}\n<rgb(136, 136, 255)>{+32 to maximum Life}\n<rgb(136, 136, 255)>{+10 to Intelligence}",
       "inventory_id": "Ring2",
       "level_interval": [
         38,
@@ -686,7 +686,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Frost Loop\nRuby Ring}}\n<rgb(136, 136, 255)>{+28% to Cold Resistance}\n<rgb(136, 136, 255)>{+19% to Lightning Resistance}\n<rgb(136, 136, 255)>{+40 to maximum Life}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Frost Loop\nRuby Ring}}\n<rgb(136, 136, 255)>{+28% to Cold Resistance}\n<rgb(136, 136, 255)>{+19% to Lightning Resistance}\n<rgb(136, 136, 255)>{+40 to maximum Life}\n<rgb(136, 136, 255)>{+10 to Intelligence}",
       "inventory_id": "Ring2",
       "level_interval": [
         46,
@@ -695,7 +695,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Frost Loop\nTopaz Ring}}\n<rgb(136, 136, 255)>{+38% to Cold Resistance}\n<rgb(136, 136, 255)>{+28% to Lightning Resistance}\n<rgb(136, 136, 255)>{+50 to maximum Life}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Frost Loop\nTopaz Ring}}\n<rgb(136, 136, 255)>{+38% to Cold Resistance}\n<rgb(136, 136, 255)>{+28% to Lightning Resistance}\n<rgb(136, 136, 255)>{+50 to maximum Life}\n<rgb(136, 136, 255)>{+10 to Intelligence}",
       "inventory_id": "Ring2",
       "level_interval": [
         54,
@@ -704,7 +704,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Frost Loop\nTopaz Ring}}\n<rgb(136, 136, 255)>{+46% to Cold Resistance}\n<rgb(136, 136, 255)>{+32% to Lightning Resistance}\n<rgb(136, 136, 255)>{+58 to maximum Life}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Frost Loop\nTopaz Ring}}\n<rgb(136, 136, 255)>{+46% to Cold Resistance}\n<rgb(136, 136, 255)>{+32% to Lightning Resistance}\n<rgb(136, 136, 255)>{+58 to maximum Life}\n<rgb(136, 136, 255)>{+10 to Intelligence}",
       "inventory_id": "Ring2",
       "level_interval": [
         66,
@@ -2110,13 +2110,6 @@
       ]
     },
     {
-      "id": "Metadata/Items/Gem/SkillGemWarBanner",
-      "level_interval": [
-        17,
-        100
-      ]
-    },
-    {
       "id": "Metadata/Items/Gems/SkillGemPerforate",
       "level_interval": [
         17,
@@ -2131,10 +2124,10 @@
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+          "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
           "level_interval": [
             17,
-            45
+            100
           ]
         },
         {
@@ -2149,13 +2142,6 @@
           "level_interval": [
             46,
             100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
-          "level_interval": [
-            46,
-            53
           ]
         },
         {
@@ -2175,17 +2161,17 @@
         {
           "id": "Metadata/Items/Gems/SupportGemCloseCombatTwo",
           "level_interval": [
-            54,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
-          "level_interval": [
             66,
             100
           ]
         }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemWarBanner",
+      "level_interval": [
+        31,
+        100
       ]
     },
     {

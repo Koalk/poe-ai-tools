@@ -36,6 +36,10 @@ Older guides used tree specs named `S1 Act1 Lv15` … `S7 Final`; loadouts repla
   leveling items: rares with 2–4 plausible mods, not perfect ones. Two gear levels (playbook §3): the loadout's
   own item set may be **target gear** (what to hunt); an unlinked copy `<loadout> (baseline gear)` without the
   luck-dependent lines is what gates, skill timing and refunds are measured on. Report both, decide on baseline.
+- **Per-loadout feasibility** (validation 2026-12-14): untick the Configuration tab's quest-reward checkboxes for acts
+  the loadout hasn't reached (otherwise PoB shows 100 Spirit and all quest res from Lv 1); check `build_issues` for
+  unmet attributes (Int supports like Concentrated Area / Magnified Area need a few Int on gear); know that PoB doesn't
+  parse Manifold Master's 20% reduced weapon requirements.
 - **Build notes** (`build_notes`): a short summary and a link to the guide file.
 
 ### Weapon sets in PoB (read mechanics.md §3 first)
