@@ -54,7 +54,11 @@ and a PoB spec for it), **Gear** (bases, key mods, uniques worth using, vendor t
 - Have **one clear skill + one single-target skill + one movement/defensive skill** from Act 1 onward.
 - The same support may be used on several skills, but never twice on one skill gem (user-confirmed 2026-12-13).
 - Plan the **supports by uncut-gem availability**: early guides should prefer the low-tier supports that the
-  gemcutting menu actually offers at that tier.
+  gemcutting menu actually offers at that tier. Use the drop-level table in mechanics.md §1 (support level 2/3/4/5
+  from area 16/33/45/55, VERIFY-1.0) and set each loadout's skill gem levels to what that area's uncut gems give.
+- **Gear in PoB loadouts is permissive**: example rares carry life, resistances, attributes and weapon physical DPS
+  only. Luck-dependent lines (+skill levels, flat elemental to attacks) are listed as upgrades with their measured
+  value, never baked into the plan's numbers.
 - Plan the **supports by socket count** (mechanics.md §1): **2 per skill gem until Act 3**. The first Lesser
   Jeweller's (guaranteed at Orok Camp, Act 3) gives the main skill its 3rd; Greater (~Lv 45+) the 4th; Perfect (maps)
   the 5th. Say which orb goes on which skill, in order.

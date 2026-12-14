@@ -13,6 +13,13 @@ Patch-note line numbers refer to `builds/poe2/patch-notes/1.0.0/patch-notes-full
 - **Uncut gems**: drops are *Uncut Skill / Support / Spirit Gems* with a level (tier). You "cut" them into any gem of
   that tier or lower that your class/page offers. This means skill *availability* during leveling is gated by
   uncut gem level and drops, not by quest rewards.
+- **Uncut gem drop levels** `[poe2wiki "Uncut Support Gem", edited Oct 2025, pre-1.0, VERIFY-1.0]`: Uncut **Support**
+  Gem level 1 from area level 4, **2 from 16, 3 from 33, 4 from 45, 5 from 55**. Uncut **Skill** Gem level by area level:
+  27 → 8, 32-33 → 9, 37 → 10, 42-45 → 11, 47 → 12, 53-55 → 13, 58 → 14, 62 → 14-15, 66 → 14-16, 70 → 15-17,
+  74 → 16-18, 78 → 17-19, 80 → 17-20, 86 → 19-20. A support's tier = the uncut support level that cuts it (supports
+  have no levels). Uncut supports are scarce in the campaign (timesaver.gg 0.5.5 article, no numbers): rank which skills
+  get them, and keep a lower-tier filler in each socket until the upgrade's drop level (e.g. Close Combat I → II at
+  area 55). Used in the Storm Blade guide's review, 2026-12-14.
 - **Support sockets**: a cut skill gem has **2 support sockets**. Jeweller's Orbs *set* the count: **Lesser → 3**
   (drop level 25; one guaranteed at Orok Camp, Act 3, per Game8, VERIFY-1.0), **Greater → 4** (drop level 45),
   **Perfect → 5**, the maximum (drop level 65) `[poe2db 2026-12-12]`. An orb only works on a gem with fewer sockets

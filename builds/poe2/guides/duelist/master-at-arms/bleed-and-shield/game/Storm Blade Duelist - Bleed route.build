@@ -20,7 +20,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nArced Blade}}\n<rgb(136, 136, 255)>{80% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 7 to 13 Physical Damage}\n<rgb(136, 136, 255)>{Adds 1 to 30 Lightning Damage}\n<rgb(136, 136, 255)>{+1 to Level of all Melee Skills}\n<rgb(136, 136, 255)>{+17 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nArced Blade}}\n<rgb(136, 136, 255)>{80% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 7 to 13 Physical Damage}\n<rgb(136, 136, 255)>{+17 to Strength}",
       "inventory_id": "Weapon1",
       "level_interval": [
         17,
@@ -29,7 +29,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nSaw Blade}}\n<rgb(136, 136, 255)>{90% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 9 to 16 Physical Damage}\n<rgb(136, 136, 255)>{Adds 1 to 40 Lightning Damage}\n<rgb(136, 136, 255)>{+1 to Level of all Melee Skills}\n<rgb(136, 136, 255)>{+20 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nSaw Blade}}\n<rgb(136, 136, 255)>{90% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 9 to 16 Physical Damage}\n<rgb(136, 136, 255)>{+20 to Strength}",
       "inventory_id": "Weapon1",
       "level_interval": [
         31,
@@ -38,7 +38,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nArming Longsword}}\n<rgb(136, 136, 255)>{100% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 12 to 21 Physical Damage}\n<rgb(136, 136, 255)>{Adds 2 to 48 Lightning Damage}\n<rgb(136, 136, 255)>{+2 to Level of all Melee Skills}\n<rgb(136, 136, 255)>{8% increased Attack Speed}\n<rgb(136, 136, 255)>{+23 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nArming Longsword}}\n<rgb(136, 136, 255)>{100% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 12 to 21 Physical Damage}\n<rgb(136, 136, 255)>{8% increased Attack Speed}\n<rgb(136, 136, 255)>{+23 to Strength}",
       "inventory_id": "Weapon1",
       "level_interval": [
         38,
@@ -47,7 +47,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nClaymore}}\n<rgb(136, 136, 255)>{110% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 14 to 25 Physical Damage}\n<rgb(136, 136, 255)>{Adds 2 to 58 Lightning Damage}\n<rgb(136, 136, 255)>{+2 to Level of all Melee Skills}\n<rgb(136, 136, 255)>{10% increased Attack Speed}\n<rgb(136, 136, 255)>{+26 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nClaymore}}\n<rgb(136, 136, 255)>{110% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 14 to 25 Physical Damage}\n<rgb(136, 136, 255)>{10% increased Attack Speed}\n<rgb(136, 136, 255)>{+26 to Strength}",
       "inventory_id": "Weapon1",
       "level_interval": [
         46,
@@ -56,7 +56,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nDread Longsword}}\n<rgb(136, 136, 255)>{130% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 18 to 32 Physical Damage}\n<rgb(136, 136, 255)>{Adds 3 to 80 Lightning Damage}\n<rgb(136, 136, 255)>{+3 to Level of all Melee Skills}\n<rgb(136, 136, 255)>{12% increased Attack Speed}\n<rgb(136, 136, 255)>{+29 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nDread Longsword}}\n<rgb(136, 136, 255)>{130% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 18 to 32 Physical Damage}\n<rgb(136, 136, 255)>{12% increased Attack Speed}\n<rgb(136, 136, 255)>{+29 to Strength}",
       "inventory_id": "Weapon1",
       "level_interval": [
         54,
@@ -65,7 +65,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nGreatsword}}\n<rgb(136, 136, 255)>{140% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 20 to 36 Physical Damage}\n<rgb(136, 136, 255)>{Adds 3 to 100 Lightning Damage}\n<rgb(136, 136, 255)>{+4 to Level of all Melee Skills}\n<rgb(136, 136, 255)>{15% increased Attack Speed}\n<rgb(136, 136, 255)>{+32 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Edge\nGreatsword}}\n<rgb(136, 136, 255)>{140% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 20 to 36 Physical Damage}\n<rgb(136, 136, 255)>{15% increased Attack Speed}\n<rgb(136, 136, 255)>{+32 to Strength}",
       "inventory_id": "Weapon1",
       "level_interval": [
         66,
@@ -74,7 +74,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Gore Edge\nMachete}}\n<rgb(136, 136, 255)>{+2 to Level of all Melee Skills}\n<rgb(136, 136, 255)>{140% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 16 to 30 Physical Damage}\n<rgb(136, 136, 255)>{12% increased Attack Speed}\n<rgb(136, 136, 255)>{+20 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Gore Edge\nMachete}}\n<rgb(136, 136, 255)>{140% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 16 to 30 Physical Damage}\n<rgb(136, 136, 255)>{12% increased Attack Speed}\n<rgb(136, 136, 255)>{+20 to Strength}",
       "inventory_id": "Weapon1",
       "level_interval": [
         72,
@@ -83,7 +83,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Gore Edge\nMachete}}\n<rgb(136, 136, 255)>{+3 to Level of all Melee Skills}\n<rgb(136, 136, 255)>{170% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 20 to 38 Physical Damage}\n<rgb(136, 136, 255)>{15% increased Attack Speed}\n<rgb(136, 136, 255)>{+25 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Gore Edge\nMachete}}\n<rgb(136, 136, 255)>{170% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 20 to 38 Physical Damage}\n<rgb(136, 136, 255)>{15% increased Attack Speed}\n<rgb(136, 136, 255)>{+25 to Strength}",
       "inventory_id": "Weapon1",
       "level_interval": [
         76,
@@ -362,7 +362,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Spark Grip\nLayered Gauntlets}}\n<rgb(136, 136, 255)>{+36 to maximum Life}\n<rgb(136, 136, 255)>{Adds 1 to 18 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+8% to Cold Resistance}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Spark Grip\nLayered Gauntlets}}\n<rgb(136, 136, 255)>{+36 to maximum Life}\n<rgb(136, 136, 255)>{+8% to Cold Resistance}",
       "inventory_id": "Gloves1",
       "level_interval": [
         17,
@@ -371,7 +371,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Spark Grip\nDoubled Gauntlets}}\n<rgb(136, 136, 255)>{+44 to maximum Life}\n<rgb(136, 136, 255)>{Adds 1 to 22 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+11% to Cold Resistance}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Spark Grip\nDoubled Gauntlets}}\n<rgb(136, 136, 255)>{+44 to maximum Life}\n<rgb(136, 136, 255)>{+11% to Cold Resistance}",
       "inventory_id": "Gloves1",
       "level_interval": [
         31,
@@ -380,7 +380,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Spark Grip\nPlate Gauntlets}}\n<rgb(136, 136, 255)>{+52 to maximum Life}\n<rgb(136, 136, 255)>{Adds 1 to 26 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+12% to Cold Resistance}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Spark Grip\nPlate Gauntlets}}\n<rgb(136, 136, 255)>{+52 to maximum Life}\n<rgb(136, 136, 255)>{+12% to Cold Resistance}",
       "inventory_id": "Gloves1",
       "level_interval": [
         38,
@@ -389,7 +389,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Spark Grip\nCaptain Gauntlets}}\n<rgb(136, 136, 255)>{+64 to maximum Life}\n<rgb(136, 136, 255)>{Adds 1 to 30 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+16% to Cold Resistance}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Spark Grip\nCaptain Gauntlets}}\n<rgb(136, 136, 255)>{+64 to maximum Life}\n<rgb(136, 136, 255)>{+16% to Cold Resistance}",
       "inventory_id": "Gloves1",
       "level_interval": [
         46,
@@ -398,7 +398,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Spark Grip\nOrnate Gauntlets}}\n<rgb(136, 136, 255)>{+80 to maximum Life}\n<rgb(136, 136, 255)>{Adds 1 to 34 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+22% to Cold Resistance}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Spark Grip\nOrnate Gauntlets}}\n<rgb(136, 136, 255)>{+80 to maximum Life}\n<rgb(136, 136, 255)>{+22% to Cold Resistance}",
       "inventory_id": "Gloves1",
       "level_interval": [
         54,
@@ -407,7 +407,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Spark Grip\nOrnate Gauntlets}}\n<rgb(136, 136, 255)>{+92 to maximum Life}\n<rgb(136, 136, 255)>{Adds 1 to 38 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+26% to Cold Resistance}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Spark Grip\nOrnate Gauntlets}}\n<rgb(136, 136, 255)>{+92 to maximum Life}\n<rgb(136, 136, 255)>{+26% to Cold Resistance}",
       "inventory_id": "Gloves1",
       "level_interval": [
         66,
@@ -416,7 +416,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Doom Grip\nBlacksteel Gauntlets}}\n<rgb(136, 136, 255)>{+95 to maximum Life}\n<rgb(136, 136, 255)>{Adds 2 to 38 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{10% increased Attack Speed}\n<rgb(136, 136, 255)>{+32% to Cold Resistance}\n<rgb(136, 136, 255)>{+20 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Doom Grip\nBlacksteel Gauntlets}}\n<rgb(136, 136, 255)>{+95 to maximum Life}\n<rgb(136, 136, 255)>{10% increased Attack Speed}\n<rgb(136, 136, 255)>{+32% to Cold Resistance}\n<rgb(136, 136, 255)>{+20 to Strength}",
       "inventory_id": "Gloves1",
       "level_interval": [
         76,
@@ -578,7 +578,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Bolt Charm\nAmber Amulet}}\n<rgb(136, 136, 255)>{+80 to maximum Life}\n<rgb(136, 136, 255)>{+2 to Level of all Melee Skills}\n<rgb(136, 136, 255)>{+35% to Fire Resistance}\n<rgb(136, 136, 255)>{+20 to Dexterity}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Bolt Charm\nAmber Amulet}}\n<rgb(136, 136, 255)>{+80 to maximum Life}\n<rgb(136, 136, 255)>{+35% to Fire Resistance}\n<rgb(136, 136, 255)>{+20 to Dexterity}",
       "inventory_id": "Amulet1",
       "level_interval": [
         76,
@@ -605,7 +605,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Ember Loop\nRuby Ring}}\n<rgb(136, 136, 255)>{+18% to Fire Resistance}\n<rgb(136, 136, 255)>{Adds 1 to 16 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+10 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Ember Loop\nRuby Ring}}\n<rgb(136, 136, 255)>{+18% to Fire Resistance}\n<rgb(136, 136, 255)>{+10 to Strength}",
       "inventory_id": "Ring1",
       "level_interval": [
         17,
@@ -614,7 +614,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Ember Loop\nRuby Ring}}\n<rgb(136, 136, 255)>{+22% to Fire Resistance}\n<rgb(136, 136, 255)>{Adds 1 to 20 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+12 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Ember Loop\nRuby Ring}}\n<rgb(136, 136, 255)>{+22% to Fire Resistance}\n<rgb(136, 136, 255)>{+12 to Strength}",
       "inventory_id": "Ring1",
       "level_interval": [
         31,
@@ -623,7 +623,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Ember Loop\nTopaz Ring}}\n<rgb(136, 136, 255)>{+26% to Fire Resistance}\n<rgb(136, 136, 255)>{Adds 1 to 24 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+14 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Ember Loop\nTopaz Ring}}\n<rgb(136, 136, 255)>{+26% to Fire Resistance}\n<rgb(136, 136, 255)>{+14 to Strength}",
       "inventory_id": "Ring1",
       "level_interval": [
         38,
@@ -632,7 +632,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Ember Loop\nPrismatic Ring}}\n<rgb(136, 136, 255)>{+32% to Fire Resistance}\n<rgb(136, 136, 255)>{Adds 1 to 28 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+16 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Ember Loop\nPrismatic Ring}}\n<rgb(136, 136, 255)>{+32% to Fire Resistance}\n<rgb(136, 136, 255)>{+16 to Strength}",
       "inventory_id": "Ring1",
       "level_interval": [
         46,
@@ -641,7 +641,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Ember Loop\nPrismatic Ring}}\n<rgb(136, 136, 255)>{+46% to Fire Resistance}\n<rgb(136, 136, 255)>{Adds 1 to 32 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+18 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Ember Loop\nPrismatic Ring}}\n<rgb(136, 136, 255)>{+46% to Fire Resistance}\n<rgb(136, 136, 255)>{+18 to Strength}",
       "inventory_id": "Ring1",
       "level_interval": [
         54,
@@ -650,7 +650,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Ember Loop\nPrismatic Ring}}\n<rgb(136, 136, 255)>{+52% to Fire Resistance}\n<rgb(136, 136, 255)>{Adds 1 to 36 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+20 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Ember Loop\nPrismatic Ring}}\n<rgb(136, 136, 255)>{+52% to Fire Resistance}\n<rgb(136, 136, 255)>{+20 to Strength}",
       "inventory_id": "Ring1",
       "level_interval": [
         66,
@@ -659,7 +659,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Loop\nRuby Ring}}\n<rgb(136, 136, 255)>{Adds 1 to 45 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+38% to Cold Resistance}\n<rgb(136, 136, 255)>{+30% to Lightning Resistance}\n<rgb(136, 136, 255)>{+25 to Dexterity}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Storm Loop\nRuby Ring}}\n<rgb(136, 136, 255)>{+38% to Cold Resistance}\n<rgb(136, 136, 255)>{+30% to Lightning Resistance}\n<rgb(136, 136, 255)>{+25 to Dexterity}",
       "inventory_id": "Ring1",
       "level_interval": [
         76,
@@ -740,7 +740,7 @@
       "slot_x": 0
     },
     {
-      "additional_text": "<rgb(255, 255, 119)>{<b>{Spark Coil\nTopaz Ring}}\n<rgb(136, 136, 255)>{Adds 1 to 42 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+38% to Fire Resistance}\n<rgb(136, 136, 255)>{+20% to Chaos Resistance}\n<rgb(136, 136, 255)>{+25 to Strength}",
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Spark Coil\nTopaz Ring}}\n<rgb(136, 136, 255)>{+38% to Fire Resistance}\n<rgb(136, 136, 255)>{+20% to Chaos Resistance}\n<rgb(136, 136, 255)>{+25 to Strength}",
       "inventory_id": "Ring2",
       "level_interval": [
         76,
@@ -885,7 +885,7 @@
       "id": "elemental_attacks10",
       "level_interval": [
         17,
-        45
+        71
       ],
       "weapon_set": 3
     },
@@ -901,7 +901,7 @@
       "id": "two_handed17",
       "level_interval": [
         17,
-        71
+        45
       ],
       "weapon_set": 1
     },
@@ -909,7 +909,7 @@
       "id": "cooldowns20",
       "level_interval": [
         17,
-        71
+        75
       ],
       "weapon_set": 2
     },
@@ -925,7 +925,7 @@
       "id": "cooldowns2",
       "level_interval": [
         17,
-        71
+        75
       ],
       "weapon_set": 2
     },
@@ -941,7 +941,7 @@
       "id": "two_handed7",
       "level_interval": [
         17,
-        71
+        45
       ],
       "weapon_set": 1
     },
@@ -994,7 +994,7 @@
       "id": "two_handed18",
       "level_interval": [
         17,
-        71
+        45
       ],
       "weapon_set": 1
     },
@@ -1025,7 +1025,7 @@
       "id": "two_handed6",
       "level_interval": [
         17,
-        71
+        45
       ],
       "weapon_set": 1
     },
@@ -1077,7 +1077,7 @@
       "id": "two_handed5_",
       "level_interval": [
         17,
-        71
+        45
       ],
       "weapon_set": 1
     },
@@ -1092,7 +1092,7 @@
       "id": "elemental_attacks5",
       "level_interval": [
         17,
-        45
+        71
       ],
       "weapon_set": 3
     },
@@ -1100,7 +1100,7 @@
       "id": "two_handed20",
       "level_interval": [
         17,
-        71
+        45
       ],
       "weapon_set": 1
     },
@@ -1108,7 +1108,7 @@
       "id": "lightning27",
       "level_interval": [
         17,
-        45
+        65
       ],
       "weapon_set": 3
     },
@@ -1116,7 +1116,7 @@
       "id": "elemental_attacks7",
       "level_interval": [
         17,
-        45
+        71
       ],
       "weapon_set": 3
     },
@@ -1124,7 +1124,7 @@
       "id": "cooldowns1",
       "level_interval": [
         17,
-        71
+        100
       ],
       "weapon_set": 2
     },
@@ -1132,7 +1132,7 @@
       "id": "elemental_attacks1",
       "level_interval": [
         17,
-        45
+        71
       ],
       "weapon_set": 3
     },
@@ -1148,7 +1148,7 @@
       "id": "elemental_attacks4",
       "level_interval": [
         17,
-        45
+        71
       ],
       "weapon_set": 3
     },
@@ -1309,14 +1309,6 @@
       ]
     },
     {
-      "id": "elemental_attacks10",
-      "level_interval": [
-        46,
-        71
-      ],
-      "weapon_set": 1
-    },
-    {
       "additional_text": "Choose <b>{Strength}",
       "id": "strength38",
       "level_interval": [
@@ -1325,10 +1317,44 @@
       ]
     },
     {
+      "id": "two_handed17",
+      "level_interval": [
+        46,
+        71
+      ],
+      "weapon_set": 3
+    },
+    {
       "id": "lightning35",
       "level_interval": [
         46,
         65
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "two_handed7",
+      "level_interval": [
+        46,
+        71
+      ],
+      "weapon_set": 3
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "attributes45",
+      "level_interval": [
+        46,
+        53
+      ],
+      "weapon_set": 1
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "dexterity68",
+      "level_interval": [
+        46,
+        100
       ],
       "weapon_set": 1
     },
@@ -1341,12 +1367,36 @@
       "weapon_set": 2
     },
     {
+      "id": "two_handed18",
+      "level_interval": [
+        46,
+        71
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "bleed38",
+      "level_interval": [
+        46,
+        100
+      ],
+      "weapon_set": 1
+    },
+    {
       "id": "duelist84",
       "level_interval": [
         46,
         100
       ],
       "weapon_set": 2
+    },
+    {
+      "id": "bleed36",
+      "level_interval": [
+        46,
+        100
+      ],
+      "weapon_set": 1
     },
     {
       "id": "AscendancyDuelist1StyleSelection1",
@@ -1361,23 +1411,55 @@
         46,
         53
       ],
-      "weapon_set": 1
+      "weapon_set": 3
+    },
+    {
+      "id": "two_handed6",
+      "level_interval": [
+        46,
+        71
+      ],
+      "weapon_set": 3
     },
     {
       "id": "deflect20",
       "level_interval": [
         46,
-        71
+        100
       ],
       "weapon_set": 2
+    },
+    {
+      "id": "bleed5",
+      "level_interval": [
+        46,
+        100
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "bleed7",
+      "level_interval": [
+        46,
+        100
+      ],
+      "weapon_set": 1
     },
     {
       "id": "deflect22",
       "level_interval": [
         46,
-        71
+        100
       ],
       "weapon_set": 2
+    },
+    {
+      "id": "bleed19_",
+      "level_interval": [
+        46,
+        100
+      ],
+      "weapon_set": 1
     },
     {
       "id": "armour_and_evasion4",
@@ -1387,10 +1469,18 @@
       ]
     },
     {
+      "id": "bleed9",
+      "level_interval": [
+        46,
+        100
+      ],
+      "weapon_set": 1
+    },
+    {
       "id": "deflect17",
       "level_interval": [
         46,
-        71
+        100
       ],
       "weapon_set": 2
     },
@@ -1398,7 +1488,7 @@
       "id": "deflect21",
       "level_interval": [
         46,
-        71
+        100
       ],
       "weapon_set": 2
     },
@@ -1415,6 +1505,22 @@
         46,
         71
       ],
+      "weapon_set": 3
+    },
+    {
+      "id": "two_handed5_",
+      "level_interval": [
+        46,
+        71
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "bleed12",
+      "level_interval": [
+        46,
+        100
+      ],
       "weapon_set": 1
     },
     {
@@ -1426,12 +1532,12 @@
       "weapon_set": 2
     },
     {
-      "id": "elemental_attacks5",
+      "id": "two_handed20",
       "level_interval": [
         46,
         71
       ],
-      "weapon_set": 1
+      "weapon_set": 3
     },
     {
       "id": "armour_and_evasion13",
@@ -1441,18 +1547,44 @@
       ]
     },
     {
-      "id": "lightning27",
+      "id": "bleed8_",
       "level_interval": [
         46,
-        65
+        100
       ],
       "weapon_set": 1
     },
     {
-      "id": "elemental_attacks7",
+      "additional_text": "Choose <b>{Strength}",
+      "id": "attributes42",
       "level_interval": [
         46,
-        71
+        53
+      ],
+      "weapon_set": 1
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "dexterity73",
+      "level_interval": [
+        46,
+        53
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "bleed25",
+      "level_interval": [
+        46,
+        100
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "bleed34",
+      "level_interval": [
+        46,
+        100
       ],
       "weapon_set": 1
     },
@@ -1465,18 +1597,10 @@
       "weapon_set": 2
     },
     {
-      "id": "elemental_attacks1",
+      "id": "bleed10",
       "level_interval": [
         46,
-        71
-      ],
-      "weapon_set": 1
-    },
-    {
-      "id": "elemental_attacks4",
-      "level_interval": [
-        46,
-        71
+        100
       ],
       "weapon_set": 1
     },
@@ -1587,6 +1711,14 @@
         54,
         100
       ]
+    },
+    {
+      "id": "bleed30",
+      "level_interval": [
+        54,
+        65
+      ],
+      "weapon_set": 1
     },
     {
       "id": "armour_and_evasion25",
@@ -1747,96 +1879,7 @@
       ]
     },
     {
-      "id": "cooldowns20",
-      "level_interval": [
-        72,
-        100
-      ]
-    },
-    {
-      "id": "block6",
-      "level_interval": [
-        72,
-        100
-      ]
-    },
-    {
       "id": "AscendancyDuelist1Style3Choice3Notable3",
-      "level_interval": [
-        72,
-        100
-      ]
-    },
-    {
-      "id": "cooldowns2",
-      "level_interval": [
-        72,
-        100
-      ]
-    },
-    {
-      "id": "block10",
-      "level_interval": [
-        72,
-        100
-      ]
-    },
-    {
-      "id": "bleed7",
-      "level_interval": [
-        72,
-        100
-      ],
-      "weapon_set": 1
-    },
-    {
-      "id": "armour_and_evasion56_",
-      "level_interval": [
-        72,
-        100
-      ]
-    },
-    {
-      "id": "bleed9",
-      "level_interval": [
-        72,
-        100
-      ],
-      "weapon_set": 1
-    },
-    {
-      "id": "bleed2",
-      "level_interval": [
-        72,
-        100
-      ],
-      "weapon_set": 1
-    },
-    {
-      "id": "bleed12",
-      "level_interval": [
-        72,
-        100
-      ],
-      "weapon_set": 1
-    },
-    {
-      "id": "block11",
-      "level_interval": [
-        72,
-        100
-      ]
-    },
-    {
-      "id": "bleed8_",
-      "level_interval": [
-        72,
-        100
-      ],
-      "weapon_set": 1
-    },
-    {
-      "id": "block16",
       "level_interval": [
         72,
         100
@@ -1850,12 +1893,49 @@
       ]
     },
     {
+      "id": "deflect19",
+      "level_interval": [
+        76,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
       "id": "one_handed22",
       "level_interval": [
         76,
         100
       ],
       "weapon_set": 1
+    },
+    {
+      "id": "deflect18",
+      "level_interval": [
+        76,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "cooldowns20",
+      "level_interval": [
+        76,
+        100
+      ]
+    },
+    {
+      "id": "block6",
+      "level_interval": [
+        76,
+        100
+      ]
+    },
+    {
+      "id": "cooldowns2",
+      "level_interval": [
+        76,
+        100
+      ]
     },
     {
       "id": "one_handed21",
@@ -1866,68 +1946,14 @@
       "weapon_set": 1
     },
     {
-      "additional_text": "Choose <b>{Strength}",
-      "id": "attributes19",
+      "id": "block10",
       "level_interval": [
         76,
         100
       ]
     },
     {
-      "id": "block22",
-      "level_interval": [
-        76,
-        100
-      ]
-    },
-    {
-      "id": "deflect20",
-      "level_interval": [
-        76,
-        100
-      ],
-      "weapon_set": 2
-    },
-    {
-      "id": "deflect22",
-      "level_interval": [
-        76,
-        100
-      ],
-      "weapon_set": 2
-    },
-    {
-      "id": "block21",
-      "level_interval": [
-        76,
-        100
-      ]
-    },
-    {
-      "additional_text": "Choose <b>{Strength}",
-      "id": "attributes20-",
-      "level_interval": [
-        76,
-        100
-      ]
-    },
-    {
-      "id": "block18",
-      "level_interval": [
-        76,
-        100
-      ]
-    },
-    {
-      "id": "deflect17",
-      "level_interval": [
-        76,
-        100
-      ],
-      "weapon_set": 2
-    },
-    {
-      "id": "deflect21",
+      "id": "duelist81",
       "level_interval": [
         76,
         100
@@ -1943,7 +1969,22 @@
       "weapon_set": 1
     },
     {
-      "id": "armour_and_evasion6",
+      "id": "duelist73",
+      "level_interval": [
+        76,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "block11",
+      "level_interval": [
+        76,
+        100
+      ]
+    },
+    {
+      "id": "block16",
       "level_interval": [
         76,
         100
@@ -1963,6 +2004,14 @@
         100
       ],
       "weapon_set": 1
+    },
+    {
+      "id": "duelist72",
+      "level_interval": [
+        76,
+        100
+      ],
+      "weapon_set": 2
     }
   ],
   "skills": [
@@ -2009,23 +2058,9 @@
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemCloseCombat",
-          "level_interval": [
-            46,
-            65
-          ]
-        },
-        {
           "id": "Metadata/Items/Gems/SupportGemCloseCombatTwo",
           "level_interval": [
-            66,
-            71
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemElementalPenetration",
-          "level_interval": [
-            66,
+            54,
             71
           ]
         }
@@ -2051,7 +2086,7 @@
         {
           "id": "Metadata/Items/Gems/SupportGemDefensiveStance",
           "level_interval": [
-            31,
+            38,
             100
           ]
         },
@@ -2176,10 +2211,10 @@
       ],
       "support_skills": [
         {
-          "id": "Metadata/Items/Gems/SupportGemOpenWound",
+          "id": "Metadata/Items/Gems/SupportGemFireInfusion",
           "level_interval": [
             17,
-            65
+            53
           ]
         },
         {
@@ -2190,17 +2225,10 @@
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemDeepCuts",
+          "id": "Metadata/Items/Gems/SupportGemCloseCombat",
           "level_interval": [
-            31,
-            65
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
-          "level_interval": [
-            46,
-            65
+            38,
+            53
           ]
         },
         {
@@ -2211,31 +2239,38 @@
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemDeepCutsTwo",
+          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
           "level_interval": [
-            66,
+            46,
+            53
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityThree",
+          "level_interval": [
+            54,
             100
           ]
         },
         {
           "id": "Metadata/Items/Gem/SupportGemHeft",
           "level_interval": [
-            66,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemOpenWoundTwo",
-          "level_interval": [
-            66,
+            54,
             100
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemCloseCombatTwo",
           "level_interval": [
+            54,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+          "level_interval": [
             66,
-            71
+            100
           ]
         }
       ]
