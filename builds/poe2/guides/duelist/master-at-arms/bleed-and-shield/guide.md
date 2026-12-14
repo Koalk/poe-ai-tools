@@ -3,6 +3,18 @@
 > **Update log (newest first).** This is the only change history. The public page ([site/index.html](site/index.html))
 > is a one-page sheet of the *current* plan with a single "Updated <date>" line: when the build changes, rewrite the
 > affected parts of the page (no log there) and re-embed `pob-leveling.txt`. Keep guide, page and PoB code in step.
+> - **2026-12-14 (night):** phases and sets re-planned and applied. Loadouts 03-05: Set 3 = same 2H sword + 6-node
+>   elemental branch, Charged Slash pinned to it (+12% / +12% / +11%, 0 points). Loadouts 10-11: three-set Phase 2 (Set 1
+>   damage with Perforate's own nodes, Set 2 = Phase 1's support set unchanged with Grandstanding, Full Counter, then
+>   Reverberating Parry, Set 3 optional); Intimidate added back; Perforate 10.1k / 20.3k and EHP 46.0k / 60.3k unchanged.
+>   The pivot refunds no regular node. New section [The gate and the two phases](#the-gate-and-the-two-phases-2026-12-14).
+>   PoB code and both planner files re-exported (the planner carries Set 3 nodes).
+> - **2026-12-14 (evening):** rule clarified by you: the **pivot is not a weapon set**. Phase 1 (lightning Charged
+>   Slash) runs to a gate; Phase 2 (phys/bleed) shares ~70-80% of the tree. Weapon sets are planned per phase, so a
+>   Set 3 Charged Slash clear set is **Phase 1 only** and all three sets get re-planned for Phase 2 (clear / support /
+>   single target). Findings, not yet applied: [research/set3-and-gladiators-prowess.md](research/set3-and-gladiators-prowess.md)
+>   (Set 3 clear set +21-22% in 03-05 for 1 point; Gladiator's Prowess isn't the boss damage skill but stays open as
+>   the Phase 2 support-set opener).
 > - **2026-12-14 (cleanup):** public page rewritten as a one-pager (skill bar, combos, scaling, gems by stage, route,
 >   gear, ascendancy, pivot, code, tests); launch-day board, update log and dropped-skill content removed from it.
 > - **2026-12-14 (later):** per-set Weapon Masteries decided by inference (PoB models none of their lines): Set 1
@@ -157,12 +169,22 @@ I had left the second set out of PoB and put every node in the shared tree. Fixe
   the Act 3 stops, 16 after Act 4, 22 after Act 6, 24 total (+6 from Manifold Master). The split below stays inside the
   campaign-only numbers.
 
-| Loadout | Set 1 only (2H) | Set 2 only (1H + Buckler) | Points |
-|---|---|---|---|
-| 03-05 | Overwhelm and its 5 Two Handed Damage nodes (6) | Combatant and its 2 Block and Parry Debuff Magnitude nodes (3), Grandstanding and its 2 Warcry Duration nodes (3) | 6 / 6, cost 6 |
-| 06 | Overwhelm path (6), Colossal Weapon, the elemental branch (Flash Storm, Forces of Nature and 6 more, 8) = 15 | the 6 above + Reverberating Parry chain (3 Parry nodes + notable) + Full Counter chain (2) + 2 Warcry Area = 14 | 15 / 14 |
-| 07 | same, 14 (the extra Elemental Attack Damage is not allocated yet) | same 14 | 14 / 14 |
-| 08-09 | Overwhelm path, Colossal Weapon, Forces of Nature branch = 12 | same minus the 2 Warcry Area = 12 | 12 / 12 |
+| Loadout | Set 1 only (2H: boss kit) | Set 2 only (1H + Buckler: support) | Set 3 only (2H: Charged Slash clear) | Points |
+|---|---|---|---|---|
+| 03-05 | Overwhelm and its 5 Two Handed Damage nodes (6) | Combatant and its 2 Block and Parry Debuff Magnitude nodes (3), Grandstanding and its 2 Warcry Duration nodes (3) | **Forces of Nature, Lightning Penetration, 4 Elemental Attack Damage (6)**; Charged Slash pinned here | 6 / 6 / 6, cost 6 |
+| 06 | Overwhelm path (6), Colossal Weapon, the elemental branch (Flash Storm, Forces of Nature and 6 more, 8) = 15 | the 6 above + Reverberating Parry chain (3 Parry nodes + notable) + Full Counter chain (2) + 2 Warcry Area = 14 | – (Charged Slash back on Set 1) | 15 / 14 |
+| 07 | same, 14 (the extra Elemental Attack Damage is not allocated yet) | same 14 | – | 14 / 14 |
+| 08-09 | Overwhelm path, Colossal Weapon, Forces of Nature branch = 12 | same minus the 2 Warcry Area = 12 | – | 12 / 12 |
+| **10 pivot** (1H + Targe) | **Perfectly Placed Knife** and its 4 path nodes (5) | **same 1H sword + Buckler**: Grandstanding chain (3), Full Counter chain (2) = 5; Combatant and one Block and Parry node become shared | – | 5 / 5 |
+| **11** | + Coated Arms and its 3 One Handed Damage nodes = 9 | + **Reverberating Parry** chain (4) = 9 | – | 9 / 9 |
+
+**Set 3 in the campaign (2026-12-14, `[PoB-dev]`):** Charged Slash clears from Set 3, which holds the elemental
+branch for free (6 nodes, the size of the other sets). Charged Slash **+12% at Lv 30 (1,028 → 1,154), +12% at Lv 37
+(1,680 → 1,881), +11% at Lv 45 (2,352 → 2,601)**, no extra points; Perforate and Bloodied Blade on Set 1 are
+unchanged. Flash Storm (the 7th node) would add another +9% for 1 point; it comes in Set 1 at loadout 06. From 06
+Set 1 holds the branch and the 2H chain together, so Charged Slash moves back to Set 1 and Set 3 is spare (respec the
+6 Set 3 points into Set 1). Keeping Charged Slash on Set 3 from 06 on needs the same node in two sets
+(`VERIFY-set-dup`, see [research](research/set3-and-gladiators-prowess.md)).
 
 Set 2 ends up with about **+66% Parried Debuff Magnitude** (Combatant 15, three +5-6% nodes, two +10%, Reverberating
 15), **+55% Parried Debuff Duration** (Combatant 15, one +10%, Full Counter 30) and **+20% Intimidate effect**, for no
@@ -181,10 +203,15 @@ extra points. The nodes I moved to Set 1 were useless in Set 2 anyway (2H damage
 - **Masteries (revised 2026-12-14, inference; PoB models none of these lines):** Set 1 **Conviction** (Lucky physical
   hits, Final Strikes twice, Blood Loss leech on kill: the boss kit is Perforate, Bloodied Blade and bleed), Set 2
   **Determination** (Parried lasts +1 s, Intimidate on kill, Vampiric Strikes: it sits on the set that casts Parry),
-  Set 3 **Ruin** (Strike splash for Charged Slash clear, Glory on kill, one more Empowered attack) once the third set
-  is used for clear. Before Set 3 is worth using, Ruin stays on Set 1 for the campaign trash and Conviction waits
-  for the boss phase. Unverified: that a mastery is active only while its own set is; test in game (P7).
-- At the pivot (loadouts 10-11) the 2H nodes are refunded; Phase 2 is 1H + Targe in every set, so the split goes away.
+  Set 3 **Ruin** (Strike splash for Charged Slash clear, Glory on kill, one more Empowered attack), all three picked
+  at the first trial (Manifold Master). Charged Slash is a Strike `[PoB data]`, so Ruin's splash works on it. In 06-09
+  Charged Slash is back on Set 1 and loses the splash unless `VERIFY-set-dup` lets it stay on Set 3. Phase 2 keeps
+  the same three picks (Set 3 = optional clear copy with Ruin). Unverified: that a mastery is active only while its own
+  set is, and whether a pick can be changed later; test in game (P7).
+- At the pivot (loadouts 10-11) the 2H nodes and the elemental branch are refunded and **every set is re-planned for
+  Phase 2**: Set 1 = damage (Perforate's own nodes), Set 2 = the **same support set as Phase 1** (weapons, Parry and
+  Intimidate, Parry/warcry notables), Set 3 = optional clear copy. No set stays for a Phase 1 skill. See
+  [The gate and the two phases](#the-gate-and-the-two-phases-2026-12-14).
 
 ### Perforate as the boss payoff on the 2H set, and what we checked about Cyclone (2026-12-13, late)
 
@@ -276,9 +303,9 @@ Also: re-check **vendor gems and Jeweller's Orbs** each refresh (the first Lesse
 
 | Set | Items | Pinned skills | Mastery |
 |---|---|---|---|
-| 1 | 2H sword | Charged Slash, Bloodied Blade, Perforate, Rending Dash | Conviction (Ruin until the boss phase) |
-| 2 | 1H sword (Sanctuary Sword, then Mortuary Sword: **+1 s Parried** implicit) + **Buckler** (Phase 2: Targe) | **Parry** and **Intimidate** (both pinned to Set 2 only, 2026-12-14) | Determination (+1 s Parried) |
-| 3 | spare (same 2H sword) | nothing yet; later the lightning Charged Slash clear set | Ruin (Pinpoint as spare) |
+| 1 | 2H sword | Bloodied Blade, Perforate, Rending Dash; Charged Slash from loadout 06 | Conviction |
+| 2 | 1H sword (Sanctuary Sword, then Mortuary Sword: **+1 s Parried** implicit) + **Buckler** (kept in Phase 2) | **Parry** and **Intimidate** (both pinned to Set 2 only, 2026-12-14) | Determination (+1 s Parried) |
+| 3 | the same 2H sword (lock it in Sets 1 and 3) | **Charged Slash in loadouts 03-05** (lightning clear set); spare from 06; ends at the pivot | Ruin (Pinpoint as spare) |
 
 Parry is gated by the buckler, so the 2H sword alone gets none. Earthrend and Seething Metal are **out of the plan**.
 
@@ -410,10 +437,11 @@ Patch-note line numbers refer to `builds/poe2/patch-notes/1.0.0/patch-notes-full
   stage. SSF: also fine (nothing trade-dependent).
 - **Leveling difficulty:** easy–medium. Easy from Act 1 (plain Charged Slash is fine); the two-button stance combo
   takes ~10 minutes to get used to.
-- **Weapon sets:** Phase 1 uses **two real sets** (updated 2026-12-14): **Set 1 = 2H sword** (Charged Slash, Bloodied
-  Blade, Perforate), **Set 2 = 1H sword + Buckler** (Parry and Intimidate), and the weapon set points are split between
-  them (see [Weapon set points](#weapon-set-points-set-1-vs-set-2)). The third set (Manifold Master) is spare. Endgame
-  bleed = 1H sword + Targe (or 2H + Targe via Giant's Blood) in every set. See [Weapon sets](#weapon-sets-endgame).
+- **Weapon sets (per phase, 2026-12-14):** Phase 1: **Set 1 = 2H sword** (boss kit: Bloodied Blade, Perforate),
+  **Set 2 = 1H sword + Buckler** (Parry, Intimidate), **Set 3 = the same 2H** with the elemental branch for Charged
+  Slash clear in loadouts 03-05 (from 06 Charged Slash is back on Set 1). Phase 2: Set 1 = 1H sword + Targe (every
+  damage skill), Set 2 = the **same support set**, Set 3 optional. See
+  [The gate and the two phases](#the-gate-and-the-two-phases-2026-12-14) and [Weapon sets](#weapon-sets-endgame).
 
 ## Viability verdict
 
@@ -589,15 +617,15 @@ from a rule of thumb. Gear in loadouts 01–08 is **example** level-appropriate 
 |---|---|---|---|---|---|---|
 | **01 Act 1 to Lv 12** | 15 | Armed to the Teeth → Saqawal's Talon → Saqawal's Hide → Guts and Glory | – | – | 143 (was 120) / 433 / 1.1k | 30/35/35 |
 | **02 Act 1 end Lv 16** | 19 | Heavy Weaponry | – | – | 314 (was 311; 260 with Innervate off) / 597 / 1.7k | 36/38/38 |
-| **03 Act 2 end Lv 30** | 38 | Prolonged Assault, **Overwhelm** (8-point path, Set 1), Combatant and Grandstanding (Set 2), Careful Consideration | – | Manifold Master + **Ruin** | 1.03k (was 1.26k with the elemental branch) / 974 / 2.9k | 46/45/45 |
-| **04 Act 3 first half Lv 37** | 45 | Brinerot Ferocity, Mutewind Agility | – | – | 1.68k (was 2.05k with the branch) / 1,157 / 4.4k | 44/57/52 |
-| **05 Act 3 end Lv 45** | 57 | Redblade Discipline, Path of the Renegade, Tolerant Equipment, Insulated Treads, Strong Chin, Untouchable | **Prolonged Assault** | – | 2.35k (was 2.84k with the branch) / 1,362 / 9.4k | 64/63/63 |
+| **03 Act 2 end Lv 30** | 38 | Prolonged Assault, **Overwhelm** (8-point path, Set 1), Combatant and Grandstanding (Set 2), **Forces of Nature branch (6, Set 3: Charged Slash)**, Careful Consideration | – | Manifold Master (Set 1 Conviction, Set 2 Determination, Set 3 **Ruin**) | **1.15k** from Set 3 (1.03k from Set 1) / 974 / 2.9k | 46/45/45 |
+| **04 Act 3 first half Lv 37** | 45 | Brinerot Ferocity, Mutewind Agility | – | – | **1.88k** from Set 3 (1.68k from Set 1) / 1,157 / 4.4k | 44/57/52 |
+| **05 Act 3 end Lv 45** | 57 | Redblade Discipline, Path of the Renegade, Tolerant Equipment, Insulated Treads, Strong Chin, Untouchable | **Prolonged Assault** | – | **2.60k** from Set 3 (2.35k from Set 1) / 1,362 / 9.4k | 64/63/63 |
 | **06 Act 4 end Lv 53** | 69 | Backup Plan, Colossal Weapon and **the elemental branch** (Flash Storm, Forces of Nature and their 5 path nodes, 7 points) (Set 1), Reverberating Parry and Full Counter (Set 2) | – | Formative Years → **Pit Fighter** | 6.83k / 1,611 / 12.2k | 68/73/68 |
 | **07 Acts 5-6 end Lv 65** | 89 | Afterimage, Defiance, Knight of Tarcus, Knight of Izaro, Knight of Chitus | – | – | 9.33k / 1,976 / 20.3k | 75/75/75 |
 | **08 Early maps Lv 75** | 99 | Leather Bound Gauntlets, General's Bindings, Crushing Judgement | **Flash Storm** | Traditions → **Karui** | 18.4k (was 18.9k; 15.5k off) / 2,440 / 21.8k | 75/75/75 |
 | **09 Phase 1 endgame Lv 85** | 109 | Impenetrable Shell, Effortless Grace, Prolonged Assault (back) | – | Defensive Styles → **Bait and Switch** | **30.8k** (was 31.7k; 26.0k off) / 2,597 / **27.9k** | 75/75/75 |
-| **10 Pivot to bleed Lv 75** (from 08) | 99 | Perfectly Placed Knife, Swift Blocking, Combatant | **Colossal Weapon, Overwhelm, Forces of Nature** | **Karui → Vaal**, **Ruin → Conviction** | 10.1k (4.8k hit + 5.4k bleed) / 2,321 / 46.0k | 75/75/75 |
-| **11 Phase 2 endgame Lv 85** | 109 | Coated Arms, Shield Expertise | – | Defensive Styles → **Abundance** | **20.3k** (10.2k hit + 10.1k bleed) / 2,565 / **60.3k** | 75/75/75 |
+| **10 Pivot to bleed Lv 75** (from 08) | 99 | Perfectly Placed Knife (Set 1), Swift Blocking, Block; Set 2 keeps Grandstanding + Full Counter; **no regular node refunded** | **Set 1's 2H chain and elemental branch, Reverberating Parry (Set 2, back at 11)** | **Karui → Vaal** | 10.1k (4.8k hit + 5.4k bleed) / 2,321 / 46.0k | 75/75/75 |
+| **11 Phase 2 endgame Lv 85** | 109 | Coated Arms (Set 1), Shield Expertise, Reverberating Parry (Set 2) | – | Defensive Styles → **Abundance** | **20.3k** (10.2k hit + 10.1k bleed) / 2,565 / **60.3k** | 75/75/75 |
 
 DPS is the main skill: Charged Slash tap in 01–09 (Standard Boss, enemy Shocked, War Banner **not** planted),
 Perforate Blood Waves (hit + bleed) in 10–11. Chaos res is 0% to
@@ -750,15 +778,14 @@ Gem on first kill** (L1644). If you lose too much Honour, skip it and do the Tri
 **Ascendancy points 1–2: small node 2 → Manifold Master.** Every Master at Arms node costs 1 point (tree graph in
 the [transcription](../../../../patch-notes/1.0.0/new-ascendancies.md#duelist--master-at-arms)). Manifold Master works
 immediately:
-- **A third weapon set (confirmed 2026-12-12)** and a free Weapon Mastery **per set**. Put the same 2H sword in all
-  three sets and pick (superseded 2026-12-14, see the Masteries bullet in the weapon sets section: Set 1 Conviction,
-  Set 2 Determination, Set 3 Ruin; Pinpoint is the spare). Older text: Set 1 Ruin for Charged
-  Slash, Bloodied Blade and Intimidate, Set 2 Pinpoint, Set 3 Determination. Creators read each mastery as active only while
-  its set is active, so pin each skill to its set in the skill's info panel. Keep Bloodied Blade and Charged Slash on
-  the **same** set until you've checked that a set swap keeps Ready Stance (see Open questions). Simplest start: pin
-  everything to Set 1.
+- **A third weapon set (confirmed 2026-12-12)** and a free Weapon Mastery **per set**: Set 1 **Conviction** (2H sword:
+  Bloodied Blade, Perforate), Set 2 **Determination** (1H sword + Buckler: Parry, Intimidate), Set 3 **Ruin** (lock the
+  same 2H sword into Set 3; pin **Charged Slash** there for clear). Pin each skill to its set in the skill's info panel.
+  The Readied Spin (hold Bloodied Blade on Set 1 → Charged Slash on Set 3) crosses sets: if the swap ends the stance
+  (Q19), also pin Bloodied Blade to Set 3.
 - 20% reduced attribute requirements on martial weapons (PoB doesn't apply this; check requirements in game).
-- 6 passive points become weapon set points. In the campaign, allocate them the same in every set.
+- 6 passive points become weapon set points. Spend Set 3's on the elemental branch (Forces of Nature, Lightning
+  Penetration, 4 Elemental Attack Damage): free up to the size of Set 1/Set 2, +12% Charged Slash `[PoB-dev]`.
 Skip **Lessons in War** (its three skills need Lv 64 and it costs 5 points for a full row).
 **Safety check before the Act 2 boss:** life **800+** `[Estimate]` · fire/lightning res 30%+ `[Estimate]` · a
 movement-speed boot.
@@ -932,7 +959,7 @@ Perforate, 8% attack speed is +3.9%. Fire/cold/lightning res are capped on the r
 ### Ascendancy order (Master at Arms, 1 point per node)
 | Trial | Points | Nodes | Pick |
 |---|---|---|---|
-| 1 (Act 2, or Trial of Chaos in Act 3) | 1–2 | small 2 → **Manifold Master** (+1 passive point) | Third weapon set + one free mastery per set (0 points `[PoB-dev]`). Revised 2026-12-14 (inference): Set 1 Conviction, Set 2 Determination, Set 3 Ruin (Pinpoint spare). Ruin stays on Set 1 until the boss phase (see Weapon sets) |
+| 1 (Act 2, or Trial of Chaos in Act 3) | 1–2 | small 2 → **Manifold Master** (+1 passive point) | Third weapon set + one free mastery per set (0 points `[PoB-dev]`). Revised 2026-12-14 (inference): Set 1 Conviction, Set 2 Determination, Set 3 Ruin (Pinpoint spare), picked here and kept in both phases (see Weapon sets) |
 | 2 (Act 4, `VERIFY-1.0`) | 3–4 | small 1 → **Formative Years** | **Pit Fighter** → Blood of the Arena (active from Lv 64) |
 | 3 (maps) | 5–6 | small 3 → **Traditions of Combat** | Karui (Phase 1, worth ~210 life `[PoB-dev]`) or Vaal (Phase 2) |
 | 4 (maps) | 7–8 | small 4 → **Defensive Styles** | **Bait and Switch** (Phase 1) or **Abundance** (Phase 2) |
@@ -984,7 +1011,8 @@ Each passive, gem, support and gear hint carries the level range of the loadouts
 into that folder.
 Limits: within one loadout the planner can't show the order of nodes (01 covers Lv 1–12 in one go: take Armed to the
 Teeth first). **Quest points are weapon set points in 1.0**: from 2026-12-14 the files carry the Set 1 / Set 2 node split
-(30 weapon-set nodes in the Charged Slash route). They still don't pin skills to sets or pick per-set masteries: do that
+(30 weapon-set nodes in the Charged Slash route); re-exported 2026-12-14 (night) with the **Set 3** nodes of loadouts
+03-05 (the planner stores `weapon_set: 3`) and the Phase 2 Set 1/Set 2 split. They still don't pin skills to sets or pick per-set masteries: do that
 by hand (Weapon sets section). The gear hints are the PoB example rares, not items to hunt for.
 
 ## Upgrade path (cheap → expensive)
@@ -1034,6 +1062,43 @@ known way.
 The player's preference (2026-12-08): bleed and sword and board are the fantasy, but the campaign should go fast on
 whatever raw-damage skill is strongest at launch. So the build has two phases with a planned switch.
 
+### The gate and the two phases (2026-12-14)
+
+A pivot is a switch to another build at a gate, not a weapon set (definition:
+`knowledge/poe2/leveling-playbook.md` §1b). Each phase has its own set plan.
+
+| | Phase 1 (to the gate) | Phase 2 (after the gate) |
+|---|---|---|
+| Damage | lightning (Charged Slash) for clear, phys/bleed (Perforate) for bosses | phys/bleed for both |
+| Set 1 | 2H sword: boss kit (Bloodied Blade → Perforate), Conviction | 1H sword + Targe: Perforate, Bloodied Blade, Haemorrhage, Engage, Rending Dash, Conviction |
+| Set 2 | 1H sword + Buckler: Parry, Intimidate, Determination | **identical** (same items, skills, notables, mastery) |
+| Set 3 | same 2H: Charged Slash clear in 03-05 (Ruin), spare from 06 | optional Ruin clear copy of Set 1 (needs `VERIFY-set-dup`) |
+| Tree | 92 of 10's 104 node entries are the same as 08's | |
+
+**What the switch costs (08 → 10, `[PoB-dev]`):** **no regular passive refunded**; 7 regular nodes added (Swift
+Blocking, 3 Block, Armour applies to Elemental, and Combatant + one Block and Parry node moving from Set 2 to shared);
+weapon set points: Set 1's 12 (2H chain, elemental branch) become the 5-node Perfectly Placed Knife chain, Set 2 drops
+Reverberating Parry (4) and one Block and Parry node until loadout 11 brings Reverberating Parry back. Gear: a 1H sword
+and a Targe for Set 1; Set 2's sword and Buckler stay. Gems: Perforate already has its Phase 2 supports (Deep Cuts II,
+Heft, Open Wound II, Heavy Swing) from loadout 08; Engage and Haemorrhage are new.
+
+**The gate: switch when all of these hold.**
+1. **Blood of the Arena is up**: Pit Fighter from the second trial; the skill is active from Lv 64.
+2. **A Targe with life and resistances** and a 1H sword with flat physical damage, while keeping 75% resistances
+   (loadout 10 stays at 75/75/75 with them).
+3. **Enough points for the 7 new regular nodes**: loadout 10 has the same 99 points as 08 (Lv 75).
+4. **You are dying, not killing too slowly.** At Lv 75 the switch takes EHP from **21.8k to 46.0k**, but the boss
+   payoff drops from Perforate on the 2H (22.6k) to Perforate on 1H + Targe (**10.1k**). At Lv 85 it is 60.3k EHP and
+   20.3k Perforate, against Phase 1's 27.9k EHP and 29.5k Perforate / 30.8k Charged Slash.
+
+**Can the gate move earlier?** Conditions 1-3 can all be met at about **Lv 65** (end of Act 6): no regular node has to
+go, and shrinking the weapon sets from 14 nodes (loadout 07) to 5 frees 9 points, enough for the 7 new regular nodes
+(cost = shared + the largest set). That is `[Estimate]`: only the Lv 75 pivot is
+built in PoB. Earlier than Lv 64 the bleed engine (Blood of the Arena) is missing, so don't. The cheaper damage-side
+option is **Giant's Blood** (2H + Targe, 23.1k at Lv 85, 53.9k EHP, +8 points, tripled attribute requirements: a
+Regalia Longsword works with Manifold Master alone), which keeps Phase 1's 2H sword and its nodes; it is the late
+Phase 2 upgrade below, and 34% of Master at Arms on poe.ninja run it now `[LADDER, 2026-12-14]`.
+
 **Phase 1, campaign (S0–S5): two-handed sword, highest base damage.** This is the guide above. Charged Slash is the
 default because it's Tier 1 and needs nothing. On day 1, check whether another **non-channelled** sword skill is clearly
 overtuned and swap the main skill if so. Candidates: Earthrend → Blade Plunge loop (MMOEXP budget idea), plain Bloodied
@@ -1080,7 +1145,7 @@ loadout 11 with Shock off.
 
 **Set 1 numbers (loadout 11):** EHP 60.3k (**more than double** Phase 1's 27.9k), 43% block, 47% Deflect, 2,565 life.
 **Set 2 (2H payoff) is not proven.** On a Balanced Longsword (first run), Haemorrhage's Final Strike went up ~13%, and EHP drops by ~59% while you hold it. Its real value is the rupture (200%/400% of the
-hit as fast bleed `[poe2db]`), which PoB doesn't model. Until a launch test shows the rupture beating Perforate, **play Phase 2 as sword and board with Perforate in every set** (2026-12-12: three sets, one mastery each; see [Weapon sets](#weapon-sets-endgame)). Treat a separate 2H set as an experiment; Giant's Blood is the better way to get a 2H.
+hit as fast bleed `[poe2db]`), which PoB doesn't model. Until a launch test shows the rupture beating Perforate, **play Phase 2 as sword and board with Perforate on Set 1** (re-planned 2026-12-14: Set 1 damage, Set 2 support, Set 3 optional; see [Weapon sets](#weapon-sets-endgame)). Treat a separate 2H set as an experiment; Giant's Blood is the better way to get a 2H.
 
 **Engage** needs the Parried debuff, which Parry applies. Parry comes **from the Targe** (it isn't a gem in PoB). The
 Runeforged Soaring Targe's implicit "Maintain Ready Stance when you Parry" isn't read by PoB.
@@ -1093,14 +1158,14 @@ its own **weapon** (or the same one), its own **free mastery**, and its own copy
 quest + 6 from Manifold Master). Skills pinned to a set swap to it when used. Creators read each mastery as active only
 while its set is active.
 
-**Recommendation: three sets, same weapons in all three, one mastery each.** It costs no gear and no currency, and
-every skill group gets the mastery and weapon set points that suit it.
+**Recommendation (re-planned 2026-12-14): sets per phase.** Set 2 (support) is the same in both phases; Set 1 and
+Set 3 change at the gate. It costs no extra gear beyond the Phase 2 Targe and 1H sword.
 
-| Set | Phase 1 (Charged Slash, 2H sword in all three) | Phase 2 (bleed, 1H sword + Targe in all three, or 2H + Targe with Giant's Blood) | Weapon set points |
+| Set | Phase 1 (Charged Slash; 2H sword in Sets 1 and 3, 1H + Buckler in Set 2) | Phase 2 (bleed, after the gate; re-planned 2026-12-14) | Weapon set points |
 |---|---|---|---|
-| **1** | **Conviction** (2026-12-14): Perforate, Bloodied Blade (Lucky physical hits, Final Strikes twice); Ruin only while Charged Slash clears from this set | **Conviction**: Perforate, Haemorrhage (Lucky physical hits, Final Strikes twice) | Damage for that set's skills |
-| **2** | **Determination**: Parry, Intimidate (Parried +1 s, Intimidate on kill); Ruin if testing shows the warcry's extra Empower beats +1 s | **Determination** or Ruin: Parry/Engage, Intimidate | Speed, area |
-| **3** | **Ruin**: Charged Slash lightning clear set (splash, Glory on kill); Pinpoint as spare | **Pinpoint** or Determination: Rending Dash | Defence, life |
+| **1** | **Conviction**: boss kit, Perforate, Bloodied Blade (Lucky physical hits, Final Strikes twice); Charged Slash too from 06 | **Damage set, 1H sword + Targe, Conviction**: Perforate, Bloodied Blade, Haemorrhage, Engage, Rending Dash; clear and boss with different combos | Phase 1: 2H chain (+ branch from 06). Phase 2: Perfectly Placed Knife chain, then Coated Arms chain |
+| **2** | **Determination**: Parry, Intimidate (Parried +1 s, Intimidate on kill) | **Unchanged support set**: same 1H sword + Buckler (or lock the Targe here too: 60.3k EHP while parrying instead of 39.7k), Parry, Intimidate, Determination | Parried magnitude/duration, Intimidate: Grandstanding, Full Counter, Reverberating Parry in both phases |
+| **3** | **Ruin**: Charged Slash lightning clear set in 03-05; spare from 06 | **Optional clear copy** of Set 1 with **Ruin** (Strike splash for packs); needs `VERIFY-set-dup` to copy Set 1's nodes, otherwise leave it empty | Phase 1 03-05: elemental branch (6). Phase 2: a copy of Set 1 |
 
 Rules for it:
 - Keystones and jewel sockets stay in the shared tree (mechanics.md §3.2).
@@ -1159,19 +1224,12 @@ and an Ezomyte Tower Shield at 171 Str / 118 Dex. Tripled and reduced by Manifol
 use rises with level (8% of Charged Slash Lv 65+, 12% of Perforate Lv 65+, 19% of all Master at Arms Lv 80+). At the
 very top it carries 2H maces + shield, not swords. Whether a Tower Shield gives Parry is open (he has Parry socketed).
 
-**Boss loop (Phase 2, three sets):** Set 2 Intimidate and Parry (Shattering Parry breaks armour) → Bloodied Blade into
-Blood Stance → Set 1 Perforate (Conviction: final strike twice) → Set 3 Rending Dash to cash in Blood Loss → repeat.
+**Boss loop (Phase 2):** Set 2 Intimidate and Parry (Shattering Parry breaks armour) → Set 1 Bloodied Blade into
+Blood Stance → Perforate (Conviction: final strike twice) → Rending Dash to cash in Blood Loss → repeat. Stance entry
+and payoff sit in the same set, so it doesn't depend on Q19.
 
-**Switch when all of these are true** (expected: early maps, Lv ~65–72):
-1. **Deaths, not kill speed, are the problem.** With the 2026-12-12 supports Charged Slash is 30.8k vs Perforate's
-   20.3k (23.1k with Giant's Blood) at Lv 85, and the bleed build has more than double the EHP (60.3k vs 27.9k). The
-   pivot is for **safety and the fantasy** and costs about a third of the damage. Re-check in game: does Blood Waves
-   fire as often as PoB assumes?
-2. You can afford a 1H sword with flat physical damage and a targe with life and resistances, without losing 75% res.
-   (A big 2H comes later, with Giant's Blood.)
-3. Uncut gems are ready: Haemorrhage and Engage at a decent level (use the Hooded One's reshaping, L887, on the gems you
-   drop).
-4. Your resistances and life hold up with the new gear (the shield adds block, but you lose the 2H's damage mods).
+**When to switch:** see [The gate and the two phases](#the-gate-and-the-two-phases-2026-12-14) (Blood of the Arena up,
+Targe + 1H sword with res held, points for 7 regular nodes, and deaths rather than kill speed as the problem).
 
 Until then, Phase 1's Charged Slash keeps clearing maps. If the bleed numbers disappoint on launch day, Phase 1 simply
 becomes the endgame build.
@@ -1349,3 +1407,14 @@ Statuses updated 2026-12-08 from [research/](research/). **Resolved** items stay
   of this plan.
 - P5. How do you get Blood Stance without Parry (2H only): is a Rending Dash kill's Frenzy Charge enough for Bloodied Blade,
   and does Sand Scour on a Primed enemy reliably give Sand Stance? Both are datamine only.
+
+**Phases and sets (2026-12-14)**
+- `VERIFY-set-dup`: can one node be allocated in two weapon sets at once (select set 3, allocate Overwhelm while
+  Set 1 has it)? Guide sites say yes `[COMMUNITY]`; PoB can't model it. If yes, Charged Slash can stay on Set 3 in
+  06-09 (with a copy of the 2H chain), Set 1 gets Staggering Wounds + Non Lethal (+7% Perforate, Lv 85), and Phase 2's
+  Set 3 can be a real clear copy of Set 1.
+- Earliest gate: build a Lv 65 pivot loadout in PoB (from 07) to confirm the `[Estimate]` in
+  [The gate and the two phases](#the-gate-and-the-two-phases-2026-12-14).
+- Gladiator's Prowess as the Phase 2 support-set opener (dual swords instead of sword + Buckler): only if Q19 shows a
+  stance survives a set swap and Perforate in Blood + Sand Stance fires both payoffs. See
+  [research](research/set3-and-gladiators-prowess.md).

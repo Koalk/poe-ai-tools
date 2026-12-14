@@ -35,6 +35,11 @@ The repo does two things:
 | `theorycraft.md`, `research/` | Patch verdicts and sourced research notes (trust-tagged). |
 | `site/index.html` + `site/img/` | Source of the public one-page artifact (if the build has one). |
 
+**Pivot vs weapon sets (user rule, 2026-12-14):** a *pivot* is a planned switch to a different build at a named gate
+(level, ascendancy points, currency, gear). It keeps ~70-80% of the tree and may change the damage type, skills and
+combos. *Weapon sets* are planned per phase: Phase 1 sets end at the gate, and after it every set is re-planned for
+the Phase 2 damage type (clear / support / single target). Definition: `knowledge/poe2/leveling-playbook.md` §1b, §3b.
+
 When the build changes: update `guide.md` (log entry + body), re-export the PoB code and planner files, then
 rewrite the affected parts of the page and re-embed the code.
 

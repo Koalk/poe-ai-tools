@@ -16,6 +16,21 @@ Design the leveling path **backwards and forwards**:
 3. **Find the transition point**: the level or act where the endgame skill becomes better than the leveling skill.
    **[1.0]** The Hooded One's gem reshaping (gold → uncut gem of the same level) makes transitions cheap. Use it.
 
+## 1b. Pivots: phases and gates (defined by the user, 2026-12-14)
+
+A **pivot** is a planned switch from one build to another, and the guide treats them as **two phases**:
+- **Phase 1 (before the gate)** prioritises one damage type, one main skill and its combos: whatever gets you to the
+  gate fastest and safest (e.g. lightning Charged Slash through the campaign).
+- **The gate** is the condition that makes Phase 2 work. Examples: a level (enough tree points), ascendancy points, an
+  amount of currency, or gear stats. Name the gate and how to tell you've reached it.
+- **Phase 2 (after the gate)** can be a **complete departure**: another damage type (elemental → physical/bleed),
+  other skills, other combos, other supports. It should **share about 70-80% of the tree** (and some gear if
+  possible), so the respec stays affordable. Plan the Phase 1 tree with that in mind.
+- In PoB the pivot is its own loadout (§5); the in-game planner gets one file per route.
+
+**A pivot is not a weapon set.** Weapon sets are a tool *inside* each phase (§3b). At the pivot, every set is
+re-planned for the Phase 2 build. Don't keep a set for a Phase 1 skill after the gate.
+
 ## 2. Stage model (use these stages in every guide)
 
 | Stage | Range | Must define |
@@ -70,6 +85,17 @@ you use two sets (mechanics.md §3):
   set.
 - **Leveling weapons**: tell the player to keep the second weapon type upgraded too (vendor checks), or to put the same
   weapon in both sets if Set 2 is only a passive variant.
+
+**Plan the sets per phase (user rule, 2026-12-14).** Each phase (§1b) gets its own set plan, and every set serves
+*that* phase's damage type:
+- **Before the pivot**, a set may exist only for the Phase 1 skill (e.g. a lightning-specced set for the clear skill).
+  It ends at the gate.
+- **After the pivot**, every set (three with Manifold Master) is **re-planned to min-max the Phase 2 damage type for
+  both clear and bosses**. Typical splits: **one set for clear, one for support** (Parry, warcries, debuffs, setup),
+  **one for single target**; or all sets in constant use, with different combos for clear and for bosses. A set kept
+  for a Phase 1 skill after the gate is a planning error.
+- When judging a skill or weapon for Phase 2, ask "which Phase 2 set role does it fill, and does it beat what fills
+  that role now?", not "does it replace the pivot?".
 
 ## 4. Gear & crafting while leveling
 

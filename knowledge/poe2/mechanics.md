@@ -146,6 +146,9 @@ identically, so they act as normal points. A second set is only worth the comple
 | Same weapon, two trees | same weapon (right-click "both sets") | same weapon | e.g. Set 1 offence nodes for mapping, Set 2 defence nodes; or per-skill damage nodes |
 | Leveling | main weapon | the off-type weapon you found, or a Spirit sceptre | early campaign: usually both sets identical, then split |
 
+Set roles belong to a **build phase**. A build that pivots (leveling-playbook.md §1b) re-plans every set at the gate
+for the new damage type (e.g. clear / support / single target). A set used only for a Phase 1 skill ends at the pivot.
+
 ### 3.5 Other tree notes
 
 - **[1.0]** Jewel sockets moved off the travel paths: 63 total, behind notables. A free respec is granted at launch.

@@ -42,7 +42,7 @@ To find out:
    cost of swapping before every boss.
 4. Skills pinned to different sets and Ready/Blood/Sand Stance: do stances survive a set swap? (Open question P-stance in
    the guide; Parried-debuff snapshotting after a swap is open question P6.)
-5. Each set gets its own free Weapon Mastery. Which masteries for Set 1 (Ruin), Set 2 (Determination), Set 3?
+5. Each set gets its own free Weapon Mastery. Current inferred picks (2026-12-14, PoB models none of the lines): Set 1 Conviction, Set 2 Determination, Set 3 Ruin, Pinpoint spare. Do they still hold if Set 3 is a lightning clear set or Gladiator's Prowess is used? Is a mastery active only while its own set is (open question P7)?
 
 ## Idea 2: Gladiator's Prowess (dual-wield swords) for the final build
 

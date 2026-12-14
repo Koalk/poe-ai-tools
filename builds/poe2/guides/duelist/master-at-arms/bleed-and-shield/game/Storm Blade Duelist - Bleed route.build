@@ -141,7 +141,7 @@
       "inventory_id": "Weapon2",
       "level_interval": [
         66,
-        71
+        100
       ],
       "slot_x": 0
     },
@@ -177,7 +177,7 @@
       "inventory_id": "Offhand2",
       "level_interval": [
         66,
-        71
+        100
       ],
       "slot_x": 0
     },
@@ -882,10 +882,18 @@
       ]
     },
     {
+      "id": "elemental_attacks10",
+      "level_interval": [
+        17,
+        45
+      ],
+      "weapon_set": 3
+    },
+    {
       "id": "duelist71",
       "level_interval": [
         17,
-        71
+        100
       ],
       "weapon_set": 2
     },
@@ -925,7 +933,7 @@
       "id": "duelist53",
       "level_interval": [
         17,
-        71
+        100
       ],
       "weapon_set": 2
     },
@@ -1054,7 +1062,7 @@
       "id": "duelist70_",
       "level_interval": [
         17,
-        71
+        100
       ],
       "weapon_set": 2
     },
@@ -1081,12 +1089,36 @@
       ]
     },
     {
+      "id": "elemental_attacks5",
+      "level_interval": [
+        17,
+        45
+      ],
+      "weapon_set": 3
+    },
+    {
       "id": "two_handed20",
       "level_interval": [
         17,
         71
       ],
       "weapon_set": 1
+    },
+    {
+      "id": "lightning27",
+      "level_interval": [
+        17,
+        45
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "elemental_attacks7",
+      "level_interval": [
+        17,
+        45
+      ],
+      "weapon_set": 3
     },
     {
       "id": "cooldowns1",
@@ -1097,12 +1129,28 @@
       "weapon_set": 2
     },
     {
+      "id": "elemental_attacks1",
+      "level_interval": [
+        17,
+        45
+      ],
+      "weapon_set": 3
+    },
+    {
       "additional_text": "Choose <b>{Strength}",
       "id": "strength37",
       "level_interval": [
         17,
         100
       ]
+    },
+    {
+      "id": "elemental_attacks4",
+      "level_interval": [
+        17,
+        45
+      ],
+      "weapon_set": 3
     },
     {
       "id": "armour_and_evasion41",
@@ -1288,7 +1336,7 @@
       "id": "duelist50",
       "level_interval": [
         46,
-        71
+        100
       ],
       "weapon_set": 2
     },
@@ -1296,7 +1344,7 @@
       "id": "duelist84",
       "level_interval": [
         46,
-        71
+        100
       ],
       "weapon_set": 2
     },
@@ -1738,7 +1786,8 @@
       "level_interval": [
         72,
         100
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "id": "armour_and_evasion56_",
@@ -1752,21 +1801,24 @@
       "level_interval": [
         72,
         100
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "id": "bleed2",
       "level_interval": [
         72,
         100
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "id": "bleed12",
       "level_interval": [
         72,
         100
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "id": "block11",
@@ -1780,7 +1832,8 @@
       "level_interval": [
         72,
         100
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "id": "block16",
@@ -1801,14 +1854,16 @@
       "level_interval": [
         76,
         100
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "id": "one_handed21",
       "level_interval": [
         76,
         100
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "additional_text": "Choose <b>{Strength}",
@@ -1824,6 +1879,22 @@
         76,
         100
       ]
+    },
+    {
+      "id": "deflect20",
+      "level_interval": [
+        76,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "deflect22",
+      "level_interval": [
+        76,
+        100
+      ],
+      "weapon_set": 2
     },
     {
       "id": "block21",
@@ -1848,11 +1919,28 @@
       ]
     },
     {
+      "id": "deflect17",
+      "level_interval": [
+        76,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "deflect21",
+      "level_interval": [
+        76,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
       "id": "one_handed26",
       "level_interval": [
         76,
         100
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "id": "armour_and_evasion6",
@@ -1873,7 +1961,8 @@
       "level_interval": [
         76,
         100
-      ]
+      ],
+      "weapon_set": 1
     }
   ],
   "skills": [
@@ -2030,21 +2119,21 @@
       "id": "Metadata/Items/Gems/SkillGemIntimidate",
       "level_interval": [
         17,
-        71
+        100
       ],
       "support_skills": [
         {
           "id": "Metadata/Items/Gem/SupportGemTireless",
           "level_interval": [
             17,
-            71
+            100
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
           "level_interval": [
             17,
-            71
+            100
           ]
         }
       ]

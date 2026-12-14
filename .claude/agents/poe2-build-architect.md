@@ -53,6 +53,11 @@ ascendancy trials, early maps) is concrete, safe and efficient. A late-game snap
   nodes (not keystones or jewel sockets). **Many builds are fine with a single set** (same weapon in both sets, same
   nodes), and it's the default during the campaign; a second set is usually a maps/endgame min-max step. Only use two sets when it clearly gains something, and say why. Each stage states the plan: "single set", or
   what Set 1 and Set 2 hold, which skills use which set, the weapon set nodes per set, and the Spirit on each set.
+- **A pivot is not a weapon set** (playbook §1b). A pivot is a planned switch to another build at a named **gate**
+  (level/points, ascendancy points, currency, gear stats). It shares ~70-80% of the tree and can change the damage type,
+  skills and combos. Weapon sets are planned **per phase**: a Phase 1 set (e.g. a lightning clear set) ends at the
+  gate, and every set is re-planned to min-max Phase 2 for clear and bosses (clear / support / single target, or all
+  sets with different combos). Judge Phase 2 candidates by the set role they fill, never by "does it replace the pivot".
 - **Weapon set points cost shared nodes + the larger set.** The smaller set's nodes are free up to the larger set's
   size; never let Set 2 outgrow Set 1. Say which nodes are Set 1 only, Set 2 only, or shared; never write "same nodes
   in both sets" when the sets hold different weapons.

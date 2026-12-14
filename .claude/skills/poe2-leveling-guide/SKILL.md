@@ -36,6 +36,9 @@ plus the in-game Build Planner export if PoB supports the patch.
    - Decide the **weapon set plan** per stage (playbook §3b, mechanics §3): default to "single set" in the campaign
      (S0–S5), and add a second set as a maps/endgame min-max step unless the core build needs it earlier. Otherwise give what each set holds, which skills are pinned to which set, where the weapon set
      passive points go, and the Spirit on each set.
+   - If the build **pivots** (playbook §1b: Phase 1 → gate → Phase 2, ~70-80% shared tree, possibly a new damage type
+     and new skills), name the gate, and plan the weapon sets **separately for each phase**. At the pivot every set is
+     re-planned for Phase 2 (e.g. clear / support / single target). No set survives only to serve a Phase 1 skill.
    - Pick each permanent campaign choice (Venom Crypts, Halls of the Dead, etc.) with a reason.
 5. **Build it in PoB** (follow the `poe2-pob-workflow` skill): one **loadout** per milestone in a single build (tree +
    item set + skill set + config with the same title, e.g. `03 Act 2 end Lv 30`), the pivot as its own loadout,

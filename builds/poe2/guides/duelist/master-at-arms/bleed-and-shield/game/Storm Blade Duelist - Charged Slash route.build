@@ -855,6 +855,14 @@
       ]
     },
     {
+      "id": "elemental_attacks10",
+      "level_interval": [
+        17,
+        45
+      ],
+      "weapon_set": 3
+    },
+    {
       "id": "duelist71",
       "level_interval": [
         17,
@@ -1054,12 +1062,36 @@
       ]
     },
     {
+      "id": "elemental_attacks5",
+      "level_interval": [
+        17,
+        45
+      ],
+      "weapon_set": 3
+    },
+    {
       "id": "two_handed20",
       "level_interval": [
         17,
         100
       ],
       "weapon_set": 1
+    },
+    {
+      "id": "lightning27",
+      "level_interval": [
+        17,
+        45
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "elemental_attacks7",
+      "level_interval": [
+        17,
+        45
+      ],
+      "weapon_set": 3
     },
     {
       "id": "cooldowns1",
@@ -1070,12 +1102,28 @@
       "weapon_set": 2
     },
     {
+      "id": "elemental_attacks1",
+      "level_interval": [
+        17,
+        45
+      ],
+      "weapon_set": 3
+    },
+    {
       "additional_text": "Choose <b>{Strength}",
       "id": "strength37",
       "level_interval": [
         17,
         100
       ]
+    },
+    {
+      "id": "elemental_attacks4",
+      "level_interval": [
+        17,
+        45
+      ],
+      "weapon_set": 3
     },
     {
       "id": "armour_and_evasion41",
