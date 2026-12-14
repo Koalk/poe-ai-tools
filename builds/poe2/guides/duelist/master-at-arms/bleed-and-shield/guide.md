@@ -1,7 +1,10 @@
 # Storm Blade Duelist: Charged Slash campaign → bleed sword and board, PoE2 1.0.0 league starter
 
-> **Update log (newest first).** Every change to the build also goes into the dated log at the top of the public page
-> ([site/index.html](site/index.html)) and the PoB code on it. Keep the three in step.
+> **Update log (newest first).** This is the only change history. The public page ([site/index.html](site/index.html))
+> is a one-page sheet of the *current* plan with a single "Updated <date>" line: when the build changes, rewrite the
+> affected parts of the page (no log there) and re-embed `pob-leveling.txt`. Keep guide, page and PoB code in step.
+> - **2026-12-14 (cleanup):** public page rewritten as a one-pager (skill bar, combos, scaling, gems by stage, route,
+>   gear, ascendancy, pivot, code, tests); launch-day board, update log and dropped-skill content removed from it.
 > - **2026-12-14 (later):** per-set Weapon Masteries decided by inference (PoB models none of their lines): Set 1
 >   Conviction, Set 2 Determination, Set 3 Ruin, Pinpoint spare. PoB still holds only the one Ruin node it can allocate.
 > - **2026-12-14:** second weapon set modelled (1H sword + Buckler, Parry and Intimidate on Set 2); weapon set points

@@ -36,9 +36,10 @@ When this stamp is older than the current patch, run the **KB refresh checklist*
 
 `builds/poe2/guides/<class>/<ascendancy>/<build-slug>/` (lowercase kebab-case, e.g. `duelist/master-at-arms/bleed-and-shield`):
 - `guide.md`: the human-readable guide, following [templates/build-guide.md](templates/build-guide.md)
-- `pob.txt`: the PoB export code (it also imports into Solved Exile)
+- `pob.txt` (or `pob-leveling.txt`): the PoB export code (it also imports into Solved Exile)
 - `theorycraft.md`: optional, for patch-day viability notes with the calculator output
-- `<name>.build`: optional, for the in-game Build Planner export made by `build_export_game`
+- `game/<name>.build`: optional, for the in-game Build Planner export made by `build_export_game`
+- `site/`: optional source of a public one-page build sheet; rules in [AGENTS.md](../../AGENTS.md)
 
 ## KB refresh checklist (run after every patch / league launch)
 
