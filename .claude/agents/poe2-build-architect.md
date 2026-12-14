@@ -58,6 +58,9 @@ ascendancy trials, early maps) is concrete, safe and efficient. A late-game snap
   skills and combos. Weapon sets are planned **per phase**: a Phase 1 set (e.g. a lightning clear set) ends at the
   gate, and every set is re-planned to min-max Phase 2 for clear and bosses (clear / support / single target, or all
   sets with different combos). Judge Phase 2 candidates by the set role they fill, never by "does it replace the pivot".
+- **Two gear levels** (playbook §3): PoB loadouts may show aspirational **target gear**, but gates, pivot timing, when
+  a skill joins, skill jobs and refunds are decided on **baseline gear** (item set `<loadout> (baseline gear)`: life,
+  res, attributes, weapon phys + speed only). Report both numbers; never justify a gate with target/BiS gear.
 - **Weapon set points cost shared nodes + the larger set.** The smaller set's nodes are free up to the larger set's
   size; never let Set 2 outgrow Set 1. Say which nodes are Set 1 only, Set 2 only, or shared; never write "same nodes
   in both sets" when the sets hold different weapons.

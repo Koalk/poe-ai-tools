@@ -56,9 +56,13 @@ and a PoB spec for it), **Gear** (bases, key mods, uniques worth using, vendor t
 - Plan the **supports by uncut-gem availability**: early guides should prefer the low-tier supports that the
   gemcutting menu actually offers at that tier. Use the drop-level table in mechanics.md §1 (support level 2/3/4/5
   from area 16/33/45/55, VERIFY-1.0) and set each loadout's skill gem levels to what that area's uncut gems give.
-- **Gear in PoB loadouts is permissive**: example rares carry life, resistances, attributes and weapon physical DPS
-  only. Luck-dependent lines (+skill levels, flat elemental to attacks) are listed as upgrades with their measured
-  value, never baked into the plan's numbers.
+- **Two gear levels (user rule, 2026-12-14).** The loadouts' own item sets may carry **target gear** (aspirational:
+  shows the player which stats to hunt and PoB's ceiling). Every *decision* is measured on **baseline gear**: when
+  a skill joins, which skill does which job, gate/pivot timing, refunds, safety targets. Baseline = life,
+  resistances, attributes, armour/evasion, weapon physical damage + attack speed; no +skill levels, no flat elemental
+  to attacks, nothing that needs a unique or a lucky roll. Keep it in PoB as an unlinked item set
+  `<loadout> (baseline gear)` (Stage `gearstrip`, then `gearpair`), report both numbers, and cite baseline for every
+  gate or timing call. Never use target/BiS gear to justify a gate.
 - Plan the **supports by socket count** (mechanics.md §1): **2 per skill gem until Act 3**. The first Lesser
   Jeweller's (guaranteed at Orok Camp, Act 3) gives the main skill its 3rd; Greater (~Lv 45+) the 4th; Perfect (maps)
   the 5th. Say which orb goes on which skill, in order.

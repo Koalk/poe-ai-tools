@@ -33,7 +33,9 @@ Older guides used tree specs named `S1 Act1 Lv15` … `S7 Final`; loadouts repla
 - **Skill sets / socket groups** labelled with the stage they belong to (use `skill_group_edit` labels such as
   `[S1-S2] Lightning Arrow`). Disable groups that aren't used in the stage being checked.
 - **Item sets** per stage where the gear changes a lot (`S1-S3 leveling gear`, `S6 maps`, `S7 final`). Use realistic
-  leveling items: rares with 2–4 plausible mods, not perfect ones.
+  leveling items: rares with 2–4 plausible mods, not perfect ones. Two gear levels (playbook §3): the loadout's
+  own item set may be **target gear** (what to hunt); an unlinked copy `<loadout> (baseline gear)` without the
+  luck-dependent lines is what gates, skill timing and refunds are measured on. Report both, decide on baseline.
 - **Build notes** (`build_notes`): a short summary and a link to the guide file.
 
 ### Weapon sets in PoB (read mechanics.md §3 first)
