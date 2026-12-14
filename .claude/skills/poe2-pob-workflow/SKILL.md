@@ -40,6 +40,13 @@ Older guides used tree specs named `S1 Act1 Lv15` … `S7 Final`; loadouts repla
   the loadout hasn't reached (otherwise PoB shows 100 Spirit and all quest res from Lv 1); check `build_issues` for
   unmet attributes (Int supports like Concentrated Area / Magnified Area need a few Int on gear); know that PoB doesn't
   parse Manifold Master's 20% reduced weapon requirements.
+- **Two point pools** (confirmed in game 2026-12-14): shared nodes must fit the **regular** points (level − 1 +
+  ascendancy passive points − points converted, e.g. Manifold Master's 6), and each set's own nodes must fit **that
+  set's** points (2 per quest reward + conversions; every set gets the full amount). PoB doesn't enforce either: its
+  level estimate only checks shared + the largest set, so a tree can look legal and be impossible in game. Count both
+  pools per loadout. Shared nodes past the regular budget are taken in every set (1 point per set each); PoB can't hold
+  one node in several sets, so leave them shared there and list them in the guide. PoB-dev's `Stage.lua` `budget`
+  mode reports the overflow and `pools` re-plans a loadout.
 - **Build notes** (`build_notes`): a short summary and a link to the guide file.
 
 ### Weapon sets in PoB (read mechanics.md §3 first)
@@ -68,7 +75,7 @@ weapon-set plan in the guide anyway and mark the PoB numbers as "shared-tree app
 `Documents/My Games/Path of Exile 2/BuildPlanner` (the game picks it up while running). Pass `stages` explicitly
 (loadout + starting level = previous loadout's level + 1, first = 1), since titles like "Act 1 to Lv 12" are ambiguous.
 A branching build (pivot vs stay) gets one file per route. Copy the `.build` files into the guide's `game/` folder.
-Limit: nodes are exported as shared tree; weapon-set points must be explained in the guide.
+Limit: per-set nodes export with their set, but nodes taken in every set export as shared; list them in the guide.
 
 ## 2. Verification loop per stage
 

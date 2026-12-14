@@ -132,6 +132,9 @@ you use two sets (mechanics.md §3):
 - Pick up **attributes** needed for gem/gear requirements before you need them. Name the attribute nodes.
 - **Weapon set points** (mechanics.md §3): the "+2 passive points" quest rewards are weapon set points. Never leave
   them as "just more points". For each stage, say what Set 1 and Set 2 are for, and which weapon set nodes go on each.
+  **Two pools:** the shared tree must fit the regular points (level − 1 + ascendancy passive points − conversions);
+  each set has its own set points. When the shared tree is bigger, its outer nodes are taken in every set. Give a
+  per-stage count of both (PoB doesn't check it).
   Keystones and jewel sockets must be in the shared tree.
 - Respecs cost gold. List the **respec points** where nodes get swapped, and how many refunds each needs.
 

@@ -103,8 +103,12 @@ transcription. Weapon sets are one of PoE2's biggest build levers. **Every guide
 
 ### 3.2 Weapon set passive skill points
 
-- Weapon set points are **not extra points.** They are regular passive points *converted* so they can be allocated
-  **differently on each set**. Each set has its own version of those nodes, and the tree switches with the weapon.
+- Weapon set points are a **separate pool per set**: the quest rewards ("+2 passive points") and conversions such as
+  Manifold Master's "6 Passive Skill Points become Weapon Set Skill Points" give each set its own points, and the tree
+  switches with the weapon. **Regular points** (level − 1 + ascendancy passive points − converted points) pay only
+  for the shared tree. In game each set shows its own counter, e.g. "6 (12)" = 6 of 12 spent (seen 2026-12-14, Lv 28,
+  Manifold Master + 3 quests). A node can be taken in every set with each set's points. PoB doesn't enforce the two
+  pools (its level estimate checks shared + the largest set only).
 - **Sources (0.5): campaign rewards** (Book of Specialisation and similar: Crowbell, Una's Lute, Kabala, Tradition's
   Toll, Silverfist, Aggorat heart, Dark Mists, Hinekora, plus 4 former-Interlude rewards). That's **24 points**,
   i.e. the "+2 passive points" quest rewards in campaign.md are the weapon set points. Each set can use up to all 24.

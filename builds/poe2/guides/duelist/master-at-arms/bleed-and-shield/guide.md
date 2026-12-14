@@ -3,6 +3,17 @@
 > **Update log (newest first).** This is the only change history. The public page ([site/index.html](site/index.html))
 > is a one-page sheet of the *current* plan with a single "Updated <date>" line: when the build changes, rewrite the
 > affected parts of the page (no log there) and re-embed `pob-leveling.txt`. Keep guide, page and PoB code in step.
+> - **2026-12-14 (weapon set points, two pools):** you found it in game at Lv 28: the counters read 6 (12) per set,
+>   so 6 set points per set were unused. The old rule ("shared + the largest set", PoB's level estimate) gets the total
+>   right but ignores that the game keeps **two pools**: regular points (level − 1 + 1 ascendancy point − 6 converted by
+>   Manifold Master) pay for the shared tree, and each set separately has its own quest + Manifold Master set points.
+>   Every loadout from 01 put more nodes in the shared tree than regular points allow (4 to 18 too many). Re-planned
+>   in PoB: the trunk nodes past the regular budget are now **taken in every set** (1 set point per set each), path
+>   nodes only one set needs moved into that set, and the freed set points were spent (Set 3 **Flash Storm + Elemental
+>   Attack Damage from 03**, Set 1 Melee Damage / Physical Damage, Set 2 armour and evasion). New table:
+>   [Weapon set points per loadout](#weapon-set-points-per-loadout-two-pools). Same levels, no notable lost. Numbers:
+>   03 Charged Slash 789 → 890, Perforate 1,887 → 1,950; 04/05 Charged Slash +13%; 07 Perforate 13,789 → 14,620;
+>   08-11 unchanged.
 > - **2026-12-14 (validation fixes):** independent check in
 >   [research/validation-2026-12-14.md](research/validation-2026-12-14.md); every number reproduced, fixes applied:
 >   **Concentrated Area** replaces Rapid Attacks II on Perforate (Close Combat II at 07; +10.5% at 07, +17.7% at 09);
@@ -103,15 +114,17 @@ Independent check: [research/validation-2026-12-14.md](research/validation-2026-
   **Rending Dash** is the in-stance dodge and Blood Loss cash-in.
 
 ### Weapon sets: the same 2H sword, a different tree per skill
-Weapon set points cost only the **largest** set, so three sets are three trees for the price of one. (PoB's "used
-points" counter adds all three sets, but its level estimate subtracts all but the largest, so the loadout levels
-below already use this rule; `VERIFY` in game.)
+Two pools (confirmed in game 2026-12-14): **regular points** pay for the shared tree, and **each set** has its own
+set points (2 per quest reward + 6 from Manifold Master), so three sets are three small trees on top of one shared
+tree. When the shared tree needs more than your regular points, take the rest of it **in every set** (1 set point per
+set each). Per-loadout split: [Weapon set points per loadout](#weapon-set-points-per-loadout-two-pools). (PoB doesn't
+enforce the pools: its level estimate only checks shared + the largest set.)
 
 | Set | Weapons | Skills pinned | 03-05 nodes | 06-09 nodes | Phase 2 (10-11) | Mastery |
 |---|---|---|---|---|---|---|
-| **1: boss** | 2H sword (Phase 2: 1H sword + Targe) | Perforate, Bloodied Blade, Rending Dash (Phase 2: + Haemorrhage, Engage, Sword Slash) | Overwhelm + 5 Two Handed Damage (6) | **bleed nodes**: Perfectly Placed Knife, Staggering Wounds, Slicing Stance + bleed/Str smalls (15 / 13 / 12 / 12; Non Lethal in 07 only, with a spare point) | **same bleed nodes kept** (12); + Coated Arms chain at 11 (16) | Conviction |
-| **2: support** | 1H sword (Sanctuary → Mortuary Sword, +1 s Parried) + Buckler | Parry, Intimidate | Combatant, Grandstanding (6) | + Reverberating Parry, Full Counter, Warcry Area (14 / 14 / 12 / 12) | **same set**: 12 at 10, 15 at 11 | Determination |
-| **3: clear** | **the same 2H sword** (equip it in both slots) | Charged Slash | elemental branch: Forces of Nature, Lightning Penetration, 4 Elemental Attack Damage (6) | Overwhelm chain + Colossal Weapon + elemental branch (Flash Storm until 07) (15 / 14 / 12 / 12) | **dropped** | Ruin (Strike splash) |
+| **1: boss** | 2H sword (Phase 2: 1H sword + Targe) | Perforate, Bloodied Blade, Rending Dash (Phase 2: + Haemorrhage, Engage, Sword Slash) | Overwhelm + 5 Two Handed Damage, + 2 Strength on its path, + Melee Damage at 03 (9 / 8 / 8) | **bleed nodes**: Perfectly Placed Knife, Staggering Wounds, Slicing Stance + bleed/Str smalls (15 / 14 / 12 / 12; Non Lethal and a Physical Damage node in 07 only) | **same bleed nodes kept** (12); + Coated Arms chain at 11 (16) | Conviction |
+| **2: support** | 1H sword (Sanctuary → Mortuary Sword, +1 s Parried) + Buckler | Parry, Intimidate | Combatant, Grandstanding + armour/evasion smalls (9 / 8 / 8) | + Reverberating Parry, Full Counter, Warcry Area (15 / 14 / 12 / 12) | **same set**: 12 at 10, 16 at 11 | Determination |
+| **3: clear** | **the same 2H sword** (equip it in both slots) | Charged Slash | elemental branch: Forces of Nature, Lightning Penetration, 5 Elemental Attack Damage, **Flash Storm** (+ a Strength path node at 03) (9 / 8 / 8) | Overwhelm chain + Colossal Weapon + elemental branch (Flash Storm until 07) (15 / 14 / 12 / 12) | **dropped** | Ruin (Strike splash) |
 
 - Bosses: stance entry (Bloodied Blade) and payoff (Perforate) sit on the **same set**, so they don't depend on a set
   swap keeping the stance (Q19). Packs: Bloodied Blade (Set 1) → Charged Slash (Set 3) crosses sets; if the swap ends
@@ -119,15 +132,46 @@ below already use this rule; `VERIFY` in game.)
 - Why not one shared 2H chain? It would cost 7 regular points taken from defence (+39% Perforate at Lv 65); an option
   for later, not the plan.
 
+### Weapon set points per loadout (two pools)
+
+**Regular points** = level − 1 + 1 (ascendancy "Passive Points" node) − 6 (Manifold Master converts them, from 03).
+**Set points per set** = 2 per quest reward (`Data/QuestRewards.lua` `[PoB data]`) + 6 from Manifold Master; each set
+gets the full amount. Re-planned 2026-12-14 in PoB-dev (Stage `pools`): the shared tree is cut to the regular points by
+moving its outermost nodes into the sets, then each set's spare points go to the node with the best ΔDPS (Sets 1 and
+3) or ΔEHP (Set 2) per point. Levels are unchanged and no notable was lost.
+
+| Loadout | Regular | Set points per set | Take in **every set** (count) | Moved into one set | Spare set points spent on |
+|---|---|---|---|---|---|
+| 01 (Lv 12) | 11 | 4 (Sets 1-2) | Saqawal's Hide, Saqawal's Talon, Armour and Evasion ×2 (4) | – | – |
+| 02 (Lv 16) | 15 | 4 | same 4 | – | – |
+| 03 (Lv 30) | 24 | 14 | + Careful Consideration (5) | Set 1: Strength ×2 · Set 3: Strength | Set 1: Melee Damage · Set 2: Armour and Evasion ×2, Evasion · Set 3: **Flash Storm**, Elemental Attack Damage |
+| 04 (Lv 37) | 31 | 14 `[Estimate: Act 3 rewards not yet counted]` | + Evasion (6) | Set 1: Strength ×2 | Set 2: Armour and Evasion · Set 3: Flash Storm, Elemental Attack Damage |
+| 05 (Lv 45) | 39 | 18 | + Tolerant Equipment, Insulated Treads, Evasion ×2 (10) | Set 1: Strength ×2 | Set 2: Armour and Evasion ×2 · Set 3: Flash Storm, Elemental Attack Damage |
+| 06 (Lv 53) | 47 | 22 | Careful Consideration, Saqawal's Hide, Tolerant Equipment, Insulated Treads, Evasion ×3 (7) | – | Set 2: Armour and Evasion |
+| 07 (Lv 65) | 59 | 30 | 06's 7 + Afterimage, Strong Chin, Armour and Evasion ×5, Evasion ×2 (16) | – | Set 1: Physical Damage |
+| 08-09 (Lv 75 / 85) | 69 / 79 | 30 | 07's 16 + Strength, Armour and Evasion (18) | – | – |
+| 10 (Lv 75) | 69 | 30 (Sets 1-2) | same 18 as 08 | – | – |
+| 11 (Lv 85) | 79 | 30 (Sets 1-2) | 14 (Careful Consideration, Saqawal's Hide and 2 Evasion go back to regular) | – | Set 2: Armour applies to Elemental Damage and Deflection |
+
+In game:
+- **Spend regular points on the shared tree first.** When the regular counter hits 0 and the plan still has shared
+  nodes, take them in Set 1, Set 2 and Set 3 (switch the set at the top of the tree). Which nodes end up "every set" is
+  up to you; the count above is what fits. When a later loadout has fewer, leave them: a regular point can go to a
+  set-only node instead.
+- **Set nodes:** every set starts with its "every set" nodes, then its own nodes (Sets table above). Check the
+  counters: each set should end at its "set points per set".
+- PoB and the planner files can't hold one node in several sets, so there the "every set" nodes sit in the shared
+  tree; the PoB loadouts are otherwise exact.
+
 ### Route (one PoB loadout per row)
 
 | Loadout | Allocate (S = shared, sets as above) | Refund | Ascendancy | Charged Slash (baseline) | Perforate, hit + bleed (baseline) | Target gear: Charged Slash / Perforate | Life / EHP | Res F/C/L |
 |---|---|---|---|---|---|---|---|---|
-| **03 Act 2 end Lv 30** | S: Prolonged Assault, Careful Consideration · Set 1 Overwhelm · Set 2 Combatant, Grandstanding · Set 3 elemental branch | – | Manifold Master | 789 | **1,887** (1,462 + 425) | 1,154 / 2,251 | 928 / 2.7k | 36/45/45 |
-| **04 Act 3 first half Lv 37** | S: Brinerot Ferocity, Mutewind Agility | – | – | 1,277 | **2,677** (2,071 + 606) | 1,778 / 3,151 | 1,102 / 4.0k | 34/57/52 |
-| **05 Act 3 end Lv 45** | S: Redblade Discipline, Path of the Renegade, Tolerant Equipment, Insulated Treads, Strong Chin, Untouchable | Prolonged Assault | – | 1,684 | **4,077** (3,169 + 909) | 2,470 / 5,001 | 1,297 / 9.0k | 64/63/63 |
-| **06 Act 4 end Lv 53** | S: Backup Plan · Set 1 → bleed nodes · Set 2 + Reverberating Parry, Full Counter · Set 3 → Overwhelm, Colossal Weapon, Flash Storm | Set 1's Overwhelm (it moves to Set 3) | Pit Fighter | 4,111 | **6,939** (4,273 + 2,666) | 5,768 / 8,136 | 1,554 / 11.8k | 68/73/68 |
-| **07 Acts 5-6 end Lv 65** | S: Afterimage, Defiance, Knight of Tarcus, Izaro, Chitus · Set 1 Non Lethal | – | – | 6,601 | **13,789** (7,401 + 6,388) | 9,845 / 15,971 | 1,966 / 20.2k | 75/75/75 |
+| **03 Act 2 end Lv 30** | S: Prolonged Assault, Careful Consideration · Set 1 Overwhelm · Set 2 Combatant, Grandstanding · Set 3 elemental branch + **Flash Storm** · set points as in the table above | – | Manifold Master | 890 | **1,950** (1,511 + 439) | 1,307 / 2,328 | 918 / 2.7k | 36/45/45 |
+| **04 Act 3 first half Lv 37** | S: Brinerot Ferocity, Mutewind Agility | – | – | 1,441 | **2,677** (2,071 + 606) | 2,014 / 3,151 | 1,102 / 4.0k | 34/57/52 |
+| **05 Act 3 end Lv 45** | S: Redblade Discipline, Path of the Renegade, Tolerant Equipment, Insulated Treads, Strong Chin, Untouchable | Prolonged Assault | – | 1,910 | **4,077** (3,169 + 909) | 2,812 / 5,001 | 1,297 / 9.0k | 64/63/63 |
+| **06 Act 4 end Lv 53** | S: Backup Plan · Set 1 → bleed nodes · Set 2 + Reverberating Parry, Full Counter · Set 3 → Overwhelm, Colossal Weapon (Flash Storm kept) | Set 1's Overwhelm (it moves to Set 3) | Pit Fighter | 4,111 | **6,939** (4,273 + 2,666) | 5,768 / 8,136 | 1,554 / 11.8k | 68/73/68 |
+| **07 Acts 5-6 end Lv 65** | S: Afterimage, Defiance, Knight of Tarcus, Izaro, Chitus · Set 1 Non Lethal, Physical Damage | – | – | 6,601 | **14,620** (7,857 + 6,762) | 9,845 / 16,929 | 1,966 / 20.2k | 75/75/75 |
 | **08 Early maps Lv 75** | S: Leather Bound Gauntlets, General's Bindings, Crushing Judgement | Set 3 Flash Storm + Lightning Penetration, Set 1 Non Lethal | Karui | 10,325 | **34,741** (17,366 + 17,375) | 15,257 / 42,306 | 2,430 / 21.7k | 75/75/75 |
 | **09 Phase 1 endgame Lv 85** | S: Impenetrable Shell, Effortless Grace, Prolonged Assault | – | Bait and Switch | 15,880 | **39,212** (23,537 + 15,675) | 29,607 / 53,034 | 2,586 / 27.9k | 75/75/75 |
 | **10 Pivot Lv 75** (from 08) | nothing new: same regular tree as 08 | Set 3 (dropped) | Karui → **Vaal** | – | **19,327** (11,689 + 7,638) on 1H + Targe | – / 21,333 | 2,331 / **40.3k**, 31% block | 75/75/75 |
@@ -195,7 +239,7 @@ no support in PoB), Hit and Run (only after moving), Concentrated Area and Eleme
 
 ### The gate, in two steps
 1. **Step 1 (any time from Act 5-6): a 1H sword + Targe with life/res drops → put them in Set 1.** At Lv 65 with a
-   plain Falchion + Grand Targe `[Estimate rolls]` that is Perforate **−41%** (8.1k vs 13.8k), EHP **+93%** (38.9k vs
+   plain Falchion + Grand Targe `[Estimate rolls]` that is Perforate **−41%** (8.6k vs 14.6k), EHP **+93%** (38.9k vs
    20.2k, 31% block) `[PoB-dev]`, but only while Set 1 is out (bosses); clearing on Set 3 keeps the 2H's 20.3k. Charged
    Slash is unchanged and no passive changes. Do it when bosses kill you more than they take long. In PoB: item set
    `07 Acts 5-6 end Lv 65 (gate step 1: 1H + Targe, baseline)` on loadout 07.
@@ -315,17 +359,19 @@ I had left the second set out of PoB and put every node in the shared tree. Fixe
 1H sword + Buckler in the swap slots, Parry and Intimidate pinned to Set 2, and 03-09 split the weapon set points.
 
 **How it works (read from PoB's passive code, matches the wiki):**
-- A weapon set point is a normal passive point that can be spent per set. Each node is **shared** (both sets) or
-  **Set 1 only** / **Set 2 only**. The cost is *shared nodes + the larger of the two sets*, so Set 2's nodes are
-  **free up to the size of Set 1's**. That is the whole trick: the 2H-only nodes had to be paid for anyway.
+- Each node is **shared** (regular points) or **set-only** (that set's points). *Corrected 2026-12-14 from the
+  in-game counters:* the two pools are separate. Regular points pay only for the shared tree; each set has its own
+  set points (quest rewards + Manifold Master's 6), so Set 2's nodes cost Set 2's points, not Set 1's. A shared node
+  you can't afford with regular points can be taken in every set instead. See
+  [Weapon set points per loadout](#weapon-set-points-per-loadout-two-pools).
 - Set nodes must connect to the start through shared nodes or their own set's nodes (not through the other set's).
   Keystones and jewel sockets cannot be set nodes.
 - Each skill uses its pinned set's weapons and nodes. Quest points available per set: 8 at the end of Act 2, 10 / 12 at
-  the Act 3 stops, 16 after Act 4, 22 after Act 6, 24 total (+6 from Manifold Master). The split below stays inside the
-  campaign-only numbers.
+  the Act 3 stops, 16 after Act 4, 22 after Act 6, 24 total (+6 from Manifold Master).
 
-Current per-loadout split (sizes Set 1 / Set 2 / Set 3; cost = shared + the largest set): **03-05** 6 / 6 / 6, **06**
-15 / 14 / 15, **07** 13 / 14 / 14, **08-09** 12 / 12 / 12, **10** 12 / 12 / 0, **11** 16 / 15 / 0. What each set holds:
+Current per-loadout set-only nodes (Set 1 / Set 2 / Set 3, not counting the "every set" nodes): **03** 9 / 9 / 9,
+**04-05** 8 / 8 / 8, **06** 15 / 15 / 15, **07** 14 / 14 / 14, **08-09** 12 / 12 / 12, **10** 12 / 12 / 0, **11**
+16 / 16 / 0. What each set holds:
 [Current plan → Weapon sets](#weapon-sets-the-same-2h-sword-a-different-tree-per-skill). The key change of the
 2026-12-14 review: from 06 the **same 2H sword sits in Set 1 and Set 3 with different trees** (Set 3 = 2H chain +
 elemental branch for Charged Slash, Set 1 = bleed nodes for Perforate). No node has to be in two sets, so it doesn't
@@ -803,7 +849,7 @@ hold.
 - **Prolonged Assault** (16% attack damage, 16% skill duration) carries Act 2, then gives way to **Untouchable** (15%
   armour, 10% block, +5 Str/Dex) at the end of Act 3, when the search values defence more. It comes **back** at Lv 85
   with the spare points. If you'd rather not respec it twice, keep it and skip Untouchable until maps.
-- **Flash Storm** (30% Shock chance, 15% lightning penetration) comes in at loadout 06 in Set 3 (Charged Slash's set), carries Acts 4–6 and goes in early maps for
+- **Flash Storm** (30% Shock chance, 15% lightning penetration) comes in at loadout 03 in Set 3 (Charged Slash's set, paid with the set points freed on 2026-12-14), carries Acts 2–6 and goes in early maps for
   **Crushing Judgement** (25% attack area damage) once Elemental Penetration is socketed.
 - **The pivot (loadout 10)** refunds nothing in the regular tree or Set 1 (review 2026-12-14): Set 3 (2H chain,
   Colossal Weapon, elemental branch) is simply dropped. Loadout 11 then adds Swift Blocking, Combatant (shared) and
@@ -871,16 +917,18 @@ with 2+ supports · a weapon upgrade within the last ~5 levels.
 | Main clear | Charged Slash | Lightning Attunement + **Elemental Armament II** | Still 2 sockets. If no level-2 uncut support has dropped yet, keep Innervate until one does |
 | Stance | Bloodied Blade | Rage I + Rapid Attacks I | |
 | Boss buff | **Intimidate** (T3 warcry, uncut level 3+) | **Tireless** (T1) | Empowers your next melee attacks to trigger a shockwave; Ruin makes it Empower one more. 77% of Lv 20–35 Charged Slash Master at Arms run it `[LADDER]`. Not modelled in PoB |
-| Boss payoff (new 2026-12-13) | **Perforate** (tier 5: any uncut skill gem of level 5+, Act 2) | **Fire Attunement** (T1, filler) + Concentrated Area | Fire it from Blood Stance (Parry → Bloodied Blade, or a Frenzy Charge). PoB: 1,887 vs a Charged Slash tap 789 at Lv 30 (baseline gear). Supports per stage: [Supports by stage](#supports-by-stage-tiers-fillers-and-jewellers-orbs) |
+| Boss payoff (new 2026-12-13) | **Perforate** (tier 5: any uncut skill gem of level 5+, Act 2) | **Fire Attunement** (T1, filler) + Concentrated Area | Fire it from Blood Stance (Parry → Bloodied Blade, or a Frenzy Charge). PoB: 1,950 vs a Charged Slash tap 890 at Lv 30 (baseline gear). Supports per stage: [Supports by stage](#supports-by-stage-tiers-fillers-and-jewellers-orbs) |
 | Boss (optional) | Earthrend | Magnified Area I → Thrill of the Kill I (T1; II is T3) | |
 | Movement (optional) | Rending Dash (uncut level 5+) | Momentum (T2) if spare | Usable inside Ready Stance |
 | Spirit 30 | Herald of Ash | – | Clear |
 | Spirit +30 (Azak Bog `[PoB data]`, VERIFY-1.0) | **War Banner** (T4) | – | Boss buff: attack damage, attack speed, accuracy |
 
 **Passive tree** (loadout **03**): **Prolonged Assault** (16% attack damage, 16% skill duration) and **Careful
-Consideration** (100% evasion if not hit recently) in the shared tree. Weapon set points: Set 1 **Overwhelm** (Perforate),
-Set 2 **Combatant** and **Grandstanding** (Parry, Intimidate), Set 3 **Forces of Nature** branch (Charged Slash); see
-[Weapon sets](#weapon-sets-the-same-2h-sword-a-different-tree-per-skill).
+Consideration** (100% evasion if not hit recently) in the shared tree, but by Lv 30 your regular points run out
+first: take Careful Consideration, Saqawal's Hide/Talon and 2 Armour and Evasion **in every set** (14 set points per
+set at the end of Act 2). Set-only: Set 1 **Overwhelm** + Melee Damage (Perforate), Set 2 **Combatant** and
+**Grandstanding** (Parry, Intimidate) + armour/evasion, Set 3 **Forces of Nature** branch + **Flash Storm**
+(Charged Slash); see [Weapon set points per loadout](#weapon-set-points-per-loadout-two-pools).
 **Gear priorities:** fire res and lightning res to ~30% each by the end of Act 2 `[Estimate]` · a 2H sword with flat
 lightning or high pDPS · Transmute/Augment a good 2H sword base, Regal it if it gets 2 damage mods.
 **Campaign choices:** Kabala (+2 pts), Final Letter (+2 pts), Sisters of Garukhan (+10% lightning res) `VERIFY-1.0`.
@@ -898,8 +946,9 @@ immediately:
   The Readied Spin (hold Bloodied Blade on Set 1 → Charged Slash on Set 3) crosses sets: if the swap ends the stance
   (Q19), also pin Bloodied Blade to Set 3.
 - 20% reduced attribute requirements on martial weapons (PoB doesn't apply this; check requirements in game).
-- 6 passive points become weapon set points. Spend Set 3's on the elemental branch (Forces of Nature, Lightning
-  Penetration, 4 Elemental Attack Damage): free up to the size of Set 1/Set 2, +12% Charged Slash `[PoB-dev]`.
+- 6 passive points become weapon set points (in each set). Spend Set 3's on the elemental branch (Forces of Nature,
+  Lightning Penetration, Elemental Attack Damage nodes, then **Flash Storm**: +9% Charged Slash on its own
+  `[PoB-dev]`).
 Skip **Lessons in War** (its three skills need Lv 64 and it costs 5 points for a full row).
 **Safety check before the Act 2 boss:** life **800+** `[Estimate]` · fire/lightning res 30%+ `[Estimate]` · a
 movement-speed boot.
@@ -942,7 +991,7 @@ gets its 4th socket from the second Greater (Act 5-6, Close Combat II).
 The ladder's Ancestral Call I adds 0 boss damage in PoB (extra targets only). Not Lightning
 Exposure or Elemental Penetration yet: with Flash Storm and Forces of Nature the enemy's lightning res is already 0.
 **Passive tree** (loadout **06**): **Backup Plan** (armour/evasion) shared. Weapon sets get re-spent here: **Set 3**
-(Charged Slash) takes Overwhelm, Colossal Weapon and Flash Storm next to the elemental branch; **Set 1** (Perforate)
+(Charged Slash) takes Overwhelm and Colossal Weapon next to the elemental branch and Flash Storm; **Set 1** (Perforate)
 takes the bleed nodes **Perfectly Placed Knife, Staggering Wounds, Slicing Stance**; Set 2 adds Reverberating Parry and
 Full Counter. Equip the same 2H sword in Sets 1 and 3. Fix any Str/Dex shortfall.
 **Gear priorities:** **resistances to 50%+ each** by the end of Act 4 `[Estimate]` · life on all armour · a 2H sword
@@ -967,7 +1016,7 @@ These acts are new (L8–16: 24 areas, 18 new unique bosses). PoB's 1.0 data put
 `[PoB data, VERIFY-1.0]`; other boss names and rewards are unknown. Quest passive points in 1.0 are **+2 Weapon Set
 Passive Skill Points** each, 24 in total `[PoB data]`.
 **Skills:** level-5 uncut supports drop from area 55: **Perforate** gets its T5s (**Pure Brutality, Heavy Swing, Heft**,
-with Concentrated Area: 13,789 at Lv 65 `[PoB-dev]`), Charged Slash gets the second Greater Jeweller's and **Close Combat II**
+with Concentrated Area: 14,620 at Lv 65 `[PoB-dev]`), Charged Slash gets the second Greater Jeweller's and **Close Combat II**
 (Lightning Attunement, Elemental Armament II, Rapid Attacks II, Close Combat II). Bloodied Blade: Rage I, Rapid Attacks II,
 Defensive Stance; Intimidate: Tireless, Magnified Area I.
 **Gate step 1:** if a 1H sword + Targe with life/res drops, put them in Set 1 now (−41% Perforate, +93% EHP while Set 1 is out); see
@@ -1207,7 +1256,7 @@ EHP 21.7k → 40.3k; at Lv 85 (11 vs 09): Perforate 39.2k → 35.6k, EHP 27.9k �
 
 **The gate, in two steps** (the short version is in [Current plan](#the-gate-in-two-steps)):
 1. **Step 1, Set 1 to sword and board (any time from Act 5-6).** When a 1H sword with physical damage and a Targe with
-   life/res drop, equip them in Set 1. Measured at Lv 65 (07, Falchion + Grand Targe with `[Estimate]` rolls): Perforate −41% (13.8k → 8.1k), EHP +93% (20.2k → 38.9k) `[PoB-dev]`, while Set 1 is out.
+   life/res drop, equip them in Set 1. Measured at Lv 65 (07, Falchion + Grand Targe with `[Estimate]` rolls): Perforate −41% (14.6k → 8.6k), EHP +93% (20.2k → 38.9k) `[PoB-dev]`, while Set 1 is out.
    Charged Slash keeps clearing from Set 3 on the 2H; no passive changes. Take it when deaths, not kill speed, are
    the problem.
 2. **Step 2, the pivot.** All of: **Blood of the Arena is up** (Pit Fighter, Lv 64); the third trial is done (Karui →
