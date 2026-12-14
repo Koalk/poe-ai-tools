@@ -127,6 +127,46 @@ Blade is not something to execute; each piece is a reaction. Parry's hit has a �
 come when the boss is **Heavy Stunned**: nothing is threatening you, so that's when to throw Intimidate and, if the
 boss is nearly dead, a Rending Dash cash-in. Otherwise: **loop, and dash when something dangerous is coming.**
 
+### Weapon set points: Set 1 vs Set 2 (2026-12-14)
+
+I had left the second set out of PoB and put every node in the shared tree. Fixed: every loadout from 02 now has the
+1H sword + Buckler in the swap slots, Parry and Intimidate pinned to Set 2, and 03-09 split the weapon set points.
+
+**How it works (read from PoB's passive code, matches the wiki):**
+- A weapon set point is a normal passive point that can be spent per set. Each node is **shared** (both sets) or
+  **Set 1 only** / **Set 2 only**. The cost is *shared nodes + the larger of the two sets*, so Set 2's nodes are
+  **free up to the size of Set 1's**. That is the whole trick: the 2H-only nodes had to be paid for anyway.
+- Set nodes must connect to the start through shared nodes or their own set's nodes (not through the other set's).
+  Keystones and jewel sockets cannot be set nodes.
+- Each skill uses its pinned set's weapons and nodes. Quest points available per set: 8 at the end of Act 2, 10 / 12 at
+  the Act 3 stops, 16 after Act 4, 22 after Act 6, 24 total (+6 from Manifold Master). The split below stays inside the
+  campaign-only numbers.
+
+| Loadout | Set 1 only (2H) | Set 2 only (1H + Buckler) | Points |
+|---|---|---|---|
+| 03-05 | Overwhelm and its 5 Two Handed Damage nodes (6) | Combatant and its 2 Block and Parry Debuff Magnitude nodes (3), Grandstanding and its 2 Warcry Duration nodes (3) | 6 / 6, cost 6 |
+| 06 | Overwhelm path (6), Colossal Weapon, the elemental branch (Flash Storm, Forces of Nature and 6 more, 8) = 15 | the 6 above + Reverberating Parry chain (3 Parry nodes + notable) + Full Counter chain (2) + 2 Warcry Area = 14 | 15 / 14 |
+| 07 | same, 14 (the extra Elemental Attack Damage is not allocated yet) | same 14 | 14 / 14 |
+| 08-09 | Overwhelm path, Colossal Weapon, Forces of Nature branch = 12 | same minus the 2 Warcry Area = 12 | 12 / 12 |
+
+Set 2 ends up with about **+66% Parried Debuff Magnitude** (Combatant 15, three +5-6% nodes, two +10%, Reverberating
+15), **+55% Parried Debuff Duration** (Combatant 15, one +10%, Full Counter 30) and **+20% Intimidate effect**, for no
+extra points. The nodes I moved to Set 1 were useless in Set 2 anyway (2H damage).
+
+**What this is worth, and what is not proven:**
+- Parried makes the enemy take **50% more attack damage** for about **2 s** (magnitude scales the 50%, duration the 2 s;
+  +104% from every magnitude node on the tree) `[web: Fextralife / Mobalytics / game8, not checked in game]`. +66%
+  magnitude would be about 83% more damage instead of 50%, roughly **+22% on everything you hit it with**.
+- **PoB does not model Parried or Intimidate at all.** The boss numbers earlier in this guide do not include them. PoB
+  does model Set 2 (Parry on Set 2: 03 shows 4.7k EHP with the Buckler against 2.9k on the 2H set), but the Parry hit
+  itself is only ~64 DPS.
+- **Open question (P6):** whether the magnitude and duration stay as Set 2 values after you swap back to the 2H set. The
+  wiki says skill modifiers are snapshotted when the skill is used, so a debuff applied by a Set 2 Parry should keep
+  Set 2's numbers. Test on a boss in game: Parry, swap, Bloodied Blade, and look at the Parried duration.
+- **Masteries:** Set 1 **Ruin**, Set 2 **Determination** (Parried lasts +1 s, Intimidate on kill) instead of Pinpoint,
+  Set 3 spare. PoB cannot model per-set masteries.
+- At the pivot (loadouts 10-11) the 2H nodes are refunded; Phase 2 is 1H + Targe in every set, so the split goes away.
+
 ### Perforate as the boss payoff on the 2H set, and what we checked about Cyclone (2026-12-13, late)
 
 **Decisions:** Charged Slash stays the trash skill (no stance setup). **Cyclone is out** (your call after seeing it: too
@@ -217,9 +257,9 @@ Also: re-check **vendor gems and Jeweller's Orbs** each refresh (the first Lesse
 
 | Set | Items | Pinned skills | Mastery |
 |---|---|---|---|
-| 1 | 2H sword | Charged Slash, Bloodied Blade, Intimidate (and Perforate in the bleed route) | Ruin |
-| 2 | 1H sword (ideally the +1 s Parried implicit) + **Buckler** (Phase 2: Targe) | **Parry** | Determination (+1 s Parried) |
-| 3 | spare | Rending Dash | Pinpoint |
+| 1 | 2H sword | Charged Slash, Bloodied Blade, Perforate, Rending Dash | Ruin |
+| 2 | 1H sword (Sanctuary Sword, then Mortuary Sword: **+1 s Parried** implicit) + **Buckler** (Phase 2: Targe) | **Parry** and **Intimidate** (both pinned to Set 2 only, 2026-12-14) | Determination (+1 s Parried) |
+| 3 | spare (same 2H sword) | nothing yet | Pinpoint |
 
 Parry is gated by the buckler, so the 2H sword alone gets none. Earthrend and Seething Metal are **out of the plan**.
 
@@ -351,11 +391,10 @@ Patch-note line numbers refer to `builds/poe2/patch-notes/1.0.0/patch-notes-full
   stage. SSF: also fine (nothing trade-dependent).
 - **Leveling difficulty:** easy–medium. Easy from Act 1 (plain Charged Slash is fine); the two-button stance combo
   takes ~10 minutes to get used to.
-- **Weapon sets:** campaign = **single set** (the same 2H sword in every set, weapon set points identical). From
-  Manifold Master you have **three sets**: keep the same weapon in all three and give each its own mastery (Ruin /
-  Pinpoint / Determination), with skills pinned per set. Endgame bleed = the same idea with 1H sword + Targe (or 2H +
-  Targe via Giant's Blood) in every set. A mace or spear set adds nothing this build lacks. See
-  [Weapon sets](#weapon-sets-endgame).
+- **Weapon sets:** Phase 1 uses **two real sets** (updated 2026-12-14): **Set 1 = 2H sword** (Charged Slash, Bloodied
+  Blade, Perforate), **Set 2 = 1H sword + Buckler** (Parry and Intimidate), and the weapon set points are split between
+  them (see [Weapon set points](#weapon-set-points-set-1-vs-set-2)). The third set (Manifold Master) is spare. Endgame
+  bleed = 1H sword + Targe (or 2H + Targe via Giant's Blood) in every set. See [Weapon sets](#weapon-sets-endgame).
 
 ## Viability verdict
 
@@ -679,8 +718,8 @@ with 2+ supports · a weapon upgrade within the last ~5 levels.
 
 **Passive tree** (loadout **03**): **Prolonged Assault** (16% attack damage, 16% skill duration), **Flash Storm** (30%
 shock chance, 15% lightning penetration, a temporary pick), **Forces of Nature** (15% elemental penetration) and
-**Careful Consideration** (100% evasion if not hit recently). Spend Weapon Set passive points on the same nodes in every
-set.
+**Careful Consideration** (100% evasion if not hit recently). Overwhelm is a Set 1 weapon set node, and Set 2 gets the
+Combatant and Grandstanding clusters (see [Weapon set points](#weapon-set-points-set-1-vs-set-2)).
 **Gear priorities:** fire res and lightning res to ~30% each by the end of Act 2 `[Estimate]` · a 2H sword with flat
 lightning or high pDPS · Transmute/Augment a good 2H sword base, Regal it if it gets 2 damage mods.
 **Campaign choices:** Kabala (+2 pts), Final Letter (+2 pts), Sisters of Garukhan (+10% lightning res) `VERIFY-1.0`.
@@ -926,9 +965,9 @@ Each passive, gem, support and gear hint carries the level range of the loadouts
 (e.g. Prolonged Assault at Lv 38) shows a range that ends there. To use them on another PC, copy the `.build` files
 into that folder.
 Limits: within one loadout the planner can't show the order of nodes (01 covers Lv 1–12 in one go: take Armed to the
-Teeth first). **Quest points are weapon set points in 1.0**, and the files put every node in the shared tree. Allocate
-the weapon set points on the same nodes in every set. The files also don't pin skills to sets or pick per-set
-masteries: do that by hand (Weapon sets section). The gear hints are the PoB example rares, not items to hunt for.
+Teeth first). **Quest points are weapon set points in 1.0**: from 2026-12-14 the files carry the Set 1 / Set 2 node split
+(30 weapon-set nodes in the Charged Slash route). They still don't pin skills to sets or pick per-set masteries: do that
+by hand (Weapon sets section). The gear hints are the PoB example rares, not items to hunt for.
 
 ## Upgrade path (cheap → expensive)
 

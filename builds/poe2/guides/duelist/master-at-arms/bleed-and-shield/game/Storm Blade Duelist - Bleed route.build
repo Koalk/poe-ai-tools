@@ -110,6 +110,78 @@
       "slot_x": 0
     },
     {
+      "additional_text": "<rgb(136, 136, 255)>{<b>{Sanctuary Sword of Skill}}\n<rgb(136, 136, 255)>{+12 to Dexterity}",
+      "inventory_id": "Weapon2",
+      "level_interval": [
+        13,
+        16
+      ],
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Parry Edge\nSanctuary Sword}}\n<rgb(136, 136, 255)>{Adds 5 to 9 Physical Damage}\n<rgb(136, 136, 255)>{10% increased Attack Speed}\n<rgb(136, 136, 255)>{+20 to Dexterity}",
+      "inventory_id": "Weapon2",
+      "level_interval": [
+        17,
+        45
+      ],
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Parry Edge\nSanctuary Sword}}\n<rgb(136, 136, 255)>{Adds 12 to 21 Physical Damage}\n<rgb(136, 136, 255)>{14% increased Attack Speed}\n<rgb(136, 136, 255)>{+30 to Dexterity}",
+      "inventory_id": "Weapon2",
+      "level_interval": [
+        46,
+        65
+      ],
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Parry Edge\nMortuary Sword}}\n<rgb(136, 136, 255)>{Adds 25 to 44 Physical Damage}\n<rgb(136, 136, 255)>{16% increased Attack Speed}\n<rgb(136, 136, 255)>{+40 to Dexterity}",
+      "inventory_id": "Weapon2",
+      "level_interval": [
+        66,
+        71
+      ],
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(136, 136, 255)>{<b>{Sturdy Plated Buckler}}\n<rgb(136, 136, 255)>{+25 to Evasion Rating}",
+      "inventory_id": "Offhand2",
+      "level_interval": [
+        13,
+        16
+      ],
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Bulwark Guard\nSpiked Buckler}}\n<rgb(136, 136, 255)>{+45 to Evasion Rating}\n<rgb(136, 136, 255)>{+25% to Fire Resistance}\n<rgb(136, 136, 255)>{+30 to maximum Life}",
+      "inventory_id": "Offhand2",
+      "level_interval": [
+        17,
+        45
+      ],
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Bulwark Guard\nLaminate Buckler}}\n<rgb(136, 136, 255)>{+80 to Evasion Rating}\n<rgb(136, 136, 255)>{+28% to Fire Resistance}\n<rgb(136, 136, 255)>{+45 to maximum Life}",
+      "inventory_id": "Offhand2",
+      "level_interval": [
+        46,
+        65
+      ],
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Bulwark Guard\nLaminate Buckler}}\n<rgb(136, 136, 255)>{+110 to Evasion Rating}\n<rgb(136, 136, 255)>{+30% to Fire Resistance}\n<rgb(136, 136, 255)>{+60 to maximum Life}",
+      "inventory_id": "Offhand2",
+      "level_interval": [
+        66,
+        71
+      ],
+      "slot_x": 0
+    },
+    {
       "additional_text": "<rgb(255, 255, 119)>{<b>{Iron Visor\nGuarded Helm}}\n<rgb(136, 136, 255)>{+20 to maximum Life}\n<rgb(136, 136, 255)>{+5% to Cold Resistance}\n<rgb(136, 136, 255)>{+8 to Dexterity}",
       "inventory_id": "Helm1",
       "level_interval": [
@@ -810,11 +882,28 @@
       ]
     },
     {
+      "id": "duelist71",
+      "level_interval": [
+        17,
+        71
+      ],
+      "weapon_set": 2
+    },
+    {
       "id": "two_handed17",
       "level_interval": [
         17,
         71
-      ]
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "cooldowns20",
+      "level_interval": [
+        17,
+        71
+      ],
+      "weapon_set": 2
     },
     {
       "additional_text": "Choose <b>{Strength}",
@@ -825,11 +914,28 @@
       ]
     },
     {
+      "id": "cooldowns2",
+      "level_interval": [
+        17,
+        71
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "duelist53",
+      "level_interval": [
+        17,
+        71
+      ],
+      "weapon_set": 2
+    },
+    {
       "id": "two_handed7",
       "level_interval": [
         17,
         71
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "additional_text": "Choose <b>{Strength}",
@@ -881,7 +987,8 @@
       "level_interval": [
         17,
         71
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "additional_text": "Choose <b>{Strength}",
@@ -911,7 +1018,8 @@
       "level_interval": [
         17,
         71
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "id": "AscendancyDuelist1Style1Choice1Notable2",
@@ -943,6 +1051,14 @@
       ]
     },
     {
+      "id": "duelist70_",
+      "level_interval": [
+        17,
+        71
+      ],
+      "weapon_set": 2
+    },
+    {
       "id": "evasion8",
       "level_interval": [
         17,
@@ -954,7 +1070,8 @@
       "level_interval": [
         17,
         71
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "id": "AscendancyDuelist1ThreeWeaponSetsNode_",
@@ -968,7 +1085,16 @@
       "level_interval": [
         17,
         71
-      ]
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "cooldowns1",
+      "level_interval": [
+        17,
+        71
+      ],
+      "weapon_set": 2
     },
     {
       "additional_text": "Choose <b>{Strength}",
@@ -1139,7 +1265,8 @@
       "level_interval": [
         46,
         71
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "additional_text": "Choose <b>{Strength}",
@@ -1154,7 +1281,24 @@
       "level_interval": [
         46,
         65
-      ]
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "duelist50",
+      "level_interval": [
+        46,
+        71
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "duelist84",
+      "level_interval": [
+        46,
+        71
+      ],
+      "weapon_set": 2
     },
     {
       "id": "AscendancyDuelist1StyleSelection1",
@@ -1168,7 +1312,24 @@
       "level_interval": [
         46,
         53
-      ]
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "deflect20",
+      "level_interval": [
+        46,
+        71
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "deflect22",
+      "level_interval": [
+        46,
+        71
+      ],
+      "weapon_set": 2
     },
     {
       "id": "armour_and_evasion4",
@@ -1176,6 +1337,22 @@
         46,
         100
       ]
+    },
+    {
+      "id": "deflect17",
+      "level_interval": [
+        46,
+        71
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "deflect21",
+      "level_interval": [
+        46,
+        71
+      ],
+      "weapon_set": 2
     },
     {
       "id": "AscendancyDuelist1Style1Choice1Small2",
@@ -1189,14 +1366,24 @@
       "level_interval": [
         46,
         71
-      ]
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "duelist73",
+      "level_interval": [
+        46,
+        65
+      ],
+      "weapon_set": 2
     },
     {
       "id": "elemental_attacks5",
       "level_interval": [
         46,
         71
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "id": "armour_and_evasion13",
@@ -1210,28 +1397,40 @@
       "level_interval": [
         46,
         65
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "id": "elemental_attacks7",
       "level_interval": [
         46,
         71
-      ]
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "duelist72",
+      "level_interval": [
+        46,
+        65
+      ],
+      "weapon_set": 2
     },
     {
       "id": "elemental_attacks1",
       "level_interval": [
         46,
         71
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "id": "elemental_attacks4",
       "level_interval": [
         46,
         71
-      ]
+      ],
+      "weapon_set": 1
     },
     {
       "id": "armour_and_evasion55",
@@ -1795,6 +1994,36 @@
       "level_interval": [
         13,
         71
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemParry",
+      "level_interval": [
+        13,
+        71
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemShatteringParry",
+          "level_interval": [
+            13,
+            71
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemPersistence",
+          "level_interval": [
+            13,
+            71
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemVanguard",
+          "level_interval": [
+            46,
+            71
+          ]
+        }
       ]
     },
     {
