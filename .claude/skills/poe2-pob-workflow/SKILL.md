@@ -118,6 +118,39 @@ For each stage spec:
   (app.solvedexile.com/poe2), which the user also uses. Mention this in the guide header.
 - `build_export_game` → the in-game planner file. Tell the user where it was written.
 
+## 4b. Token budget
+
+Cost is **round trips x context size**, not PoB output size: every call re-reads the whole context.
+Fewer, bigger-in-intent calls beat small cheap ones.
+- **One call per question, not per loadout.** Loop over loadouts/sets inside a `Stage.lua` hook (one spec JSON listing
+  every loadout) instead of `activate` + `stats_get` + `main_skill_set` per loadout.
+  If a hook for the loop is missing, add the mode to `Stage.lua` once instead of repeating manual calls.
+- **Ask for names, not dumps.** `stats_get` with an explicit `names` list; `summary: true` on `build_summary`,
+  `tree_get`, `skills_list`, `items_equipped`; never `build_export` XML (40 KB) just to read it: redirect XML edits to
+  a file in the scratchpad and use `build_import`, and only fetch the code once at the end for `pob.txt`.
+- **Timeouts are why calls got split, and they look like disconnects** (checked 2026-12-18). The host gives each call
+  120 s (`client.py`; only `build_edit_batch`/`anoint_rank` get 310 s), and a read timeout is reported as
+  `[DISCONNECTED] Lost the connection ... check the PoB window`. Seen with `Stage.lua bestsupports`, `setgreedy` and `pools`. The request may still be running in PoB, so **never resend it at once**: `pob_state`
+  once, wait, then retry smaller. Rules: heavy search modes (`bestsupports`, `setgreedy`, `pools`, `supportrank`)
+  get a capped candidate list per call (rule of thumb: a call that took >60 s once gets halved); batch cheap
+  things (`activate`, `ws`, `mainall`, `dumpalloc`) fully, since they finish in seconds. Permanent fix, needs
+  the user's OK because it is the fork repo: pass `_timeout=310` for `stats_get` in `host/pob_mcp/server.py`,
+  then re-run `install.ps1 -NoShortcut -NoHost` and restart the MCP host.
+- **Subagents for long PoB tasks** (the user's idea, 2026-12-18). Worth it for a loop of 30+ PoB calls (a stage-by-stage
+  re-verification, a support search, a full export): the subagent's calls re-read only its own small context and just
+  its summary comes back. Rules: only **one** PoB agent at a time (one PoB window, shared state; don't run PoB agents
+  in parallel, and the main thread must not touch PoB meanwhile); brief it fully (build, loadouts, what to return,
+  scratchpad paths for spec JSONs) because it starts cold (~8k tokens of agent + skills); ask for a short table
+  back and for any files it wrote, not the raw dumps; it must follow the timeout rule above. Not worth it for 1-5
+  quick calls: the cold start costs more than it saves.
+- **Don't re-poll.** No `pob_state` before every call, no repeated `skills_list` /
+  `build_summary` / `items_equipped` unless something changed. `build_edit_batch` already returns before/after stats.
+- **Keep big files out of the main context.** `guide.md` and `site/index.html` are 40-50 KB: grep for the section,
+  then `Read` with offset/limit; don't re-read after editing.
+- **Split long sessions.** One PoB task per session (or hand the loop to the `poe2-build-architect` subagent and take
+  back only its summary). Past ~300 calls or 100k context, write findings to `guide.md`/memory and start fresh.
+- **Verify once, at the end** (`build_issues`, support compat, pools), not after every edit.
+
 ## 5. Rules
 
 - PoB numbers beat memory and estimates. If PoB and a guide site disagree, trust PoB and say so.
