@@ -133,9 +133,8 @@ Fewer, bigger-in-intent calls beat small cheap ones.
   `[DISCONNECTED] Lost the connection ... check the PoB window`. Seen with `Stage.lua bestsupports`, `setgreedy` and `pools`. The request may still be running in PoB, so **never resend it at once**: `pob_state`
   once, wait, then retry smaller. Rules: heavy search modes (`bestsupports`, `setgreedy`, `pools`, `supportrank`)
   get a capped candidate list per call (rule of thumb: a call that took >60 s once gets halved); batch cheap
-  things (`activate`, `ws`, `mainall`, `dumpalloc`) fully, since they finish in seconds. Permanent fix, needs
-  the user's OK because it is the fork repo: pass `_timeout=310` for `stats_get` in `host/pob_mcp/server.py`,
-  then re-run `install.ps1 -NoShortcut -NoHost` and restart the MCP host.
+  things (`activate`, `ws`, `mainall`, `dumpalloc`) fully, since they finish in seconds. Done 2026-12-18: `stats_get` now has a 310 s timeout in the fork (`host/pob_mcp/server.py`; the host install is
+  editable, so a MCP host restart is enough). Heavy hooks still get capped candidate lists: PoB freezes while one runs.
 - **Subagents for long PoB tasks** (the user's idea, 2026-12-18). Worth it for a loop of 30+ PoB calls (a stage-by-stage
   re-verification, a support search, a full export): the subagent's calls re-read only its own small context and just
   its summary comes back. Rules: only **one** PoB agent at a time (one PoB window, shared state; don't run PoB agents
