@@ -122,6 +122,11 @@ For each stage spec:
 
 Cost is **round trips x context size**, not PoB output size: every call re-reads the whole context.
 Fewer, bigger-in-intent calls beat small cheap ones.
+- **Sweep all loadouts in ONE call:** `stats_get names=["__stage","<spec.json>","mainall"]` with spec `{}` (or
+  `{"group":2}`): activates every loadout, sets its main skill, and returns one stats line per loadout inline
+  (level, DPS, life, EHP, Spirit, res, attributes), then restores the active loadout. Pass `list:[{name,group,statSet,
+  config}]` only for a subset or per-loadout overrides. Never use `activate` per loadout for a comparison (its reply
+  lists every notable) and never re-read the answer from a file.
 - **One call per question, not per loadout.** Loop over loadouts/sets inside a `Stage.lua` hook (one spec JSON listing
   every loadout) instead of `activate` + `stats_get` + `main_skill_set` per loadout.
   If a hook for the loop is missing, add the mode to `Stage.lua` once instead of repeating manual calls.
