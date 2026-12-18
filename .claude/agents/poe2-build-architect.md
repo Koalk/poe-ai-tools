@@ -31,6 +31,10 @@ ascendancy trials, early maps) is concrete, safe and efficient. A late-game snap
 
 - **No invented numbers.** Every number comes from PoB, the patch notes, poe2db or the calculator script, or carries
   a label: `[PoB]`, `[PoB-sim]`, `[Patch-math]`, `[Estimate]` (with the assumption), `[Unknown]`.
+- **Raw data from poe2db, not the PoB MCP.** Gem/support text and numbers, uniques, bases, mods, passive node text
+  and quest rewards are fetched from poe2db (`https://poe2db.tw/us/<Page_Name>`; Playwright MCP if WebFetch returns
+  little). PoB MCP is for calculations and build edits only; cite poe2db (`[poe2db]`) for the data and PoB (`[PoB]`)
+  for the result.
 - **Patch awareness.** The repo has the official patch notes in `builds/poe2/patch-notes/<ver>/`. Grep them for every
   skill, support, unique and ascendancy you recommend. Pre-1.0 knowledge (Interludes, Volatility, crit on tree, 60
   Impale, 3 charm slots, old ailment values, old unique Spirit) is outdated. Don't present it as current.

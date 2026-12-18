@@ -7,14 +7,17 @@ description: Look up and verify PoE2 game data (gems, supports, uniques, bases, 
 
 Trust order and URLs: `knowledge/poe2/sources.md`. Never state a PoE2 number from memory alone.
 
+**Raw game data (gems, supports, uniques, bases, mods, node text) is fetched from poe2db, not through the PoB MCP.**
+PoB is for calculations and build edits; its data can lag the patch or carry local patches.
+
 ## Lookup recipes
 
 | Question | First try | Then |
 |---|---|---|
 | Did X change this patch? | `rg -n -i "<x>" builds/poe2/patch-notes/<ver>/` (full notes + new-ascendancies) | poe2db item/gem page "version history" |
-| Gem numbers per level, tags, tier | PoB (`skills_list` / gem data) if PoB supports the version | `https://poe2db.tw/us/<Gem_Name>` (spaces → `_`) |
-| Unique item mods | patch notes (Unique Items, lines 131–554 in 1.0) | poe2db / wiki |
-| Passive node / keystone text | `tree_search` (PoB) | patch notes Passive Tree section, poe2db |
+| Gem numbers per level, tags, tier | `https://poe2db.tw/us/<Gem_Name>` (spaces → `_`) | patch notes; PoB only to see what it models |
+| Unique item mods | poe2db, cross-checked with the patch notes (Unique Items, lines 131–554 in 1.0) | wiki |
+| Passive node / keystone text | poe2db (passive tree / notable page) | patch notes Passive Tree section; `tree_search` (PoB) only for node ids |
 | Quest reward location | `knowledge/poe2/campaign.md` (check `VERIFY` flags) | current campaign guides; check the page's patch/date line |
 | What's strong right now (post-launch) | `https://poe.ninja/poe2/builds` | guide sites |
 | Ascendancy (new in 1.0) | `builds/poe2/patch-notes/1.0.0/new-ascendancies.md` | poe2db ascendancy page after datamine |

@@ -8,6 +8,10 @@ description: How to build, verify and export PoE2 builds through the Path of Bui
 The `pob` MCP server (<https://github.com/Koalk/poe2-pob-mcp> (fork of zediir/poe2-pob-mcp, branch `all-fixes`)) drives the PoB PoE2 **window** the user has open. Edits
 show up live, and Ctrl+Z undoes them in PoB. Nothing is saved unless you call `build_save`.
 
+**Data vs calculation:** use this server for calculations and build edits only. Raw game data (gem/support text and
+numbers, uniques, bases, mods, node text) comes from poe2db (`poe2-research` skill). `skills_list`, `tree_search`
+and `stats_search` find ids and show what PoB models; don't cite them as the source of a fact.
+
 ## 0. Preflight
 
 1. `pob_state`: is PoB running with the bridge? If not, the host tries to start it. If PoB was started without the
