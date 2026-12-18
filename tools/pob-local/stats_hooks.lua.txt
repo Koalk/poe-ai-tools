@@ -1,0 +1,106 @@
+	if args.names[1] == "__stage" then -- local hook: build one leveling loadout from a JSON spec file
+		local dir = (debug.getinfo(1, "S").source:match("^@(.*[\\/])")) or "PoBMCP/"
+		local chunk = assert(loadfile(dir .. "Stage.lua"))
+		return chunk()({ api = api, build = build, recalcNow = recalcNow, outputOf = outputOf, headline = headline, Fail = Fail }, args.names[2], args.names[3])
+	end
+	if args.names[1] == "__clear" then -- local hook: unallocate all non-ascendancy passives
+		local spec, n = build.spec, 0
+		for id, node in pairs(spec.allocNodes) do
+			if not node.ascendancyName and node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then
+				node.alloc = false
+				spec.allocNodes[id] = nil
+				n = n + 1
+			end
+		end
+		spec:BuildAllDependsAndPaths()
+		build.buildFlag = true
+		recalcNow(build)
+		return { cleared = n, headline = headline(build) }
+	end
+	if args.names[1] == "__variant" then -- local hook: pick a multiple-choice ascendancy option
+		local spec = build.spec
+		local res = {}
+		for i = 2, #args.names - 1, 2 do
+			local nodeId, effectId = tonumber(args.names[i]), tonumber(args.names[i + 1])
+			res[#res + 1] = { nodeId = nodeId, effectId = effectId, ok = spec:SwitchVariantNode(nodeId, effectId) and true or false }
+		end
+		spec:BuildAllDependsAndPaths()
+		build.buildFlag = true
+		recalcNow(build)
+		return { variants = res, headline = headline(build) }
+	end
+	if args.names[1] == "__rank" then -- local node-ranking hook (dev checkout only)
+		local res = {}
+		for i = 2, #args.names do
+			local id = args.names[i]
+			local ok, r = pcall(api.build_simulate, { addNodes = { id }, stats = { "CombinedDPS", "TotalEHP", "Life" } })
+			if ok then
+				local s = r.stats or {}
+				local pts = r.applied and r.applied.pointsAdded or 0
+				local function pct(k) return s[k] and s[k].before and s[k].before ~= 0 and (s[k].after / s[k].before - 1) * 100 or 0 end
+				res[id] = { pts = pts, dps = pct("CombinedDPS"), ehp = pct("TotalEHP"), life = pct("Life") }
+			else
+				res[id] = { err = tostring(r) }
+			end
+		end
+		return { values = res }
+	end
+	if args.names[1] == "__greedy" then -- names: "__greedy", steps, weightEHP, maxPts, ids...
+		local steps, w, maxPts = tonumber(args.names[2]), tonumber(args.names[3]), tonumber(args.names[4])
+		local picks = {}
+		local function usedPts()
+			local u = 0
+			for _, n in pairs(build.spec.allocNodes) do if not n.ascendancyName and n.type ~= "ClassStart" then u = u + 1 end end
+			return u
+		end
+		local budget = steps
+		for _ = 1, 200 do
+			maxPts = math.min(maxPts, budget - usedPts())
+			if maxPts <= 0 then break end
+			local best, bestScore, bestPts
+			for i = 5, #args.names do
+				local id = args.names[i]
+				local node = build.spec.nodes[tonumber(id)]
+				if node and not node.alloc then
+					local ok, r = pcall(api.build_simulate, { addNodes = { id }, stats = { "CombinedDPS", "TotalEHP" } })
+					if ok and r.applied and r.applied.pointsAdded and r.applied.pointsAdded > 0 and r.applied.pointsAdded <= maxPts then
+						local s = r.stats
+						local function pct(k) return s[k] and s[k].before and s[k].before ~= 0 and (s[k].after / s[k].before - 1) * 100 or 0 end
+						local score = (pct("CombinedDPS") + w * pct("TotalEHP")) / r.applied.pointsAdded
+						if not bestScore or score > bestScore then best, bestScore, bestPts = id, score, r.applied.pointsAdded end
+					end
+				end
+			end
+			if not best then break end
+			api.tree_allocate({ nodes = { best } })
+			recalcNow(build)
+			t_insert(picks, { id = best, name = build.spec.nodes[tonumber(best)].dn, pts = bestPts, score = bestScore })
+		end
+		local used = 0
+		for _, n in pairs(build.spec.allocNodes) do if not n.ascendancyName and n.type ~= "ClassStart" then used = used + 1 end end
+		return { values = { picks = picks, used = used } }
+	end
+	if args.names[1] == "__dbg" then -- local debug hook (dev checkout only)
+		local env = build.calcsTab.mainEnv
+		local wd = env and env.player.weaponData1 or {}
+		local ms = env and env.player.mainSkill
+		local il = {}
+		for k, v in pairs(env and env.player.itemList or {}) do il[k] = v and v.name or false end
+		local slots = {}
+		for _, s in ipairs(build.itemsTab.orderedSlots) do
+			if s.slotName:match("^Weapon") then slots[s.slotName] = { sel = s.selItemId, ws = s.weaponSet } end
+		end
+		return { values = {
+			weaponSet = env and env.weaponSet, activeSetWS = build.itemsTab.activeItemSet.weaponSet,
+			wdType = wd.type, wdPhysMin = wd.PhysicalMin, wdPhysMax = wd.PhysicalMax, itemList = il, slots = slots,
+			msName = ms and ms.activeEffect.grantedEffect.name, msDisabled = ms and ms.disableReason,
+			msStatSet = ms and ms.activeEffect.statSet and ms.activeEffect.statSet.label,
+			msAttack = ms and ms.skillFlags and tostring(ms.skillFlags.attack), msDisable = ms and ms.skillFlags and tostring(ms.skillFlags.disable),
+			msW1Attack = ms and ms.skillFlags and tostring(ms.skillFlags.weapon1Attack), msUnarmed = ms and ms.skillFlags and tostring(ms.skillFlags.unarmed),
+			msWT = ms and ms.activeEffect.grantedEffect.weaponTypes, wdCannot = env and env.player.weaponData1.cannotUseGemTag,
+			msW1 = ms and ms.weapon1Flags, msW2 = ms and ms.weapon2Flags,
+			msTypes = ms and ms.skillTypes, msW1Cfg = ms and ms.weapon1Cfg and ms.weapon1Cfg.flags,
+			mhOut = env and env.player.output.MainHand and { AverageHit = env.player.output.MainHand.AverageHit, PhysicalMin = env.player.output.MainHand.PhysicalMin, PhysicalMinBase = env.player.output.MainHand.PhysicalMinBase } or "noMainHand",
+			outPhysMinBase = env and env.player.output.PhysicalMinBase,
+		} }
+	end

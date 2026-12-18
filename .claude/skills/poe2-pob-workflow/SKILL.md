@@ -5,13 +5,13 @@ description: How to build, verify and export PoE2 builds through the Path of Bui
 
 # PoE2 Path of Building Workflow
 
-The `pob` MCP server (<https://github.com/zediir/poe2-pob-mcp>) drives the PoB PoE2 **window** the user has open. Edits
+The `pob` MCP server (<https://github.com/Koalk/poe2-pob-mcp> (fork of zediir/poe2-pob-mcp, branch `all-fixes`)) drives the PoB PoE2 **window** the user has open. Edits
 show up live, and Ctrl+Z undoes them in PoB. Nothing is saved unless you call `build_save`.
 
 ## 0. Preflight
 
 1. `pob_state`: is PoB running with the bridge? If not, the host tries to start it. If PoB was started without the
-   "+ Claude" shortcut, ask the user to restart it with that shortcut.
+   "+ Claude" shortcut, ask the user to restart it with that shortcut. Full start/restart steps and the post-update patch script: AGENTS.md, "Starting PoB with the MCP".
 2. **Check game-version support.** PoB must support the patch you are building for (see the version stamp in
    `knowledge/poe2/README.md`). If it doesn't (e.g. 1.0 before PoB adds it), all PoB numbers are on the old patch:
    label them `[PoB-sim]` and use the `poe2-patch-theorycraft` skill for the deltas. Content that only exists in the new
