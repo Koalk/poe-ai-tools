@@ -210,3 +210,55 @@ Final numbers `[PoB-dev]`, Standard Boss Lv 83. Guide, PoB code, planner files a
 
 Still open: `VERIFY-set-dup`, Q19, the Lv 65 gate estimate (needs a Lv 65 pivot loadout in PoB), the PoB build file
 itself is not saved yet (ask first).
+
+---
+
+## 3. Candidate: dual-Greentusk trigger set (added 2026-12-15, **pending in-game test**; guide.md unchanged)
+
+**Idea (user):** Set 2 holds two Greentusks (unique 1H Sanctuary Sword, level 10, Str 11 / Dex 15). Its only job is to
+apply Parried in an area and bank Frenzy Charges; the damage comes from the other sets. Chain: **Engage → buff skill
+(Prowess, or Bloodied Blade) → swap → damage skill**. It replaces Parry's dash-and-channel as the Parried source and
+could also serve clear (Cyclone or Charged Slash on the 2H set, entered in both stances).
+
+**Item text `[PoB-dev ModItemExclusive.lua, poe2db]`:** "Engage applies Parried on Hit while in Off-hand" · "Hits do not
+remove the Parried Debuff while in your Main Hand" · "All Hits count as Consuming the Parried Debuff while in your Main
+Hand" · Parried lasts +1 s. Only **Engage** is named as an applier; Gladiator's Prowess and Slicing Winds have no
+"apply Parried" line (Prowess consumes it; Slicing Winds spends all charges for a buff).
+
+**Data `[PoB-dev]`:** Engage is Tier 1, 1H/2H swords. Frenzy Charges per consume: **1 at gem level 1, 2 at gem levels 8-10**
+(char level 26 / 31 / 36); poe2db says the range is 1-3, higher levels `[Unknown]`. Prowess consumes **1** charge (both
+stances + explosions + Sand Disks), Tier 9, dual-wield only, gem level 9 = char level 31, level 10 = 36. Mana at gem
+level 9 / 10: Engage 26 / 29, Prowess 24 / 26. Cyclone: Tier 7, "Dual Swords, Two Hand Sword", gem level 7 = char level 22;
+in Blood or Sand Stance it sends blood waves / sand disks for the first seconds of the channel.
+
+**Result of the user's own test (2026-12-15): a stance entered in one weapon set survives into the next skill even if that
+skill uses another set.** This answers Q19, and the old objection to a dual-sword support set (stance hand-off) is gone.
+(guide.md L1367-1369 and L1617-1619 still call Q19 open; not yet updated.)
+
+**Also from the user:** two 1H swords grant Parry, but not the active dash-and-apply version a shield gives; with
+Greentusk that doesn't matter, Engage applies Parried.
+
+### Cyclone reopened for clear (explicit)
+Cyclone was rejected on 2026-12-13 ("too tricky to keep clear speed up"; PoB: plain Cyclone about half of Charged Slash,
+`[LADDER]` most common main skill at Lv 20-40). New evidence: stances survive set swaps and a trigger set can enter Blood
+and Sand Stance in one move (Prowess with a charge). Blood-Enhanced Cyclone showed 75.7k at Lv 85 in PoB, probably
+over-counted; Sand-Enhanced 7.6k. **Not adopted**; only a test candidate for Set 3 clear.
+
+### Lv 31-36 kit to test (gem level 9, area ~32-35; 10 from char level 36)
+| Set | Weapons | Skills |
+|---|---|---|
+| 2 (trigger) | 2 x Greentusk | **Engage** (2 charges per consume at gem 8+), **Gladiator's Prowess** (consumes 1 charge, both stances), Intimidate |
+| 1 (boss) | 2H sword | Perforate, Bloodied Blade (spends 1 charge: Blood Stance) |
+| 3 (clear) | 2H sword | Charged Slash (current); Cyclone as the test alternative |
+
+Chains: **boss** Engage (Parried + 2 charges) → Prowess (1 charge: both stances, bleed explosion) → swap Set 1 → Perforate;
+the spare charge → Bloodied Blade. **Clear** Engage on the pack → Prowess → swap Set 3 → Cyclone or Charged Slash.
+Gem supply is the limit at this level: one guaranteed Lesser Jeweller's Orb, Prowess needs a level 9 uncut skill gem
+(area 32-33), and Perforate/Charged Slash come first in the cut order.
+
+### Tests (in this order)
+1. Engage with off-hand Greentusk: does the explosion put Parried on the whole pack, or only the struck target?
+2. Charges per Engage with both swords (expected 2 at gem 8+); do both weapon hits count?
+3. Parried duration with two copies (+1 s each, or +1 s total)?
+4. Prowess with main-hand Greentusk: does every hit explode without removing Parried?
+5. Cyclone / Perforate entered from both stances after the swap: does it fire waves and disks?

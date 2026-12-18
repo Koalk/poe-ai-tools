@@ -6,9 +6,10 @@ Run it after every `install.ps1` (which overwrites the bridge) and after every P
 data files). It is idempotent. Backups of changed data files go next to them as `*.orig`.
 
 1. Sword skill baseFlags (data): PoB 0.26.0 still ships empty `baseFlags` for Perforate, Charged Slash,
-   Engage, Bloodied Blade, Earthrend, Sand Scour and 2H Sword Slash, so they ignore the weapon (Perforate
-   24,979 DPS instead of 63,566 on the Storm Blade build). The correct flags are copied from a patched dev
-   checkout (`--dev-src`), only into blocks that are empty.
+   Engage, Bloodied Blade, Rending Dash, Eviscerate, Earthrend, Sand Scour and 2H Sword Slash, so they ignore the
+   weapon (Perforate 24,979 DPS instead of 63,566 on the Storm Blade build). The correct flags are copied from a
+   patched dev checkout (`--dev-src`), only into blocks that are empty. Eviscerate was added to the dev checkout
+   on 2026-12-18 (attack, melee, area); a skill missing there stays empty, so check new sword skills first.
 2. Bridge hooks: `Stage.lua` (loadout generator) and the `__stage/__clear/__variant/__rank/__greedy/__dbg`
    hooks in the bridge's `stats_get`, see AGENTS.md.
 """
@@ -31,7 +32,8 @@ def _read(path: Path) -> tuple[str, bool]:
 
 def _flag_blocks(text: str) -> dict[str, tuple[int, list[tuple[int, int, str]]]]:
     out = {}
-    for m in re.finditer(r'\nskills\["(\w+)"\] = \{(.*?)\n\}\n', text, re.S):
+    # The lookahead leaves the newline for the next skill's match; consuming it skipped every other skill.
+    for m in re.finditer(r'\nskills\["(\w+)"\] = \{(.*?)\n\}(?=\n)', text, re.S):
         blocks = [(b.start(1), b.end(1), b.group(1))
                   for b in re.finditer(r"baseFlags = \{(.*?)\n\t\t\t\},", m.group(2), re.S)]
         out[m.group(1)] = (m.start(2), blocks)

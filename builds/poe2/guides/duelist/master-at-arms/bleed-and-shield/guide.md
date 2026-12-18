@@ -1,8 +1,78 @@
-# Storm Blade Duelist: Charged Slash campaign → bleed sword and board, PoE2 1.0.0 league starter
+# Storm Blade Duelist: Perforate + Eviscerate, Act 4 → early maps (Greentusk variant), PoE2 1.0.0
 
 > **Update log (newest first).** This is the only change history. The public page ([site/index.html](site/index.html))
 > is a one-page sheet of the *current* plan with a single "Updated <date>" line: when the build changes, rewrite the
 > affected parts of the page (no log there) and re-embed `pob-leveling.txt`. Keep guide, page and PoB code in step.
+> - **2026-12-18 (sets re-planned: Set 2 = Parry only, Eviscerate on Set 1, Set 3 unused):** your call: you stand on Set 1
+>   nearly always and use Set 2 for about a second per Parry, so defence on Set 2 vanished when you swapped out and
+>   Eviscerate on Set 3 added a swap. **(1)** Eviscerate and Rending Dash moved to **Set 1**: PoB gives Eviscerate
+>   10,113 / 13,970 DPS on Set 1 vs 8,664 / 12,131 on the old Set 3 tree (01 / 02), so Set 3's tree was worth less. Set 3 is empty.
+>   **(2)** Set 2's armour / evasion / Defiance / Saqawal's / Tarcus / Feel no Pain removed (~15 points that never counted
+>   in the life / EHP figures); the points now buy Parried debuff nodes (Reverberating Parry, Reprisal in 02) chosen by
+>   path cost: Parried magnitude +40% → +81% (01) / +117% (02), duration +65% → +65% / +93% `[Estimate]`, pending test P6.
+>   **(3)** No persistent defence added (set points can't be moved to Set 1 or the trunk: separate pools). Perforate
+>   unchanged (14.9k / 20.8k), life 1,433 / 1,639 (PoB reads one level higher). PoB code, both planner files and the
+>   public page updated (page republish: see below).
+> - **2026-12-18, outputs (the route is now Perforate + Eviscerate):** your call: the PoB code, planner files and
+>   public page hold **only** the new loadouts. `pob-leveling.txt` = one build, 3 loadouts built from Koalkado:
+>   **01 Acts 4-5 Lv 60**, **02 Act 6 to early maps Lv 72**, **03 Greentusk variant Lv 72**; the old 11 loadouts
+>   (Charged Slash route, bleed pivot) and both old planner files are gone (git history keeps them). New planner files:
+>   `game/Storm Blade Duelist - Perforate Eviscerate.build` (01 from Lv 52, 02 from Lv 61) and `game/Storm Blade
+>   Duelist - Greentusk variant.build`. Trees fit both pools (54 / 66 regular, 26 / 30 per set + the free mastery);
+>   Set 2's dead nodes removed; Sets 1-3 filled by a per-set greedy search `[PoB]`. 02 takes **Vaal Artefacts**
+>   (aggravated bleed: Perforate +35% while up; Karui +14% life instead). Numbers on your Act 4 gear, Rage 30:
+>   Perforate 14.9k / 20.8k, Eviscerate 8.7k / 12.1k DPS, life 1,421 / 1,626 `[PoB]`. Found: the Dex gems want 92 / 116
+>   Dex, you have 82. Section below renamed and given the loadout table; "Current plan (2026-12-14)" is now history.
+> - **2026-12-18, second pass (what PoB can't compute):** audit of every "±0" result: gem stats against PoB's stat maps
+>   and calc code, all allocated tree lines against `ModCache.lua`, item lines via `build_issues`; table in
+>   [research §1b](research/eviscerate-interim-2026-12-18.md#1b-does-nothing-vs-pob-doesnt-compute-it-audit-second-pass).
+>   Found a bug in `tools/pob-local/apply_local.py` (its regex skipped every other skill): Eviscerate, Haemorrhage, the
+>   gem Rending Dash, Gladiator's Prowess and the 1H sword attacks still had empty `baseFlags`; fixed and re-applied.
+>   With flags, Heavy Swing (+17%) and Concentrated Area (+31%) **do** work on Eviscerate → its supports are now
+>   **Brutality II + Concentrated Area + Heavy Swing** (3,559 per Strike at full Rage, Rage-independent; Rageforged
+>   3,637 but only at full Rage and it spends 10). Burst ≈ 11k / 24k / 38k for 1/2/3 charges. Your tree vs loadout 06
+>   corrected to Eviscerate **+30%** per Strike (was +76%, flagless). Measured stand-ins `[PoB-sim]`: Open Wound
+>   **+14.2% to everything** on a bleeding boss; Herald of Blood's unapplied bleed bonus +3.1%; aggravated bleed
+>   (Compound Fracture) +30.7% while it's up. Genuinely 0 for this build: Practiced Combo, Tear, Excision. Really
+>   worse: Deep Cuts (−9% Perforate, −26% Eviscerate).
+> - **2026-12-18 (your character, Perforate + Eviscerate interim):** from about Act 3 end you play a Lowepe-style
+>   Perforate build (Bushwhack Pin + Combat Frenzy for Frenzy Charges, Bloodied Blade → Perforate). Character Koalkado
+>   (Lv 51, mid Act 4) imported and reviewed in PoB 0.26.0 (local patch re-applied; Eviscerate's empty `baseFlags`
+>   added to it). New section [Current route](#current-route-2026-12-18-perforate--eviscerate-act-4--early-maps), evidence
+>   in [research/eviscerate-interim-2026-12-18.md](research/eviscerate-interim-2026-12-18.md). Findings: Perforate
+>   supports Brutality II + Concentrated Area + Close Combat I **+58%** over Brutality II / Deep Cuts / Open Wound
+>   (Deep Cuts −9%; Open Wound unmodelled, moved to Bloodied Blade); Eviscerate fits as the **boss burst**, fed by
+>   **Parry → Engage** (2 charges at gem 8-15) instead of Greentusk; on one target a charge is worth ~3× more in
+>   Eviscerate than in Bloodied Blade, in packs the reverse. **Your tree beats this guide's loadout 06 for this plan**
+>   (same gear: Perforate +6%, Eviscerate per Strike +76% [corrected to +30% in the second pass], EHP −12%). Set 2 has ~5 points that do nothing (Bravado,
+>   Empowered Attack Damage, cooldown nodes); Set 3 has 14 unspent. Safety: resistances read fire 5 / cold −20 /
+>   lightning 1 at the Act 4 penalty. Loadouts, planner files and the public page **not changed** (the guide's route
+>   below stays documented until you decide).
+> - **2026-12-15 (offence-first trees, 03-11):** your call at Lv 37: loadouts 04-05 spent ~22 points on defence
+>   (Battle-hardened, Strong Chin, Insulated Treads, Tolerant Equipment, Careful Consideration, three res notables) and
+>   0 of 50 Lv 45 ladder Charged Slash Master at Arms take any of them
+>   ([research/tree-priorities-2026-12-15.md](research/tree-priorities-2026-12-15.md): ladder and three creator trees
+>   put Remorseless, Ricochet, Overwhelm, Colossal Weapon, Ripping Blade, Spirit of Daresso, Heavy Blade first; the first
+>   real defence comes in the Act 3-6 tree or later). **Every loadout 03-11 re-planned**: the notables that enable the
+>   build come first, defence arrives as a few milestones, resistances come from gear. New order `[PoB-dev tree]`:
+>   03 Prolonged Assault (Careful Consideration gone) · 04 **Crushing Judgement** (Brinerot Ferocity, Mutewind Agility
+>   gone) · 05 **Colossal Weapon** (Set 1, moves to Set 3 at 06), **Ripping Blade, Spirit of Daresso** (no Redblade
+>   Discipline, Path of the Renegade, Tolerant Equipment, Insulated Treads, Strong Chin, Battle-hardened; Prolonged
+>   Assault stays) · 06 **Feel no Pain, Heavy Blade**, Non Lethal / Perfectly Placed Knife / Staggering Wounds / Slicing
+>   Stance (Set 1), Reverberating Parry (Set 2), no Backup Plan · 07 **Singular Purpose**, Strong Chin, Tolerant
+>   Equipment · 08 the defence returns: Afterimage, Defiance, Backup Plan, Careful Consideration, Insulated Treads,
+>   Traditions of Combat · 09 Knight of Izaro and Tarcus, Redblade Discipline, Defensive Styles · 11 Untouchable (PoB: Battle-hardened)
+>   (dropped: Knight of Chitus, General's Bindings, Leather Bound Gauntlets, Impenetrable Shell, Swift Blocking,
+>   Mutewind Agility, Brinerot Ferocity, Path of the Renegade). Loadout 07 now has 15 set-only nodes per set (was 14).
+>   **08 → 10 and 09 → 11 still refund no regular node** (Set 3 is dropped; Singular
+>   Purpose is now one of the Set 3 / Ruin nodes that leave). PoB code and both planner files re-exported.
+>   **Not re-measured:** the DPS / EHP / resistance figures below are from the 2026-12-14 trees. No PoB window was
+>   opened for this update, so treat them as `[Estimate]` for the new trees (damage should be at or above them, EHP
+>   and resistances at or below until the gear catches up) and re-run before anything is decided on them.
+>   Also: your test answered **Q19**: a stance entered in one weapon set **survives into the next skill even if that skill
+>   is on another set**, so Bloodied Blade → Charged Slash across sets works. The dual-Greentusk trigger set
+>   ([research/set3-and-gladiators-prowess.md](research/set3-and-gladiators-prowess.md) §3) is a candidate only, pending
+>   in-game tests; Cyclone stays rejected for now.
 > - **2026-12-14 (Set 2 = Parry, not defence):** your call: Set 2 is only up for the Parry and the warcry, so its
 >   spare points go to Parry nodes. **Full Counter** (+30% Parried duration, +20% Parry area) moves from 06 to **03**
 >   (Strength shared with Set 1 → Parry Debuff Duration → Full Counter, replacing 3 armour/evasion fills); 04-05 keep
@@ -100,9 +170,127 @@
 > **Launch review 2026-12-12 (player feedback at Lv 12):** see [What changed on 2026-12-12](#what-changed-on-2026-12-12)
 > and [research/community-1.0-launch.md](research/community-1.0-launch.md) (poe.ninja + creator guides, with trust tags).
 
+## Current route (2026-12-18): Perforate + Eviscerate, Act 4 → early maps
+
+What you play from about Act 3 end (character Koalkado, Lv 51 mid Act 4): Lowepe's Act 3-6 bleed Perforate base plus
+the weapon sets and Parry, with Eviscerate added as a boss burst **before** Greentusk. Evidence and every number:
+[research/eviscerate-interim-2026-12-18.md](research/eviscerate-interim-2026-12-18.md) (`[PoB]` on your imported
+character, Standard Boss Lv 45, Act 4 penalty). PoB code, planner files and the public page follow this section
+(loadouts table below). The next section (Charged Slash clear, three-set route) is history: kept for its reasoning.
+
+**First: resistances.** PoB reads fire 5%, cold −20%, lightning 1% at the Act 4 penalty. Take the +5% resistance
+options in the Halls of the Dead and at Qimah (Interlude), and buy/craft resistances on rings, helmet, gloves and body
+before any damage upgrade. Keep Bushwhack (it's the Pin that feeds Combat Frenzy).
+
+### Frenzy Charges: where they come from (max 3)
+| Source | Gives | When |
+|---|---|---|
+| Combat Frenzy + Pin (Bushwhack) | 1 (+30% chance of 2, Charge Profusion I) | at most once per 7.1 s: the limit on bosses |
+| Rending Dash (unique) kills | 1 per kill, more for magic/rare | packs: finish low-life enemies with it |
+| **Parry (Set 2) → Engage** | **2 per Parried** at gem level 8-15 (1 below 8, 3 from 16) | bosses and rares: the Greentusk-free battery |
+
+Bloodied Blade **spends a charge by itself** whenever you hold one `[Estimate]`. A charge is worth several times more
+in Eviscerate (≈ 11k) than in Bloodied Blade (≈ 1k) on one target, and the reverse in packs (Blood Stance makes BB explode on every
+target and Perforate nova on every enemy). Other weapon types add nothing here: a spear's Disengage does what Engage
+already does, bows/talismans have no fitting source. Blood Rage (Rage → charges) is optional and conflicts with
+Rageforged.
+
+### Combos
+- **Packs:** Bloodied Blade (spends a charge: Blood Stance) → Perforate. Rending Dash the survivors to refill charges.
+  With 3 charges and a big pack or a rare: Eviscerate instead.
+- **Bosses:** Bloodhound's Mark + Intimidate once. Then loop:
+  1. **Parry → Engage** (+2 charges) → **Eviscerate** (2-3 charges, ≈ 24-38k burst `[Patch-math]`).
+  2. **Parry → Bloodied Blade** (consumes Parried: Blood Stance with 0 charges) → **Perforate** (bleed lasts 7.3 s).
+  3. Rending Dash once the boss bleeds (Blood Loss cash-in). Recast Perforate before the bleed runs out.
+  Charges from Combat Frenzy go to Eviscerate. Always Eviscerate **before** Bloodied Blade, or BB eats the charge.
+
+### Weapon sets
+You stand on Set 1 almost all the time and are on Set 2 for about a second per Parry, so Set 2 holds only what acts
+while you Parry, and everything else sits in the shared tree or Set 1. Decided 2026-12-18 (see the update log).
+| Set | Weapons | Pin these skills | Nodes | Mastery |
+|---|---|---|---|---|
+| 1: damage | 2H sword | Bloodied Blade, Perforate, **Eviscerate, Rending Dash** | 2H damage ×11, Overwhelm, Colossal Weapon, Singular Purpose, Smash (02): unchanged | Conviction |
+| 2: Parry | 1H sword + buckler | Parry, Engage, Intimidate | **Parry-debuff nodes only**: no armour, evasion, Defiance, Saqawal's, Knight of Tarcus, Feel no Pain | Determination |
+| 3: unused | (same 2H, Sword Slash placeholder) | none | none (its 26 / 30 set points stay unspent) | none |
+
+- **Why Eviscerate moved from Set 3 to Set 1:** PoB, same gear, Eviscerate on Set 1 vs on the old Set 3 tree: 10,113 vs
+  8,664 DPS (01) and 13,970 vs 12,131 (02) `[PoB]`, so the Set 3 tree was worth less than Set 1's. It also saves a swap per
+  loop: Parry/Engage (Set 2) → Eviscerate / Bloodied Blade / Perforate (all Set 1).
+- **Why defence left Set 2:** the life / EHP / resist numbers in this guide are Set 1's, so Set 2's armour, evasion and
+  Defiance never counted and vanished the moment you swapped out. They were ~15 of Set 2's points. Pools are separate
+  (regular points pay the shared tree, each set its own points), so those points cannot be moved to Set 1 or the
+  trunk; they went to Parry-debuff nodes instead. Nothing persistent was lost. No persistent defence was added: the
+  tree stays offence-first (offence first, resistances from gear).
+- **Pin every skill to one set.** A skill on "any set" fires from the set you're in, so after a Parry it would swing
+  the 1H sword with Set 2's tree.
+- **Set 2 picks** `[Estimate]` (PoB models no Parried values; chosen by path cost per Parried magnitude / duration /
+  area point, weights 1 / 0.4 / 0.25, Intimidate effect 0.15): 01 = Full Counter, Volatile Catalyst, Reverberating
+  Parry, Knight of Chitus, Grandstanding + paths (25 nodes): Parried magnitude +81%, duration +65%. 02 = the same minus
+  Chitus / Grandstanding plus **Reprisal** (13 nodes of path): magnitude +117%, duration +93%. Before: +40% / +65%.
+  If magnitude scales Parried's base 50% more damage taken, that is ×1.905 / ×2.085 instead of ×1.70 while the debuff
+  is up. Depends on test P6 (does the debuff keep its magnitude after you swap to Set 1?). If it does not, move
+  Reprisal, Reverberating Parry and Volatile Catalyst into Set 1 and the shared tree.
+- **Set 3, later** (warcry set idea): the Empowered-attack nodes only pay on the set you swing from, so they would
+  need Set 1 or a Set 3 that also holds Eviscerate: Crushing Fear 4 points, Bolstering Yell 7, Vocal Empowerment 8
+  (path costs from the shared tree). Warcry-effect nodes (cooldown, area, duration) belong on the set that casts it.
+
+### Supports (what you can cut now; T = support tier)
+| Skill | Supports | Why `[PoB]` |
+|---|---|---|
+| Perforate | **Brutality II, Concentrated Area, Close Combat I**; Heavy Swing (T4) replaces Close Combat I when you have one | 6,291 → 6,930 vs 3,979 now. Deep Cuts −9% (really worse: it cuts the hit, and the Blood Stance hit is most of the damage). For pack-heavy play: Brutality II, Heavy Swing, Close Combat I (5,955, full area). Compound Fracture is a test candidate for the Close Combat slot (+30.7% while the bleed is aggravated, uptime `[Unknown]`) |
+| Eviscerate | **Brutality II, Concentrated Area, Heavy Swing**; 4th: Close Combat I or Culling Strike I | 2,724 per Strike at Rage 0, 3,559 at full Rage (unsupported 1,241 / 1,630). Rageforged instead of Heavy Swing: 3,637 at full Rage but 2,042 at Rage 0, and it spends 10 Rage. In packs, Close Combat I replaces Concentrated Area if Eviscerate stops reaching targets (the −50% area may shrink its zone `[Unknown]`) |
+| Bloodied Blade | **Open Wound**, Rapid Attacks I | Open Wound = **+14.2% to all your damage** on a bleeding boss `[PoB-sim]` (PoB itself shows ±0: unmodelled). Needs the boss to count as bleeding *from BB*; if the in-game test says no, put it on Perforate instead of Close Combat I (≈ +2%) |
+| Engage | none needed (Charge Profusion if you have a spare copy) | only the charges matter; keep the gem at level 8+ |
+| Combat Frenzy | Charge Profusion I | as now |
+| Rending Dash | Second Wind I, Cooldown Recovery I | more dashes = more kills = more charges |
+| Parry | Shattering Parry, Prolonged Duration I, Armour Demolisher I | duration = time for the follow-up |
+
+### Loadouts (PoB `pob-leveling.txt`, planner files in `game/`)
+Built from Koalkado's Lv 51 tree (it beat this guide's old loadout 06 on the same gear: Perforate +6%, Eviscerate per
+Strike +30%, EHP −12%). Numbers `[PoB]` on your Act 4 gear, standard boss, Rage 30, leeching, enemy bleeding.
+
+| Loadout | Pools | Shared tree | Set 1 (all damage skills) | Set 2 (Parry only) | Perforate / Eviscerate / life |
+|---|---|---|---|---|---|
+| **01 Acts 4-5 Lv 60** (from Lv 52) | 54 + 26/set | Armed to the Teeth, Guts and Glory, Voracious, Readied Recovery, Fortifying Blood, Goring, Heavy Weaponry, Backup Plan, 3× Rage on Hit | Overwhelm, Colossal Weapon, Singular Purpose, Greatsword, Blazing Arms, Mass Hysteria, Bloodletting, 2H damage | Full Counter, Volatile Catalyst, Reverberating Parry, Knight of Chitus, Grandstanding + paths (25 nodes) | 14.9k / 10.1k / 1,433 |
+| **02 Act 6 to early maps Lv 72** (from Lv 61) | 66 + 30/set | + Stomped, Tempered Defences; Traditions of Combat → **Vaal Artefacts** | + Smash | Full Counter, Volatile Catalyst, Reverberating Parry, **Reprisal** + paths (30 nodes) | 20.8k / 14.0k / 1,639 |
+| **03 Greentusk variant Lv 72** | as 02 | as 02 | as 02 | as 02, Greentusk in the off-hand instead of the buckler | same in PoB (the gain is charges) |
+
+- Set 3 is empty in all three loadouts. PoB's auto level reads one higher than before (63 / 71) because of the point
+  count it uses; the pools above still fit (shared 54 = 54 regular at Lv 60; Set 1 27 and Set 2 26 incl. the free mastery).
+- Set 1 keeps the Perforate-greedy picks; Set 2 comes from the path-cost solver described under "Weapon sets" (the old
+  greedy EHP picks are gone). Bloodletting is in Set 1 only.
+- Eviscerate burst per cast at Lv 72 ≈ 23k / 48k / 78k for 1 / 2 / 3 charges `[Estimate: PoB per Strike × Strike
+  multiplier, attack speed unchanged, scaled +15% from the 2026-12-18 morning figures]`. Eviscerate at Rage 0 ≈ 7.7k / 10.6k DPS `[Estimate]`.
+- **Dexterity:** Combat Frenzy, Engage and Charge Profusion need 92 Dex (01 gem levels) / 116 (02); you have 82.
+  Dex on rings/amulet, or keep those gems a few levels lower.
+- Resistances read negative in 01/02 because the loadouts carry your Act 4 gear; the gear plan above still applies.
+
+### Greentusk (loadout 03)
+Greentusk (1H Sanctuary Sword, Lv 10: "Engage applies Parried on Hit while in Off-hand", "Hits do not remove the Parried
+Debuff while in your Main Hand" `[poe2db]`) goes in Set 2's **off-hand**, with your 1H sword in the main hand: Engage
+alone gives the charges, so the boss loop becomes Engage → Eviscerate → Engage → Eviscerate. A second Greentusk in the
+main hand keeps Parried on the boss (Lowepe's endgame). PoB shows the same DPS as 02 because it models neither the charge
+loop nor Parried uptime. If PoB-side scaling falls short later, the endgame step is Lowepe's (Giant's Blood, two 2H in
+Set 1); not planned yet.
+
+### What PoB can't compute (so the numbers above are partly inferred)
+Not modelled, with the inference used: Eviscerate's 3 Strikes per charge (multiplied by hand) · Open Wound (+14.2%,
+measured with a stand-in mod) · Herald of Blood's bleed bonus (+3%) · Compound Fracture's aggravation (+30.7% while up)
+· Rageforged's 10-Rage spend · how many of Perforate's 5 Blood Waves hit one boss · Conviction's double Final Strike ·
+Parried magnitude / duration values (Set 2 picks) · Determination's +1 s Parried. Practiced Combo, Tear and Excision really do nothing for this build.
+Table: [research §1b](research/eviscerate-interim-2026-12-18.md#1b-does-nothing-vs-pob-doesnt-compute-it-audit-second-pass).
+
+### Test in game
+P6: does the Parried debuff keep the magnitude / duration it got in Set 2 after you swap to Set 1? · Conviction's double Final Strike on Perforate · BB auto-spending a held
+charge · Engage charges per Parry at your gem level · Pin (and so Combat Frenzy) on bosses · "Leeching" uptime at full
+life · resistances in the character sheet match PoB · Open Wound on BB still applies while Perforate's bleed is the
+active one (boss damage with/without the gem) · how often a boss is Heavy Stunned (Compound Fracture's uptime) · how many
+Blood Waves hit a single boss · Eviscerate's reach with Concentrated Area in packs.
+
 ## Current plan (full review 2026-12-14)
 
-This section is the plan to play. Dated sections further down keep the reasoning and the older measurements; where a
+**History since 2026-12-18:** the route is the section above; PoB loadouts, planner files and the public page no
+longer follow this one. Dated sections further down keep the reasoning and the older measurements; where a
 number or pick there disagrees with this section, this section wins. Evidence and test details:
 [research/review-2026-12-14.md](research/review-2026-12-14.md). All numbers `[PoB-dev]`, Standard Boss Lv 83 config per
 loadout, quest rewards ticked only up to the loadout's act (so Spirit is 30 to Act 2, 60 in Acts 3-4, 100 from
@@ -133,12 +321,16 @@ enforce the pools: its level estimate only checks shared + the largest set.)
 | **3: clear** | **the same 2H sword** (equip it in both slots) | Charged Slash | elemental branch: Forces of Nature, Lightning Penetration, 5 Elemental Attack Damage, **Flash Storm** (+ a Strength path node at 03) (9 / 8 / 8) | Overwhelm chain + Colossal Weapon + elemental branch (Flash Storm until 07) (15 / 14 / 12 / 12) | **dropped** | Ruin (Strike splash) |
 
 - Bosses: stance entry (Bloodied Blade) and payoff (Perforate) sit on the **same set**, so they don't depend on a set
-  swap keeping the stance (Q19). Packs: Bloodied Blade (Set 1) → Charged Slash (Set 3) crosses sets; if the swap ends
-  Ready Stance in game, plain Charged Slash taps still clear, or pin Bloodied Blade to Set 3 too.
+  swap keeping the stance (Q19, answered 2026-12-15: it does). Packs: Bloodied Blade (Set 1) → Charged Slash (Set 3) crosses
+  sets and the stance carries over.
 - Why not one shared 2H chain? It would cost 7 regular points taken from defence (+39% Perforate at Lv 65); an option
   for later, not the plan.
 
 ### Weapon set points per loadout (two pools)
+
+> **Superseded in part (2026-12-15):** the "Take in every set" and "Spare set points" columns below describe the
+> 2026-12-14 trees with their defence nodes. The loadouts were re-planned offence-first; the counts per pool still follow
+> the same rules, but read the node lists from the PoB code (or the planner files) and the log entry above.
 
 **Regular points** = level − 1 + 1 (ascendancy "Passive Points" node) − 6 (Manifold Master converts them, from 03).
 **Set points per set** = 2 per quest reward (`Data/QuestRewards.lua` `[PoB data]`) + 6 from Manifold Master; each set
@@ -192,15 +384,17 @@ In game:
 
 | Loadout | Allocate (S = shared, sets as above) | Refund | Ascendancy | Charged Slash (baseline) | Perforate, hit + bleed (baseline) | Target gear: Charged Slash / Perforate | Life / EHP | Res F/C/L |
 |---|---|---|---|---|---|---|---|---|
-| **03 Act 2 end Lv 30** | S: Prolonged Assault, Careful Consideration · Set 1 Overwhelm · Set 2 Combatant, Grandstanding, **Full Counter** · Set 3 elemental branch + **Flash Storm** · set points as in the table above | – | Manifold Master | 890 | **1,950** (1,511 + 439) | 1,307 / 2,328 | 918 / 2.7k | 36/45/45 |
-| **04 Act 3 first half Lv 37** | S: Brinerot Ferocity, Mutewind Agility | – | – | 1,441 | **2,677** (2,071 + 606) | 2,014 / 3,151 | 1,102 / 4.0k | 34/57/52 |
-| **05 Act 3 end Lv 45** | S: Redblade Discipline, Path of the Renegade, Tolerant Equipment, Insulated Treads, Strong Chin, Untouchable | Prolonged Assault | – | 1,910 | **4,077** (3,169 + 909) | 2,812 / 5,001 | 1,297 / 9.0k | 64/63/63 |
-| **06 Act 4 end Lv 53** | S: Backup Plan · Set 1 → bleed nodes · Set 2 + Reverberating Parry · Set 3 → Overwhelm, Colossal Weapon (Flash Storm kept) | Set 1's Overwhelm (it moves to Set 3) | Pit Fighter | 4,111 | **6,939** (4,273 + 2,666) | 5,768 / 8,136 | 1,554 / 11.8k | 68/73/68 |
-| **07 Acts 5-6 end Lv 65** | S: Afterimage, Defiance, Knight of Tarcus, Izaro, Chitus · Set 1 Non Lethal, Physical Damage | – | – | 6,601 | **14,620** (7,857 + 6,762) | 9,845 / 16,929 | 1,966 / 20.2k | 75/75/75 |
-| **08 Early maps Lv 75** | S: Leather Bound Gauntlets, General's Bindings, Crushing Judgement | Set 3 Flash Storm + Lightning Penetration, Set 1 Non Lethal | Karui | 10,325 | **34,741** (17,366 + 17,375) | 15,257 / 42,306 | 2,430 / 21.7k | 75/75/75 |
-| **09 Phase 1 endgame Lv 85** | S: Impenetrable Shell, Effortless Grace, Prolonged Assault | – | Bait and Switch | 15,880 | **39,212** (23,537 + 15,675) | 29,607 / 53,034 | 2,586 / 27.9k | 75/75/75 |
+| **03 Act 2 end Lv 30** | S: Prolonged Assault · Set 1 Overwhelm · Set 2 Combatant, Grandstanding, **Full Counter** · Set 3 elemental branch + **Flash Storm** · set points as in the table above | – | Manifold Master | 890 | **1,950** (1,511 + 439) | 1,307 / 2,328 | 918 / 2.7k | 36/45/45 |
+| **04 Act 3 first half Lv 37** | S: **Crushing Judgement** | – | – | 1,441 | **2,677** (2,071 + 606) | 2,014 / 3,151 | 1,102 / 4.0k | 34/57/52 |
+| **05 Act 3 end Lv 45** | S: **Colossal Weapon** (Set 1), **Ripping Blade, Spirit of Daresso** | – | – | 1,910 | **4,077** (3,169 + 909) | 2,812 / 5,001 | 1,297 / 9.0k | 64/63/63 |
+| **06 Act 4 end Lv 53** | S: **Feel no Pain, Heavy Blade**, Formative Years · Set 1 → Non Lethal, Perfectly Placed Knife, Staggering Wounds, Slicing Stance · Set 2 + Reverberating Parry · Set 3 → Overwhelm, Colossal Weapon (Flash Storm kept) | Colossal Weapon and Overwhelm move from Set 1 to Set 3 | Pit Fighter | 4,111 | **6,939** (4,273 + 2,666) | 5,768 / 8,136 | 1,554 / 11.8k | 68/73/68 |
+| **07 Acts 5-6 end Lv 65** | S: **Singular Purpose**, Strong Chin, Tolerant Equipment | – | – | 6,601 | **14,620** (7,857 + 6,762) | 9,845 / 16,929 | 1,966 / 20.2k | 75/75/75 |
+| **08 Early maps Lv 75** | S: Afterimage, Defiance, Backup Plan, Careful Consideration, Insulated Treads, Traditions of Combat | Set 3 Flash Storm + Lightning Penetration, Set 1 Non Lethal | Karui | 10,325 | **34,741** (17,366 + 17,375) | 15,257 / 42,306 | 2,430 / 21.7k | 75/75/75 |
+| **09 Phase 1 endgame Lv 85** | S: Knight of Izaro, Knight of Tarcus, Redblade Discipline, Defensive Styles | – | Bait and Switch | 15,880 | **39,212** (23,537 + 15,675) | 29,607 / 53,034 | 2,586 / 27.9k | 75/75/75 |
 | **10 Pivot Lv 75** (from 08) | nothing new: same regular tree as 08 | Set 3 (dropped) | Karui → **Vaal** | – | **19,327** (11,689 + 7,638) on 1H + Targe | – / 21,333 | 2,331 / **40.3k**, 31% block | 75/75/75 |
-| **11 Phase 2 endgame Lv 85** | S: Swift Blocking, Combatant (now shared) · Set 1 Coated Arms | – | Pit Fighter kept, Bait and Switch → **Abundance** | – | **35,635** (22,272 + 13,362) | – / 45,855 | 2,555 / **52.3k**, 38% block | 75/75/75 |
+| **11 Phase 2 endgame Lv 85** | S: **Untouchable** (PoB: Battle-hardened), Redblade Discipline, Defensive Styles, Combatant (now shared) · Set 1 Non Lethal, Coated Arms | – | Pit Fighter kept, Bait and Switch → **Abundance** | – | **35,635** (22,272 + 13,362) | – / 45,855 | 2,555 / **52.3k**, 38% block | 75/75/75 |
+
+*The damage, life, EHP and resistance columns are the 2026-12-14 measurements and were not re-run on the 2026-12-15 trees (see the log).*
 
 Life, EHP and resistances are the same on both gear levels (the target lines are damage only) and are read with
 Perforate as the main skill (Set 1 active; with Charged Slash on Set 3 they differ by under 1%). Charged Slash is the
@@ -879,7 +1073,9 @@ hold.
 - **The pivot (loadout 10)** refunds nothing in the regular tree or Set 1 (review 2026-12-14): Set 3 (2H chain,
   Colossal Weapon, elemental branch) is simply dropped. Loadout 11 then adds Swift Blocking, Combatant (shared) and
   Coated Arms. Respec cost: one ascendancy choice (Karui → Vaal), `[Unknown]` gold.
-- **Resistance notables stay.** Saqawal's Talon/Hide, Brinerot Ferocity, Mutewind Agility and Redblade Discipline are
+- **Resistance notables (superseded 2026-12-15):** Saqawal's Talon/Hide stay; Brinerot Ferocity, Mutewind Agility and
+  Path of the Renegade are no longer taken and Redblade Discipline waits until 09. Fix resistances with gear. The
+  paragraph below is the 2026-12-14 reasoning. Saqawal's Talon/Hide, Brinerot Ferocity, Mutewind Agility and Redblade Discipline were
   taken for their res early (Acts 1–3 have no res gear to speak of). The search keeps them at Lv 85 even though the
   endgame gear overcaps fire/cold/lightning by ~30–56%, because their other half still counts: +30% armour against
   lightning/cold/fire, 25% armour and evasion. If you want points back in maps, these are the first to re-test.
@@ -968,8 +1164,8 @@ immediately:
 - **A third weapon set (confirmed 2026-12-12)** and a free Weapon Mastery **per set**: Set 1 **Conviction** (2H sword:
   Bloodied Blade, Perforate), Set 2 **Determination** (1H sword + Buckler: Parry, Intimidate), Set 3 **Ruin** (lock the
   same 2H sword into Set 3; pin **Charged Slash** there for clear). Pin each skill to its set in the skill's info panel.
-  The Readied Spin (hold Bloodied Blade on Set 1 → Charged Slash on Set 3) crosses sets: if the swap ends the stance
-  (Q19), also pin Bloodied Blade to Set 3.
+  The Readied Spin (hold Bloodied Blade on Set 1 → Charged Slash on Set 3) crosses sets; Q19 is answered (the stance
+  survives the swap), so no second pin is needed.
 - 20% reduced attribute requirements on martial weapons (PoB doesn't apply this; check requirements in game).
 - 6 passive points become weapon set points (in each set). Spend Set 3's on the elemental branch (Forces of Nature,
   Lightning Penetration, Elemental Attack Damage nodes, then **Flash Storm**: +9% Charged Slash on its own
@@ -992,11 +1188,12 @@ Place War Banner once Glory is full; roll out of ground effects.
 | Optional | Earthrend / Rending Dash | as in S2 (Galvanising Blades I if a third Lesser is spare) | |
 | Spirit 60 | Herald of Ash + War Banner | – | Herald of Thunder is skipped: at gem 19 it needs 147 Dex `[PoB-dev]` |
 
-**Passive tree** (loadouts **04** at Lv 37 and **05** at Lv 45): first **Brinerot Ferocity** and **Mutewind Agility**
-(+8% lightning / cold res, armour also applies to those). Then by the end of Act 3: **Redblade Discipline** (+8% fire
-res, stun threshold), **Path of the Renegade** (+8% chaos res), **Strong Chin**, **Insulated Treads**, **Tolerant
-Equipment** (armour/evasion, stun and ailment threshold) and **Untouchable** (15% armour, 10% block, +5 Str/Dex).
-**Refund Prolonged Assault** for them. Keep checking Str/Dex for gem levels (gem 13 needs 51/51).
+**Passive tree** (loadouts **04** at Lv 37 and **05** at Lv 45, offence first since 2026-12-15): **Crushing Judgement**
+at 04, then by the end of Act 3 **Colossal Weapon** (Set 1 first, Set 3 from 06), **Ripping Blade** and **Spirit of
+Daresso** (VERIFY: whether Perforate from Blood Stance counts as "used from Ready Stance"). Prolonged Assault stays.
+No defence notables yet; resistances come from gear (Brinerot Ferocity, Mutewind Agility, Redblade Discipline, Path of
+the Renegade, Strong Chin, Insulated Treads, Tolerant Equipment and Untouchable are dropped from Act 3; Strong Chin and
+Tolerant Equipment return at 07). Keep checking Str/Dex for gem levels (gem 13 needs 51/51).
 **Gear priorities:** cold res joins the list (all three ele res ~40% by the end of Act 3 `[Estimate]`) · a 2H sword
 upgrade around Lv 30–35 · gloves/rings with flat lightning damage to attacks if found.
 **Venom Crypts (permanent):** **25% stun threshold** (`VERIFY-1.0`). Melee needs it more than ailment threshold.
@@ -1074,7 +1271,7 @@ attribute requirements, Life Leech also from fire damage).
 **Passive tree** (loadout **08**, Lv 75): **Leather Bound Gauntlets**, **General's Bindings** (evasion → armour)
 and **Crushing Judgement** (25% attack area damage); **refund Flash Storm** (Set 3) and Non Lethal (Set 1) to keep the
 sets at 12.
-Loadout **09** (Lv 85) adds **Impenetrable Shell**, **Effortless Grace** and takes **Prolonged Assault** back. Jewel
+Loadout **09** (Lv 85, re-planned 2026-12-15) adds Knight of Izaro and Tarcus, Redblade Discipline and Defensive Styles (no Impenetrable Shell or Effortless Grace any more). Jewel
 sockets (behind notables, L849) were not modelled; add them by hand.
 **Gear / uniques to buy:** nothing mandatory. Buy a rare 2H sword with high pDPS + flat lightning; consider a
 **Chieftain Sword** (req. Lv 47, 39–72) or, at the top end, **Ancestral Sword** (req. Lv 76, 59–110); both have "Buried Blades
@@ -1121,15 +1318,16 @@ This is the Phase 1 final build (single set). For the endgame bleed build, see t
 most %DPS + 2×%EHP per point, from 531 notables within 22 steps of the Duelist start, and refunds picks that stop
 paying `[PoB-dev]`. Treat it as a strong draft, not a hand-polished tree.
 
-**Phase 1 notables (loadout 09):** shared: Armed to the Teeth, Guts and Glory, Saqawal's Talon, Saqawal's Hide, Heavy
-Weaponry, Prolonged Assault, Careful Consideration, Brinerot Ferocity, Mutewind Agility, Redblade Discipline, Path of the
-Renegade, Tolerant Equipment, Insulated Treads, Strong Chin, Untouchable, Backup Plan, Afterimage, Defiance, Knight of
-Tarcus, Knight of Izaro, Knight of Chitus, Leather Bound Gauntlets, General's Bindings, Crushing Judgement, Impenetrable
-Shell, Effortless Grace. Set 1: Perfectly Placed Knife, Staggering Wounds, Slicing Stance. Set 2: Combatant,
-Grandstanding, Full Counter, Reverberating Parry. Set 3: Overwhelm, Colossal Weapon, Forces of Nature.
+**Phase 1 notables (loadout 09, re-planned 2026-12-15):** shared: Remorseless, Ricochet, Heavy Weaponry, Prolonged
+Assault, Saqawal's Talon, Saqawal's Hide, Manifold Master, Weapon Mastery: Ruin, Crushing Judgement, Ripping Blade,
+Spirit of Daresso, Feel no Pain, Heavy Blade, Singular Purpose, Formative Years, Strong Chin, Tolerant Equipment,
+Careful Consideration, Insulated Treads, Afterimage, Defiance, Backup Plan, Traditions of Combat, Knight of Izaro,
+Knight of Tarcus, Redblade Discipline, Defensive Styles. Set 1: Perfectly Placed Knife, Staggering Wounds, Slicing
+Stance. Set 2: Combatant, Full Counter, Grandstanding, Reverberating Parry. Set 3: Overwhelm, Colossal Weapon,
+Forces of Nature.
 
-**Phase 2 notables (loadout 11):** the same shared tree minus Prolonged Assault, Impenetrable Shell and Effortless
-Grace, plus **Swift Blocking** and **Combatant** (now shared). Set 1 adds **Coated Arms**; Set 2 keeps Grandstanding,
+**Phase 2 notables (loadout 11, 2026-12-15):** the Phase 1 shared tree minus Singular Purpose and the Set 3 nodes, plus **Untouchable**
+(PoB: Battle-hardened) and **Combatant** (now shared). Set 1 adds Non Lethal and **Coated Arms**; Set 2 keeps Grandstanding,
 Full Counter, Reverberating Parry; Set 3 is gone.
 
 The pivot itself (08 → 10) refunds no regular node; 10 → 11 adds 10 points. The reworked **Dance
@@ -1364,9 +1562,8 @@ bleed nodes and only changes weapons at the gate; Set 3 is dropped. It costs no 
 
 Rules for it:
 - Keystones and jewel sockets stay in the shared tree (mechanics.md §3.2).
-- Keep **Bloodied Blade → Charged Slash** (or → Perforate) on one set until you have checked that a set swap keeps
-  Ready/Blood Stance. p4wnyhof's boss combo (Bloodied Blade on Set 1, Perforate on Set 2) suggests it does, but no one
-  states it. That's Open question 19.
+- **Bloodied Blade → Charged Slash** (or → Perforate) may cross sets: your own test (2026-12-15) showed a stance entered
+  in one weapon set survives into the next skill on another set (Open question 19, resolved).
 - Spirit is recalculated per set: Seething Metal / Herald of Blood must fit on every set (same weapons, so it does).
 - PoB: the code models the skills on one shared tree with one mastery; per-set masteries and pins are **not** in the
   loadouts. Set them by hand.
@@ -1565,7 +1762,7 @@ Statuses updated 2026-12-08 from [research/](research/). **Resolved** items stay
 18. Uncut Spirit Gem level from the King in the Mist (needs level 4+ for Seething Metal).
 
 **Stances and supports (launch day, see [research](research/stances-and-supports-1.0.md))**
-19. (Your Parry test suggests **no**: confirm.) Does a weapon-set swap end Ready / Blood / Sand Stance? This decides whether Bloodied Blade (Ruin set) →
+19. **Resolved 2026-12-15 (your test): no, the stance survives the swap.** Original question: does a weapon-set swap end Ready / Blood / Sand Stance? This decides whether Bloodied Blade (Ruin set) →
     Perforate / Charged Slash (another set) keeps the stance. p4wnyhof's boss combo implies it does. **Test:** pin
     Bloodied Blade to Set 1 and Charged Slash to Set 2, hold Bloodied Blade, press Charged Slash: do you get the spin?
 20. ~~Are supports character-unique?~~ Settled: reusable across skills, not twice on one gem.
@@ -1614,6 +1811,5 @@ Statuses updated 2026-12-08 from [research/](research/). **Resolved** items stay
   note the area level of the first uncut support of each level you find, and shift the Supports by stage table.
 - `VERIFY-same-item`: can the same 2H sword be equipped in Set 1 and Set 3 at once, or do you need a second copy? PoB
   allows it; if the game doesn't, a second, weaker 2H in Set 3 only loses Charged Slash damage.
-- Gladiator's Prowess as the Phase 2 support-set opener (dual swords instead of sword + Buckler): only if Q19 shows a
-  stance survives a set swap and Perforate in Blood + Sand Stance fires both payoffs. See
+- Gladiator's Prowess as the Phase 2 support-set opener (dual swords instead of sword + Buckler): only if Perforate in Blood + Sand Stance fires both payoffs. See
   [research](research/set3-and-gladiators-prowess.md).

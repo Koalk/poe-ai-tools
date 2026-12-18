@@ -959,6 +959,116 @@ return function(ctx, path, mode)
 		S = { }
 	end
 
+	if mode == "setgreedy" then
+		-- Greedy fill of ONE weapon set: S.set (1-3), S.points (set points to add), S.cands (node ids) or S.candFile,
+		-- S.main = {group, statSet} (a skill pinned to that set, so its passives count), S.metric (default CombinedDPS),
+		-- S.w (EHP weight, default 0.5), S.maxCost (default 8), S.fill (default true: spend leftovers on adjacent
+		-- smalls). Each candidate is allocated in set mode (the set's own pathing), measured, and removed again.
+		local spec = build.spec
+		local metric = S.metric or "CombinedDPS"
+		local w = S.w or 0.5
+		if S.main then pcall(api.main_skill_set, S.main) end
+		recalcNow(build)
+		local cands = S.cands or {}
+		if S.candFile then
+			local cf = assert(io.open(S.candFile, "r")); cands = dkjson.decode(cf:read("*a")); cf:close()
+		end
+		local function setCount()
+			local c = 0
+			for _, n in pairs(spec.allocNodes) do if isPassive(n) and (n.allocMode or 0) == S.set then c = c + 1 end end
+			return c
+		end
+		local function val() local o = outputOf(build); return o[metric] or 0, o.TotalEHP or 0 end
+		local function trial(n)
+			-- Returns cost 0 (rejected) when the path would move an allocated node into another pool
+			-- (PoB converts set nodes on a shared path, which breaks the per-set budgets).
+			local before = {}
+			for k, nn in pairs(spec.allocNodes) do before[k] = nn.allocMode or 0 end
+			spec.allocMode = S.set
+			spec:AllocNode(n)
+			spec.allocMode = 0
+			local added, moved = {}, false
+			for k, nn in pairs(spec.allocNodes) do
+				if before[k] == nil then added[#added + 1] = nn elseif (nn.allocMode or 0) ~= before[k] then moved = true end
+			end
+			local m, e = 0, 0
+			if not moved then
+				build.buildFlag = true
+				recalcNow(build)
+				m, e = val()
+			end
+			for _, nn in ipairs(added) do spec.allocNodes[nn.id] = nil; nn.alloc = false; nn.allocMode = 0 end
+			for k, mode0 in pairs(before) do
+				local nn = spec.nodes[k]
+				if nn then nn.allocMode = mode0; if not spec.allocNodes[k] then spec.allocNodes[k] = nn; nn.alloc = true end end
+			end
+			spec:BuildAllDependsAndPaths()
+			if moved then return 0, m, e end
+			return #added, m, e
+		end
+		local function commit(n)
+			spec.allocMode = S.set
+			spec:AllocNode(n)
+			spec.allocMode = 0
+			build.buildFlag = true
+			recalcNow(build)
+		end
+		local startCount = setCount()
+		local m00, e00 = val()
+		local picks = {}
+		for _ = 1, 40 do
+			local room = math.min(S.maxCost or 8, S.points - (setCount() - startCount))
+			if room <= 0 then break end
+			local m0, e0 = val()
+			if m0 <= 0 then m0 = 1 end
+			if e0 <= 0 then e0 = 1 end
+			local best, bestScore, bestCost
+			for _, id in ipairs(cands) do
+				local n = spec.nodes[tonumber(id)]
+				if n and not n.alloc then
+					local cost, m, e = trial(n)
+					if cost > 0 and cost <= room then
+						local score = ((m / m0 - 1) + w * (e / e0 - 1)) / cost
+						if not bestScore or score > bestScore then best, bestScore, bestCost = n, score, cost end
+					end
+				end
+			end
+			if not best or bestScore <= 0 then break end
+			commit(best)
+			picks[#picks + 1] = string.format("%s (%d, %+.1f%%/pt)", best.dn, bestCost, bestScore * 100)
+		end
+		if S.fill ~= false then
+			for _ = 1, 30 do
+				if S.points - (setCount() - startCount) <= 0 then break end
+				local m0, e0 = val()
+				if m0 <= 0 then m0 = 1 end
+				if e0 <= 0 then e0 = 1 end
+				local best, bestScore
+				for _, n in pairs(spec.nodes) do
+					if not n.alloc and isPassive(n) and (n.type == "Normal" or n.type == "Notable") and n.linked then
+						local adj = false
+						for _, l in ipairs(n.linked) do
+							if l.alloc and not l.ascendancyName and ((l.allocMode or 0) == 0 or l.allocMode == S.set) then adj = true break end
+						end
+						if adj then
+							local cost, m, e = trial(n)
+							if cost == 1 then
+								local score = (m / m0 - 1) + w * (e / e0 - 1)
+								if not bestScore or score > bestScore then best, bestScore = n, score end
+							end
+						end
+					end
+				end
+				if not best then break end
+				commit(best)
+				picks[#picks + 1] = "+" .. best.dn
+			end
+		end
+		local m1, e1 = val()
+		return { values = { set = S.set, added = setCount() - startCount, picks = picks,
+			before = { metric = m00, ehp = e00 }, after = { metric = m1, ehp = e1 } } }
+	end
+
 	if mode == "dumpalloc" then
 		-- Allocated passive nodes of the active loadout: id | name | type | #dependents | stats | allocated neighbours (S.out file).
 		local lines = {}
@@ -1124,9 +1234,19 @@ return function(ctx, path, mode)
 	end
 
 	if mode == "mainall" then
-		-- S.list = [{name, group, statSet}]: activate each loadout, set its main skill, report stats (S.out file).
+		-- S.list = [{name, group, statSet}] (default: all loadouts, group 1): activate each, set its main skill, report stats.
+		-- Token-saving defaults: S.list omitted = every loadout (main group 1, or e.group); S.out omitted = the lines come
+		-- back inline in values.lines (one call, no file to read back). Active loadout is restored at the end.
 		local lines = {}
-		for _, e in ipairs(S.list) do
+		build:SyncLoadouts()
+		local list = S.list
+		if not list then
+			list = {}
+			for _, sp in ipairs(build.treeTab.specList) do list[#list + 1] = { name = sp.title or "Default", group = S.group or 1 } end
+		end
+		local startSpec = build.spec and build.spec.title
+		for _, e in ipairs(list) do
+			e.group = e.group or S.group or 1
 			build:SyncLoadouts()
 			build:SetActiveLoadout(build:GetLoadoutByName(e.name))
 			build.characterLevelAutoMode = true
@@ -1136,8 +1256,13 @@ return function(ctx, path, mode)
 			local ok, err = pcall(api.main_skill_set, { group = e.group, statSet = e.statSet })
 			recalcNow(build)
 			local o = outputOf(build)
-			lines[#lines + 1] = string.format("%s | main=%d ok=%s | lvl=%s DPS=%.0f dot=%.0f comb=%.0f life=%.0f EHP=%.0f spirit=%s/%s", e.name, e.group, tostring(ok), tostring(build.characterLevel), o.TotalDPS or 0, o.TotalDotDPS or 0, o.CombinedDPS or 0, o.Life or 0, o.TotalEHP or 0, tostring(o.SpiritUnreserved), tostring(o.Spirit))
+			if e.config then pcall(api.config_set, { values = e.config, reveal = false }); recalcNow(build); o = outputOf(build) end
+			lines[#lines + 1] = string.format("%s | main=%d ok=%s | lvl=%s DPS=%.0f dot=%.0f comb=%.0f life=%.0f EHP=%.0f spirit=%s/%s | res %s/%s/%s/%s | Str %s/%s Dex %s/%s Int %s/%s | mana/use %s", e.name, e.group, tostring(ok), tostring(build.characterLevel), o.TotalDPS or 0, o.TotalDotDPS or 0, o.CombinedDPS or 0, o.Life or 0, o.TotalEHP or 0, tostring(o.SpiritUnreserved), tostring(o.Spirit), tostring(o.FireResist), tostring(o.ColdResist), tostring(o.LightningResist), tostring(o.ChaosResist), tostring(o.Str), tostring(o.ReqStr), tostring(o.Dex), tostring(o.ReqDex), tostring(o.Int), tostring(o.ReqInt), tostring(o.ManaCost))
 		end
+		if startSpec and startSpec ~= (build.spec and build.spec.title) then
+			pcall(function() build:SetActiveLoadout(build:GetLoadoutByName(startSpec)); recalcNow(build) end)
+		end
+		if not S.out then return { values = { lines = lines } } end
 		local fh = assert(io.open(S.out, "w"))
 		fh:write(table.concat(lines, "\n"))
 		fh:close()
