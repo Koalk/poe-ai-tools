@@ -9,12 +9,15 @@
 >   **Your corrections:** Haemorrhage dropped (its rupture only speeds the bleed up); Coagulation is a pass-through node (no
 >   Blood Ground source in the build); Apron of Emiran not worth ~10 chaos over a good chest; BotA's sockets grow with level.
 >   Found: bleed doubles when the enemy moves OR is aggravated, never both (`[PoB]`), so aggravation only helps vs a standing boss.
->   **Outputs:** PoB build "Bloodletter Duelist 2026-12-19" (old "pivots" file left on disk), loadout **06 Bleed trunk Lv 72** =
+>   **Outputs:** PoB build "Bloodletter Duelist 2026-12-19" (old "pivots" file left on disk), loadout **06 Bleed trunk Lv 77** =
 >   02's tree + Bleeding Out, Slicing Stance, Staggering Wounds, Non Lethal, jewel socket 24912 (19 points, paid by cutting
 >   Tempered Defences chain, Backup Plan, Fortifying Blood, Goring = 11), Perforate + Open Wound. `[PoB]` Perforate Blood Waves
 >   12.9k hit + 10.3k bleed = **23.2k** (02: 17.7k), EHP 1,606 (−7.6%). `pob-leveling.txt` (6 loadouts),
->   `game/Bloodletter Duelist - Bleed trunk.build` (01 from Lv 52, 06 from Lv 61) and the page re-exported. 03-05 pivots are still
->   built on 02's tree; older planner files keep their "Storm Blade Duelist - ..." names. `tools/pob-local/Stage.lua` gained a
+>   `game/Bloodletter Duelist - Bleed trunk.build` (01 from Lv 52, 02 from Lv 61, **06 from Lv 77**), the three pivot planner files (renamed
+>   "Bloodletter Duelist - ..."; the old Storm Blade files are deleted from `game/`, copies stay in your BuildPlanner folder) and the page re-exported.
+>   **Pools:** the trunk path pulls 5 weapon-set nodes (Greatsword, 2× Two Handed Damage, 2× Strength) into the shared tree, so
+>   06's shared tree is **71 points = Lv 77**, not 66 (Lv 72); 4 Set 1 points are spare. **Pivots stay on 02's tree**: with the trunk
+>   they would need 76 / 78 / 78 shared points (Lv 82 / 84 / 84), past their Lv 72-74 gates (re-based, then reverted). `tools/pob-local/Stage.lua` gained a
 >   `clone` mode and `set1/set2/set3` on `groups`.
 > - **2026-12-19 (pivot loadouts built, separate PoB build; 01/02 and the page untouched):** [pob-leveling.txt](pob-leveling.txt)
 >   = build "Perforate Eviscerate pivots 2026-12-19": 01 and 02 unchanged, **03** Greentusk twin (Set 2, Engage) + Ferocious
@@ -193,7 +196,7 @@
 
 ## Bleed rework (2026-12-19)
 
-Applied as loadout **06 Bleed trunk** (PoB build "Bloodletter Duelist 2026-12-19"). Evidence and sources:
+Applied as loadout **06 Bleed trunk Lv 77** (PoB build "Bloodletter Duelist 2026-12-19"). Evidence and sources:
 [research/bleed-rework-2026-12-19.md](research/bleed-rework-2026-12-19.md). PoB is used for same-build comparisons only
 (it skips parts of the new nodes and the ascendancy); absolute DPS is not a claim.
 
@@ -215,8 +218,10 @@ Boss sequence: Parry → Engage → Eviscerate (burst), then Parry → Bloodied 
 Worldcutter, Blood Nova (life-flask trigger or the Sevira's Devotion support, not Perforate), Blade Plunge / Cyclone
 interactions create it. It stays only because it is a path node: deallocating it removes the 5 nodes behind it (Slicing
 Stance, Staggering Wounds, Non Lethal, socket). The trunk is paid from **regular** points: 06 cuts 11 shared points
-(Tempered Defences chain 4, Backup Plan 2, Fortifying Blood 3, Goring 2): PoB Perforate 23.2k combined (02: 17.7k), EHP
-1,606 (02: 1,737, −7.6%).
+(Tempered Defences chain 4, Backup Plan 2, Fortifying Blood 3, Goring 2) and adds 24 (19 new + 5 set nodes the path pulls into
+the shared tree), so its shared tree is 71 points = **Lv 77** (02: 58, 8 spare at Lv 72). PoB Perforate 23.2k combined
+(02: 17.7k), EHP 1,606 (02: 1,737, −7.6%). The path also brings 2 Bleeding Damage, 2 Bleeding Duration, 2 Bleeding Speed, 2 Attack
+Damage against Bleeding Enemies, 4 Strength and a second jewel socket; the 4 spare Set 1 points can take Set 1 nodes.
 
 **Aggravated bleed `[poe2db]`:** an aggravated bleed is treated as always moving, "100% extra damage". `[PoB]` the same
 +99% bleed appears when the enemy is **moving** (`conditionEnemyMoving`) or the bleed is aggravated, and they do not stack
@@ -247,7 +252,7 @@ bleed damage; see the list.
 | **Combat Frenzy** | Charge Profusion I | Vitality I | Herbalism I | Precision II | Charge Profusion II | – |
 | **Blood of the Arena** (3 now) | Vitality I → II | Cannibalism I → II | Her Declaration | Precision I → II | Herbalism I | Atziri's Communion · Physical Mastery |
 
-**Still open:** re-base the 03-05 pivots on 06, decide whether 02 stays as the non-bleed fallback, and the in-game tests:
+**Still open:** pivots 03-05 stay on 02's tree (the trunk doesn't fit their pools before Lv 82-84), and the in-game tests:
 whether Open Wound on Perforate or Bloodied Blade holds uptime, Compound Fracture uptime, whether Her Declaration replaces
 Intimidate, the real cost of losing Tempered Defences / Backup Plan / Fortifying Blood / Goring (EHP −7.6% in PoB, leech nodes included).
 
@@ -336,7 +341,7 @@ Strike +30%, EHP −12%). Numbers `[PoB]` on your Act 4 gear, standard boss, Rag
 | **02 Act 6 to early maps Lv 72** (from Lv 61) | 66 + 30/set | + Stomped, Tempered Defences; Traditions of Combat → **Vaal Artefacts** | + Smash | Full Counter, Volatile Catalyst, Reverberating Parry, **Reprisal** + paths (30 nodes) | 20.8k / 14.0k / 1,639 |
 | **03 Greentusk variant Lv 72** | as 02 | as 02 | as 02 | as 02, Greentusk in the off-hand instead of the buckler | same in PoB (the gain is charges) |
 
-- **06 Bleed trunk Lv 72 (2026-12-19)** replaces 02 on the bleed route: see [Bleed rework](#bleed-rework-2026-12-19) (shared tree 66 = 02's 58 − 11 + 19; Set 1 / Set 2 as 02; 12.9k hit + 10.3k bleed = 23.2k, EHP 1,606 `[PoB]`).
+- **06 Bleed trunk Lv 77 (2026-12-19)** takes over from 02 at Lv 77: see [Bleed rework](#bleed-rework-2026-12-19) (shared tree 71 = 02's 58 − 11 + 24; Set 1 / Set 2 as 02 minus 5 nodes now shared; 12.9k hit + 10.3k bleed = 23.2k, EHP 1,606 `[PoB]`).
 - Set 3 is empty in all three loadouts. PoB's auto level reads one higher than before (63 / 71) because of the point
   count it uses; the pools above still fit (shared 54 = 54 regular at Lv 60; Set 1 27 and Set 2 26 incl. the free mastery).
 - Set 1 keeps the Perforate-greedy picks; Set 2 comes from the path-cost solver described under "Weapon sets" (the old

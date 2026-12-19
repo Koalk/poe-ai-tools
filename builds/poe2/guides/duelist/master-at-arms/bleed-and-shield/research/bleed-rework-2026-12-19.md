@@ -92,3 +92,8 @@ The final table lives in the guide's "Bleed rework" section.
   Spear, Shattered Moon, Spirit of the Boar, Crimson Assault keystone (1 s base duration, 50% more magnitude), Apron of Emiran
   (~10 chaos, user: not worth it over a good chest).
 - **Supports:** now five per skill incl. Blood of the Arena (sockets unlock with level); the table lives in guide.md.
+- **Pools (rebase attempt):** the trunk's shortest path runs through 5 weapon-set nodes (Greatsword 10048, Two Handed Damage
+  37084 / 58815 in Set 1; Strength 14340 / 26786 in Set 2), so PoB turns them into shared nodes: loadout 06 has **71 shared**
+  points (02: 58) = Lv 77, and sets 25 / 29. Applying the same edit to 03 / 04 / 05 gives 76 / 78 / 78 shared (Lv 82 / 84 / 84):
+  not feasible at their Lv 72-74 gates, so they stay on 02's tree. Combined with the trunk (same PoB state): 03 20.5k → 26.8k,
+  04/05 61.6k → 81.9k, EHP −7% to −8%.

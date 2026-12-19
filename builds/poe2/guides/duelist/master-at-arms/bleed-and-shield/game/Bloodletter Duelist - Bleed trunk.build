@@ -121,14 +121,14 @@
       "id": "life_leech28_",
       "level_interval": [
         52,
-        60
+        76
       ]
     },
     {
       "id": "duelist52",
       "level_interval": [
         52,
-        60
+        76
       ],
       "weapon_set": 1
     },
@@ -159,7 +159,7 @@
       "id": "dexterity70",
       "level_interval": [
         52,
-        60
+        76
       ],
       "weapon_set": 2
     },
@@ -240,7 +240,7 @@
       "id": "life_leech4",
       "level_interval": [
         52,
-        60
+        76
       ]
     },
     {
@@ -248,7 +248,7 @@
       "id": "dexterity66",
       "level_interval": [
         52,
-        60
+        76
       ],
       "weapon_set": 2
     },
@@ -323,14 +323,14 @@
       "id": "life_leech13",
       "level_interval": [
         52,
-        60
+        76
       ]
     },
     {
       "id": "armour_and_evasion4",
       "level_interval": [
         52,
-        60
+        76
       ]
     },
     {
@@ -342,7 +342,7 @@
       "id": "duelist76",
       "level_interval": [
         52,
-        60
+        76
       ],
       "weapon_set": 1
     },
@@ -350,7 +350,7 @@
       "id": "life_leech11",
       "level_interval": [
         52,
-        60
+        76
       ]
     },
     {
@@ -435,7 +435,7 @@
       "id": "life_leech16",
       "level_interval": [
         52,
-        60
+        76
       ]
     },
     {
@@ -476,7 +476,7 @@
       "id": "armour_and_evasion13",
       "level_interval": [
         52,
-        60
+        76
       ]
     },
     "sword8",
@@ -498,7 +498,7 @@
       "id": "duelist105",
       "level_interval": [
         52,
-        60
+        76
       ],
       "weapon_set": 1
     },
@@ -538,48 +538,24 @@
       ]
     },
     {
-      "additional_text": "Choose <b>{Strength}",
-      "id": "strength81",
+      "id": "armour47",
       "level_interval": [
         61,
-        100
+        76
       ]
     },
     {
-      "id": "bleed32",
+      "id": "armour46",
       "level_interval": [
         61,
-        100
+        76
       ]
     },
     {
-      "id": "duelist52",
+      "id": "armour49",
       "level_interval": [
         61,
-        100
-      ]
-    },
-    {
-      "additional_text": "Choose <b>{Strength}",
-      "id": "dexterity70",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
-      "id": "bleed18",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
-      "additional_text": "Choose <b>{Strength}",
-      "id": "dexterity68",
-      "level_interval": [
-        61,
-        100
+        76
       ]
     },
     {
@@ -598,20 +574,6 @@
         100
       ],
       "weapon_set": 1
-    },
-    {
-      "id": "bleed47",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
-      "id": "bleed16",
-      "level_interval": [
-        61,
-        100
-      ]
     },
     {
       "id": "buckler12",
@@ -639,13 +601,6 @@
       "weapon_set": 2
     },
     {
-      "id": "bleed23",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
       "id": "buckler11",
       "level_interval": [
         61,
@@ -670,13 +625,6 @@
       "weapon_set": 2
     },
     {
-      "id": "jewel_slot1995",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
       "additional_text": "Choose <b>{Strength}",
       "id": "attributes19",
       "level_interval": [
@@ -684,14 +632,6 @@
         100
       ],
       "weapon_set": 2
-    },
-    {
-      "additional_text": "Choose <b>{Strength}",
-      "id": "dexterity66",
-      "level_interval": [
-        61,
-        100
-      ]
     },
     {
       "id": "AscendancyDuelist1Style1Choice2Small1",
@@ -710,13 +650,6 @@
       "weapon_set": 1
     },
     {
-      "id": "bleed38",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
       "id": "buckler9",
       "level_interval": [
         61,
@@ -725,10 +658,10 @@
       "weapon_set": 2
     },
     {
-      "id": "bleed36",
+      "id": "armour48",
       "level_interval": [
         61,
-        100
+        76
       ]
     },
     {
@@ -738,13 +671,6 @@
         100
       ],
       "weapon_set": 2
-    },
-    {
-      "id": "bleed5",
-      "level_interval": [
-        61,
-        100
-      ]
     },
     {
       "id": "dexterity55",
@@ -779,20 +705,6 @@
       "weapon_set": 2
     },
     {
-      "id": "bleed30",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
-      "id": "duelist76",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
       "id": "dexterity80",
       "level_interval": [
         61,
@@ -809,38 +721,8 @@
       "weapon_set": 1
     },
     {
-      "id": "bleed26",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
       "additional_text": "Choose <b>{Strength}",
       "id": "strength71",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
-      "additional_text": "Choose <b>{Strength}",
-      "id": "dexterity79",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
-      "additional_text": "Choose <b>{Strength}",
-      "id": "strength83",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
-      "id": "bleed11__",
       "level_interval": [
         61,
         100
@@ -855,36 +737,8 @@
       "weapon_set": 2
     },
     {
-      "id": "duelist105",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
-      "id": "jewel_slot1980",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
-      "id": "bleed34",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
       "additional_text": "Choose <b>{Strength}",
       "id": "attributes6",
-      "level_interval": [
-        61,
-        100
-      ]
-    },
-    {
-      "id": "bleed4",
       "level_interval": [
         61,
         100
@@ -897,6 +751,180 @@
         100
       ],
       "weapon_set": 1
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength81",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "bleed32",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "duelist52",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "dexterity70",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "bleed18",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "dexterity68",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "bleed47",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "bleed16",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "bleed23",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "jewel_slot1995",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "dexterity66",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "bleed38",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "bleed36",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "bleed5",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "bleed30",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "duelist76",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "bleed26",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "dexterity79",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength83",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "bleed11__",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "duelist105",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "jewel_slot1980",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "bleed34",
+      "level_interval": [
+        77,
+        100
+      ]
+    },
+    {
+      "id": "bleed4",
+      "level_interval": [
+        77,
+        100
+      ]
     }
   ],
   "skills": [
@@ -909,7 +937,7 @@
         {
           "id": "Metadata/Items/Gems/SupportGemOpenWound",
           "level_interval": [
-            61,
+            77,
             100
           ]
         }
@@ -938,42 +966,40 @@
       ]
     },
     {
-      "additional_text": "Level 13",
       "id": "Metadata/Items/Gems/SkillGemEngage",
       "level_interval": [
         52,
-        60
+        76
       ],
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemProfusion",
           "level_interval": [
             52,
-            60
+            76
           ]
         }
       ]
     },
     {
-      "additional_text": "Level 13",
       "id": "Metadata/Items/Gems/SkillGemIntimidate",
       "level_interval": [
         52,
-        60
+        76
       ],
       "support_skills": [
         {
           "id": "Metadata/Items/Gem/SupportGemTireless",
           "level_interval": [
             52,
-            60
+            76
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
           "level_interval": [
             52,
-            60
+            76
           ]
         }
       ]
