@@ -100,23 +100,8 @@ leveling playbook, classes, theorycraft heuristics, sources, and the guide templ
 | `claude-artifacts` | Publishing the public build pages. |
 
 ### Starting PoB with the MCP
-One PoB window only: the normal install `%APPDATA%\Path of Building Community (PoE2)` (0.26.0) with the bridge
-(files `PoBMCP.lua`, `PoBMCP\`, listening on `127.0.0.1:49100`). Never open a second PoB for tests unless asked.
-1. **Check first:** `pob_state`. If it answers, PoB is running with the bridge: do not start anything.
-2. **Start (PoB not running):** the MCP host starts it itself on the first tool call, or run
-   `Start-Process "$env:APPDATA\Path of Building Community (PoE2)\Path of Building-PoE2.exe" -ArgumentList '"<same dir>\PoBMCP.lua"' -WorkingDirectory "<same dir>"`
-   (what the "Path of Building (PoE2) + Claude" shortcut does). Wait ~15 s, then check the last lines of
-   `%APPDATA%\pob-mcp\bridge.log` for `PoB 0.26.0 master` and `server listening on 127.0.0.1:49100`.
-3. **PoB running without the bridge** (started from the plain shortcut): ask the user to close it, then start it as in 2.
-4. **After a PoB update or an MCP `install.ps1`:** close PoB, run `python tools/pob-local/apply_local.py "<PoB dir>"`
-   (refills the sword-skill `baseFlags` PoB 0.26.0 still ships empty, adds `Stage.lua` and the `stats_get` hooks), then
-   start as in 2. Without it Perforate etc. show ~60% too little DPS. The PoB "update ready" button has hung PoB once:
-   ask the user before using it.
-5. **Bridge code changed** (`~/Git/poe2-pob-mcp-fork`): `install.ps1 -NoShortcut -NoHost`, then `bridge_reload`
-   (restart PoB only if `Bridge.lua` changed). Never stop a PoB you did not start, and check `pob_state` for
-   `unsaved: true` first.
-6. **Testing the bridge itself** needs a separate PoB copy on another port (`POB_MCP_PORT=49101`); see the fork's
-   README "Development". Close it when done and delete the builds and snapshots the tests wrote.
+One PoB window only, with the bridge on `127.0.0.1:49100`; check `pob_state` first. Start/restart/patch steps: skill
+[poe2-pob-workflow](.claude/skills/poe2-pob-workflow/SKILL.md) §0b (`python tools/pob-local/apply_local.py "<PoB dir>"` after every PoB update).
 
 ### Utilities
 | Utility | Command / location |
@@ -124,7 +109,7 @@ One PoB window only: the normal install `%APPDATA%\Path of Building Community (P
 | Filter overlay CLI | `uv run poe-filter-overlay apply [--game poe2] --build <name> --strictness <s> [--check] --output out/...` (code in `src/poe_filter_overlay/`, build YAMLs in `builds/<game>/*.yaml`) |
 | Theorycraft calculator | `python .claude/skills/poe2-patch-theorycraft/scripts/theorycraft.py delta|gem ...` |
 | Patch summary page | `builds/poe2/patch-notes/1.0.0/_src/build_summary.py <out_dir>` (renders `summary*.html`) |
-| PoB local patches | The installed PoB 0.26.0 (`%APPDATA%\Path of Building Community (PoE2)`, started with the "Path of Building (PoE2) + Claude" shortcut) is the working PoB. After every PoB update or MCP `install.ps1`, close PoB and run `python tools/pob-local/apply_local.py "<PoB dir>"`: it refills the empty sword-skill `baseFlags` (still empty in 0.26.0) and adds `Stage.lua` plus the `stats_get "__stage <spec.json> <mode>"` hooks. The old dev checkout `~/Git/PathOfBuilding-PoE2-dev` is only the source of the patched flags. |
+| PoB local patches | `python tools/pob-local/apply_local.py "<PoB dir>"` (PoB closed); details in the skill §0b. |
 
 ## Repo map
 ```

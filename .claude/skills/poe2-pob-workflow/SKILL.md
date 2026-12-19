@@ -15,13 +15,32 @@ and `stats_search` find ids and show what PoB models; don't cite them as the sou
 ## 0. Preflight
 
 1. `pob_state`: is PoB running with the bridge? If not, the host tries to start it. If PoB was started without the
-   "+ Claude" shortcut, ask the user to restart it with that shortcut. Full start/restart steps and the post-update patch script: AGENTS.md, "Starting PoB with the MCP".
+   "+ Claude" shortcut, ask the user to restart it with that shortcut. Full start/restart steps and the post-update patch script: §0b below.
 2. **Check game-version support.** PoB must support the patch you are building for (see the version stamp in
    `knowledge/poe2/README.md`). If it doesn't (e.g. 1.0 before PoB adds it), all PoB numbers are on the old patch:
    label them `[PoB-sim]` and use the `poe2-patch-theorycraft` skill for the deltas. Content that only exists in the new
    patch (Duelist, Shadow, new skills) can't be built in PoB yet. Write the guide from the patch notes and poe2db, and
    mark the PoB parts TODO.
 3. `snapshot_create` before any large edit. Use `build_edit_batch` for multi-step edits (all-or-nothing).
+
+## 0b. Starting PoB with the MCP
+One PoB window only: the normal install `%APPDATA%\Path of Building Community (PoE2)` (0.26.0) with the bridge
+(files `PoBMCP.lua`, `PoBMCP\`, listening on `127.0.0.1:49100`). Never open a second PoB for tests unless asked.
+1. **Check first:** `pob_state`. If it answers, PoB is running with the bridge: do not start anything.
+2. **Start (PoB not running):** the MCP host starts it itself on the first tool call, or run
+   `Start-Process "$env:APPDATA\Path of Building Community (PoE2)\Path of Building-PoE2.exe" -ArgumentList '"<same dir>\PoBMCP.lua"' -WorkingDirectory "<same dir>"`
+   (what the "Path of Building (PoE2) + Claude" shortcut does). Wait ~15 s, then check the last lines of
+   `%APPDATA%\pob-mcp\bridge.log` for `PoB 0.26.0 master` and `server listening on 127.0.0.1:49100`.
+3. **PoB running without the bridge** (started from the plain shortcut): ask the user to close it, then start it as in 2.
+4. **After a PoB update or an MCP `install.ps1`:** close PoB, run `python tools/pob-local/apply_local.py "<PoB dir>"`
+   (refills the sword-skill `baseFlags` PoB 0.26.0 still ships empty, adds `Stage.lua` and the `stats_get` hooks), then
+   start as in 2. Without it Perforate etc. show ~60% too little DPS. The PoB "update ready" button has hung PoB once:
+   ask the user before using it.
+5. **Bridge code changed** (`~/Git/poe2-pob-mcp-fork`): `install.ps1 -NoShortcut -NoHost`, then `bridge_reload`
+   (restart PoB only if `Bridge.lua` changed). Never stop a PoB you did not start, and check `pob_state` for
+   `unsaved: true` first.
+6. **Testing the bridge itself** needs a separate PoB copy on another port (`POB_MCP_PORT=49101`); see the fork's
+   README "Development". Close it when done and delete the builds and snapshots the tests wrote.
 
 ## 1. Build layout convention (needed for leveling guides)
 

@@ -8,3 +8,4 @@ input/
 # Local tooling
 .playwright-mcp/
 .serena/
+.claude/settings.local.json
