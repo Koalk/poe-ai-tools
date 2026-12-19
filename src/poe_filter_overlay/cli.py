@@ -4,8 +4,8 @@
         --strictness regular --neversink-path vendor/poe1/neversink-filter \\
         --output out/poe1/my-personalized.filter
 
-    poe-filter-overlay apply --game poe2 --build storm_blade_master_at_arms_1_0 \\
-        --strictness regular --output out/poe2/storm-blade-regular.filter
+    poe-filter-overlay apply --game poe2 --build bleed_master_at_arms_1_0 \\
+        --strictness regular --output out/poe2/bleed-regular.filter
 
 Add --check to print the summary without writing an output file — useful for
 sanity-checking anchors/rules against a newly-updated NeverSink submodule

@@ -130,7 +130,7 @@ def test_poe2_game_uses_poe2_filenames_and_build_folder(tmp_path):
             "--game",
             "poe2",
             "--build",
-            "storm_blade_master_at_arms_1_0",
+            "bleed_master_at_arms_1_0",
             "--strictness",
             "uber_plus_strict",
             "--neversink-path",

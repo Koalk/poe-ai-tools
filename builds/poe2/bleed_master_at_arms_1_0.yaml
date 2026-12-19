@@ -1,4 +1,4 @@
-# Storm Blade Duelist (Master at Arms): Charged Slash campaign -> bleed sword-and-board endgame
+# Bleed Duelist (Master at Arms): Charged Slash campaign -> bleed sword-and-board endgame
 # PoE2 1.0.0 "Conquerors of Wraeclast" league starter
 #
 # Guide:   builds/poe2/guides/duelist/master-at-arms/bleed-and-shield/guide.md
@@ -55,11 +55,11 @@
 # - Build colour: crimson (bleed) border, background and minimap icon. Text colour is never set, so the item
 #   name keeps its rarity colour (white normal, blue magic, yellow rare, or NeverSink's orange ilvl 82+ rare marker).
 
-name: "Storm Blade Duelist 1.0"
+name: "Bleed Duelist 1.0"
 league: "Conquerors of Wraeclast"
 game_type: "Path of Exile 2"
 source_build_guide: "builds/poe2/guides/duelist/master-at-arms/bleed-and-shield/guide.md"
-description: "Storm Blade Duelist (Master at Arms) overlay on NeverSink: 2H swords in the campaign, 1H sword + Targe and big 2H swords for the bleed endgame."
+description: "Bleed Duelist (Master at Arms) overlay on NeverSink: 2H swords in the campaign, 1H sword + Targe and big 2H swords for the bleed endgame."
 
 layers:
   leveling:
@@ -241,6 +241,41 @@ layers:
         use ilvl 82 / 81 / 79 thresholds but list no sword or Targe bases yet (no 1.0 prices), so this covers
         that gap at its second threshold, 81. Exceptional bases (quality or sockets) are still caught earlier
         by NeverSink's [[0300]].
+
+    - id: eg_common_runes_visible
+      anchor_section: "1900"
+      block_text: |
+        Show
+            Class == "Augment"
+            BaseType == "Body Rune" "Greater Body Rune" "Lesser Body Rune" "Mind Rune" "Greater Mind Rune" "Lesser Mind Rune" "Rebirth Rune" "Greater Rebirth Rune" "Lesser Rebirth Rune" "Inspiration Rune" "Greater Inspiration Rune" "Lesser Inspiration Rune" "Stone Rune" "Greater Stone Rune" "Lesser Stone Rune"
+            SetFontSize 40
+            SetTextColor 0 0 0 255
+            SetBorderColor 0 0 0 255
+            SetBackgroundColor 240 180 100 255
+            MinimapIcon 2 White Circle
+      notes: >
+        Loot floor, not build-specific. NeverSink 1.0 gives the common Body / Mind / Rebirth / Inspiration /
+        Stone runes (and Lesser / Greater) its "supply" look, the same beige text without a background as a
+        Scroll of Wisdom, so they read as junk. This gives them NeverSink's tier D box (no sound). Higher runes
+        and soul cores are untouched (their names aren't in this list).
+
+    - id: eg_exalted_stronger
+      anchor_section: "2500"
+      block_text: |
+        Show
+            Class == "Stackable Currency"
+            BaseType == "Exalted Orb" "Greater Exalted Orb"
+            SetFontSize 42
+            SetTextColor 0 0 0 255
+            SetBorderColor 0 0 0 255
+            SetBackgroundColor 245 105 90 255
+            PlayAlertSound 2 300
+            PlayEffect Yellow
+            MinimapIcon 1 Yellow Circle
+      notes: >
+        Loot floor, not build-specific. NeverSink 1.0 puts Exalted and Greater Exalted in tier C (orange box,
+        sound, white beam), which looks like most other orbs. This lifts both to NeverSink's tier B look
+        (red-orange box, yellow beam). Perfect Exalted Orb is already S tier in NeverSink, so it is left out.
 
 vendor_tips:
   - "Campaign: check every vendor in every town for a 2H sword with ~20% higher pDPS than yours, or flat lightning at similar pDPS (guide weapon rule)."

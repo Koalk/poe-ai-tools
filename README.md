@@ -90,9 +90,9 @@ PoE 2: add `--game poe2`. Builds are then looked up under `builds/poe2/`, the Ne
 
 ```bash
 uv run poe-filter-overlay apply --game poe2 \
-  --build storm_blade_master_at_arms_1_0 \
+  --build bleed_master_at_arms_1_0 \
   --strictness regular \
-  --output out/poe2/storm-blade-regular.filter
+  --output out/poe2/bleed-regular.filter
 ```
 
 Strictness options: `soft`, `regular`, `semi_strict`, `strict`, `very_strict`,
