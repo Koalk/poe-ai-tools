@@ -32,7 +32,7 @@ The repo does two things:
 - **Ask before** saving or overwriting a PoB build, writing into the game's folders, pushing, or republishing a page
   that is shared (see below).
 - **Decisions the user made stay made.** Check the build's `guide.md` update log and the memory notes before
-  proposing something already rejected (e.g. Cyclone for the Storm Blade build). If new evidence reopens one, say
+  proposing something already rejected (e.g. Cyclone for the Bloodletter / Storm Blade build). If new evidence reopens one, say
   so explicitly instead of quietly reversing it.
 - **One source of truth per fact.** When a decision changes, fix *every* place that states it (guide, public page,
   PoB code, planner files, agent/KB docs) in the same pass, and search for the old wording to catch stragglers.
@@ -69,7 +69,7 @@ These are **streamlined one-pagers for following the build while playing**, not 
 - **Publishing:** the page source is `site/`; publish from files (`publish_files`, mode `replace` so removed images
   go too). Call `list_files` first. A public artifact needs `shared_live: "public"` and `artifact_title`.
   Ask before republishing unless the user asked for the page change in this session.
-- Known pages: Storm Blade Duelist, slug `dbc88724-0c5f-4c44-816a-9c4cd42a276d` (public), source
+- Known pages: Bloodletter Duelist (formerly Storm Blade), slug `dbc88724-0c5f-4c44-816a-9c4cd42a276d` (public), source
   `builds/poe2/guides/duelist/master-at-arms/bleed-and-shield/site/`.
 
 ## Index

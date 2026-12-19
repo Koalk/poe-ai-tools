@@ -1,8 +1,23 @@
-# Storm Blade Duelist: Perforate + Eviscerate, Act 4 → early maps (Greentusk variant), PoE2 1.0.0
+# Bloodletter Duelist (formerly Storm Blade): Perforate bleed + Eviscerate burst, Act 4 → early maps, PoE2 1.0.0
 
 > **Update log (newest first).** This is the only change history. The public page ([site/index.html](site/index.html))
 > is a one-page sheet of the *current* plan with a single "Updated <date>" line: when the build changes, rewrite the
 > affected parts of the page (no log there) and re-embed `pob-leveling.txt`. Keep guide, page and PoB code in step.
+> - **2026-12-19 (bleed rework, APPLIED; committed with every output):** your call: rename around bleed (**Bloodletter
+>   Duelist**), take the trunk to Bleeding Out, fill Blood of the Arena's sockets, check bleed skills, rank 4+ supports per
+>   skill. New section [Bleed rework](#bleed-rework-2026-12-19), evidence in
+>   [research/bleed-rework-2026-12-19.md](research/bleed-rework-2026-12-19.md). **Outputs:** PoB build renamed and saved as
+>   "Bloodletter Duelist 2026-12-19" (the old "Perforate Eviscerate pivots" file is left on disk); new loadout **06 Bleed
+>   trunk Lv 72** = 02's tree + Bleeding Out, Coagulation, Slicing Stance, Staggering Wounds, Non Lethal and jewel socket
+>   24912 (19 points), paid by cutting 11 shared points (Tempered Defences chain 4, Backup Plan 2, Fortifying Blood 3,
+>   Goring 2); Perforate gets Open Wound as 4th support; new Haemorrhage group (Set 1). `[PoB]` 06 Perforate Blood Waves
+>   hit 12.9k + bleed 10.3k = **23.2k** (02: 12.1k + 5.6k = 17.7k), life 1,705, EHP 1,606 (02: 1,737, **−7.6%**). Aggravated
+>   bleed on top: +31.5% alone, +89% with the nodes. `pob-leveling.txt` re-exported (6 loadouts, notes renamed),
+>   `game/Bloodletter Duelist - Bleed trunk.build` (01 from Lv 52, 06 from Lv 61), page republished as "Bloodletter
+>   Duelist" (version 1797718764-81d8). 03-05 pivots are still built on 02's tree (not re-based on 06). The older
+>   planner files keep their "Storm Blade Duelist - ..." names. `tools/pob-local/Stage.lua` gained a `clone` mode and
+>   `set1/set2/set3` on `groups` (copied to the installed PoBMCP). Eviscerate has no bleed (burst only); Haemorrhage is
+>   the payoff; Worldcutter, Blood Hunt, Guillotine, Rake rejected. Every skill has a ranked support list (4-6 entries).
 > - **2026-12-19 (pivot loadouts built, separate PoB build; 01/02 and the page untouched):** [pob-leveling.txt](pob-leveling.txt)
 >   = build "Perforate Eviscerate pivots 2026-12-19": 01 and 02 unchanged, **03** Greentusk twin (Set 2, Engage) + Ferocious
 >   Roar talisman and all armour-break nodes (Set 3), War Banner for the freed Spirit, no Combat Frenzy / Rending Dash /
@@ -178,6 +193,65 @@
 > **Launch review 2026-12-12 (player feedback at Lv 12):** see [What changed on 2026-12-12](#what-changed-on-2026-12-12)
 > and [research/community-1.0-launch.md](research/community-1.0-launch.md) (poe.ninja + creator guides, with trust tags).
 
+## Bleed rework (2026-12-19)
+
+Applied 2026-12-19 as loadout 06. Evidence and every source:
+[research/bleed-rework-2026-12-19.md](research/bleed-rework-2026-12-19.md). PoB is only used for same-build comparisons
+here (it skips parts of the new nodes and the ascendancy); absolute DPS is not a claim.
+
+**What is a bleed skill.** Perforate is (Drill: 400% more bleed magnitude). **Eviscerate is not**: no Bleeding line, it
+is the hit burst (3 Strikes per Frenzy Charge). Bleed payoff = **Haemorrhage** (Lv 6 gem: its strikes rupture 200% of the
+Hit, its Final Strike 400%, dealt faster; immediate from Ready Stance) and **Rending Dash** (Blood Loss cash-in,
+35-50% of consumed Blood Loss as life loss). Rejected: Worldcutter (no bleed; ~19k per 3-stage cast `[Estimate]`, below
+Eviscerate's 23-78k burst), Blood Hunt (spear, 25% of Blood Loss), Gladiator's Prowess (~60% of Perforate), Guillotine
+(granted at level 1 by the Apron, 10 s cooldown), Rake / Rapid Assault (spears).
+Boss sequence: Perforate (bleed up) → Haemorrhage Final Strike (rupture) → Rending Dash (cash in) → Eviscerate (burst).
+
+**Trunk to Bleeding Out `[PoB]` (Perforate Blood Waves, Readied conditions on, previews):**
+| Package | Points | Combined | vs now |
+|---|---|---|---|
+| Bleeding Out + Coagulation | 9 | 19.6k | +10.7% |
+| Slicing Stance + Staggering Wounds + Non Lethal, no trunk | 13 | 21.4k | +20.9% |
+| **All five via the trunk** (+ jewel socket 24912: 19) | 18 | 23.2k | **+31.3%** |
+| Aggravated bleed only (config) | – | 23.3k | +31.5% |
+| Aggravated + all five | 18 | 33.5k | +89% (bleed 62% of the total, now 32%) |
+The trunk adds 5 points over the no-trunk package for +8.6% more, so it is worth it, and it takes the jewel socket
+with it. It must be paid from **regular** points (set points can't hold trunk nodes): about 14 shared points have to go;
+which ones is the open job (candidates: Rage on Hit ×3, Tempered Defences, Stomped). Coagulation (bleed magnitude also on
+Blood Ground, +20% ground area) is unmodelled `[Unknown]`; take it for the 2 points it costs after Bleeding Out.
+
+**Biggest single lever: aggravated bleed.** The unique **Apron of Emiran** (Level 1, evasion / ES body armour,
+"Bleeding you inflict is Aggravated", +50-60 life, +10-20 Dex, also grants Guillotine) gives it permanently; drop source
+`[Unknown]`. Otherwise Compound Fracture on Perforate (Heavily Stunned targets; Bloodhound's Mark builds Heavy Stun from
+Blood Loss, so they may combine) or Rusted Spikes (Pin). Test in game.
+
+**Blood of the Arena sockets.** 3 sockets `[Unknown]` (poe2db lists supports, no count). None adds bleed damage. Use
+the list below; Her Declaration (enemies in Presence are Intimidated) might free the Intimidate gem, which also
+empowers attacks, so test before dropping it.
+
+### Supports in order of precedence (fill from the top; "now" = socketed today in the PoB build)
+`[PoB]` = measured in this repo, `[poe2db]` = the gem page's tier list, `[Est]` = reasoned from the skill text.
+| Skill | 1 | 2 | 3 | 4 | 5+ |
+|---|---|---|---|---|---|
+| **Perforate** | Brutality II `[PoB]` | Concentrated Area `[PoB]` | Close Combat I `[PoB]` (→ Heavy Swing when owned) | **Open Wound** (→ II at T5): it is the bleeding source, so the vulnerability stays up `[Est]` | Compound Fracture (aggravate, +99% bleed in PoB when up) · Pure Brutality (T5) · Gouge · Rapid Attacks II. Not Deep Cuts (−9% `[PoB]`) |
+| **Haemorrhage** (new) | Brutality II (rupture = % of the Hit) `[Est]` | Close Combat I `[Est]` | Heavy Swing `[Est]` | Rapid Attacks II `[guide]` | Culling Strike II · Pure Brutality · Close Combat II |
+| **Rending Dash** | Second Wind I (now) | Cooldown Recovery I (now) | Dismember I `[poe2db T1]` | Magnified Area I `[poe2db T1]` | Opening Move · Close Combat I · Second Wind II |
+| **Eviscerate** (burst) | Brutality II `[PoB]` | Concentrated Area `[PoB]` | Heavy Swing `[PoB]` | Close Combat I or Culling Strike I `[guide]` | Rageforged (only at full Rage) · Pure Brutality (T5) |
+| **Bloodied Blade** | Open Wound `[PoB-sim]` (move to Perforate if BB doesn't count as the bleed source) | Rapid Attacks I → II | Close Combat I `[Est]` | Rage III `[guide]` | Defensive Stance |
+| **Parry** | Shattering Parry (now) | Prolonged Duration I (now) | Armour Demolisher I (now) | Vanguard I `[poe2db T1]` | Steadfast I · Stun I · Retaliate II |
+| **Engage** | Charge Profusion I (now) | Rapid Attacks I `[poe2db T1]` | Impaling Blade I `[poe2db T1]` | Stun I `[poe2db T2]` | Maim · Close Combat I |
+| **Intimidate** | Tireless (now) | Magnified Area I (now) | Cooldown Recovery I `[poe2db T3]` | Brutality II `[poe2db T2]` | Infernal Empowerment · Raging Cry |
+| **Herald of Blood** (bleed +10-26%, kills detonate Blood Loss) | Magnified Area I `[poe2db T1]` | Pin `[poe2db T1]` | Vitality I `[poe2db T1]` | Maim `[poe2db T2]` | Bounty · Magnified Area II · Life Leech II. "now" holds Brutality II, which is not on the page's list: check it works |
+| **Bloodhound's Mark** | Eternal Mark (now) | Compound Fracture `[poe2db T3]`, if its explosion aggravates `[Unknown]` | Brutality I `[poe2db T1]` | Pin `[poe2db T1]` | Mark of Siphoning I · Close Combat I · Pure Brutality |
+| **Combat Frenzy** | Charge Profusion I (now) | Vitality I `[poe2db T1]` | Herbalism I `[poe2db T2]` | Precision II `[poe2db T4]` | Charge Profusion II |
+| **Blood of the Arena** (3 sockets `[Unknown]`) | Vitality I → II | Cannibalism I → II | Her Declaration | Precision I → II | Herbalism I · Atziri's Communion (reserve Life, frees Spirit) · Physical Mastery |
+
+**Done 2026-12-19:** loadout 06 (see the update log), PoB code, planner file, page. **Still open:** re-base the 03-05
+pivots on 06, decide whether 02 stays as the non-bleed fallback, and the in-game tests: Haemorrhage rupture size vs the
+Perforate bleed, whether Open Wound on Perforate or Bloodied Blade holds uptime, Coagulation on Blood Nova, BotA's real
+socket count, Apron of Emiran drop source, the real cost of losing Tempered Defences / Backup Plan / Fortifying Blood /
+Goring (EHP −7.6% in PoB, leech nodes included).
+
 ## Current route (2026-12-18): Perforate + Eviscerate, Act 4 → early maps
 
 What you play from about Act 3 end (character Koalkado, Lv 51 mid Act 4): Lowepe's Act 3-6 bleed Perforate base plus
@@ -263,6 +337,7 @@ Strike +30%, EHP −12%). Numbers `[PoB]` on your Act 4 gear, standard boss, Rag
 | **02 Act 6 to early maps Lv 72** (from Lv 61) | 66 + 30/set | + Stomped, Tempered Defences; Traditions of Combat → **Vaal Artefacts** | + Smash | Full Counter, Volatile Catalyst, Reverberating Parry, **Reprisal** + paths (30 nodes) | 20.8k / 14.0k / 1,639 |
 | **03 Greentusk variant Lv 72** | as 02 | as 02 | as 02 | as 02, Greentusk in the off-hand instead of the buckler | same in PoB (the gain is charges) |
 
+- **06 Bleed trunk Lv 72 (2026-12-19)** replaces 02 on the bleed route: see [Bleed rework](#bleed-rework-2026-12-19) (shared tree 66 = 02's 58 − 11 + 19; Set 1 / Set 2 as 02; 12.9k hit + 10.3k bleed = 23.2k, EHP 1,606 `[PoB]`).
 - Set 3 is empty in all three loadouts. PoB's auto level reads one higher than before (63 / 71) because of the point
   count it uses; the pools above still fit (shared 54 = 54 regular at Lv 60; Set 1 27 and Set 2 26 incl. the free mastery).
 - Set 1 keeps the Perforate-greedy picks; Set 2 comes from the path-cost solver described under "Weapon sets" (the old

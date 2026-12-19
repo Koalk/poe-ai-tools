@@ -62,6 +62,26 @@ return function(ctx, path, mode)
 		return { values = { candidates = out } }
 	end
 
+	if mode == "clone" then
+		-- Copy loadout S.from (tree incl. weapon-set nodes, item set, skill set, config set) to a new loadout S.name and activate it.
+		build:SyncLoadouts()
+		local specI = findSpec(S.from)
+		if not specI then Fail("BAD_ARGS", "no loadout " .. tostring(S.from)) end
+		if findSpec(S.name) then Fail("BAD_ARGS", "loadout exists: " .. S.name) end
+		local function idOf(order, sets)
+			for _, id in ipairs(order) do if sets[id].title == S.from then return id end end
+		end
+		local itemId = idOf(build.itemsTab.itemSetOrderList, build.itemsTab.itemSets)
+		local skillId = idOf(build.skillsTab.skillSetOrderList, build.skillsTab.skillSets)
+		local cfgId = idOf(build.configTab.configSetOrderList, build.configTab.configSets)
+		build:CustomLoadout(specI, itemId or -1, skillId or -1, cfgId or -1, S.name)
+		build:SyncLoadouts()
+		build:SetActiveLoadout(build:GetLoadoutByName(S.name))
+		build.characterLevelAutoMode = true
+		recalcNow(build)
+		return { values = { active = build.spec.title, points = usedPts(), items = itemId, skills = skillId, config = cfgId } }
+	end
+
 	if mode == "importfile" then
 		-- Import a build code from S.file as a new unsaved build (discards the open build's unsaved edits).
 		local fh = assert(io.open(S.file, "r"))
@@ -105,7 +125,7 @@ return function(ctx, path, mode)
 		end
 		local unknown = {}
 		for _, g in ipairs(S.groups or {}) do
-			local grp = { label = g.label, enabled = g.enabled ~= false, gemList = {} }
+			local grp = { label = g.label, enabled = g.enabled ~= false, gemList = {}, set1 = g.set1, set2 = g.set2, set3 = g.set3 }
 			for _, gm in ipairs(g.gems) do
 				local key = gm.id or gemKey(gm.name)
 				if key and build.data.gems[key] then
