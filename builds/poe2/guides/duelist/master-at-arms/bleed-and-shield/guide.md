@@ -3,6 +3,14 @@
 > **Update log (newest first).** This is the only change history. The public page ([site/index.html](site/index.html))
 > is a one-page sheet of the *current* plan with a single "Updated <date>" line: when the build changes, rewrite the
 > affected parts of the page (no log there) and re-embed `pob-leveling.txt`. Keep guide, page and PoB code in step.
+> - **2026-12-19 (pivot loadouts built, separate PoB build; 01/02 and the page untouched):** [pob-leveling.txt](pob-leveling.txt)
+>   = build "Perforate Eviscerate pivots 2026-12-19": 01 and 02 unchanged, **03** Greentusk twin (Set 2, Engage) + Ferocious
+>   Roar talisman and all armour-break nodes (Set 3), War Banner for the freed Spirit, no Combat Frenzy / Rending Dash /
+>   Bushwhack boots / shield Parry; **04** Giant's Blood twin 2H; **05** Giant's Blood 2H + shield. Trunk proposal applied
+>   (Cruel Methods, Spirit of Daresso, Set 1 Readied Stance nodes). `[PoB]` 03 13.8k hit / 20.5k combined (02: 12.1k / 17.7k);
+>   04 81k / 113k (twin Sable Edge); 05 40.4k / 61.6k, EHP 2,805. Directions, stash and test list are in the build's Notes;
+>   sources in `research/set-audit-2026-12-19.md` and `research/pivot-options-2026-12-19.md`. Updated later the same day: pob-leveling.txt (now 5 loadouts, replaces the old 03 Greentusk variant) and `game/` (3 route files; Ferocious Roar is a meta gem the planner cannot hold). Page republished 2026-12-19 (site/, 5 loadouts, pivots section). Formerly not updated:
+>   (done). Giant's Blood swords need not be twins (any two good 2H swords). `[Unknown]`: x1.5 vs x2.5 Giant's Blood requirements, two Greentusks, Engage charges.
 > - **2026-12-18 (sets re-planned: Set 2 = Parry only, Eviscerate on Set 1, Set 3 unused):** your call: you stand on Set 1
 >   nearly always and use Set 2 for about a second per Parry, so defence on Set 2 vanished when you swapped out and
 >   Eviscerate on Set 3 added a swap. **(1)** Eviscerate and Rending Dash moved to **Set 1**: PoB gives Eviscerate

@@ -1,0 +1,1256 @@
+{
+  "ascendancy": "Duelist1",
+  "inventory_slots": [
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Havoc Slicer\nArming Longsword}}\n<rgb(184, 218, 241)>{18% increased Physical Damage}\n<rgb(184, 218, 241)>{40% increased Magnitude of Bleeding you inflict}\n<rgb(184, 218, 241)>{Bonded: 20% increased effect of Fully Broken Armour}\n<rgb(162, 145, 96)>{Adds 23 to 29 Fire Damage}\n<rgb(136, 136, 255)>{Adds 1 to 18 Lightning Damage}\n<rgb(136, 136, 255)>{Gain 24 Life per enemy killed}\n<rgb(136, 136, 255)>{Gain 16 Mana per enemy killed}\n<rgb(136, 136, 255)>{Causes 42% increased Stun Buildup}\n<rgb(184, 218, 241)>{Adds 30 to 49 Physical Damage}",
+      "inventory_id": "Weapon1",
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Bramble Hunger\nSlaughter Blade}}\n<rgb(136, 136, 255)>{43% increased Physical Damage}\n<rgb(136, 136, 255)>{Adds 12 to 22 Cold Damage}\n<rgb(136, 136, 255)>{Adds 1 to 28 Lightning Damage}\n<rgb(136, 136, 255)>{+57 to Accuracy Rating}\n<rgb(136, 136, 255)>{Gain 12 Life per enemy killed}\n<rgb(136, 136, 255)>{15% increased Light Radius}\n<rgb(136, 136, 255)>{33% increased Critical Hit Chance}",
+      "inventory_id": "Weapon2",
+      "level_interval": [
+        1,
+        72
+      ],
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(175, 96, 37)>{<b>{Greentusk\nSanctuary Sword}}\n<rgb(136, 136, 255)>{Grants Skill: Parry}\n<rgb(240, 80, 80)>{Parried Debuff lasts for an additional +1 second (Not supported in PoB yet)}\n<rgb(136, 136, 255)>{Adds 10 to 17 Physical Damage}\n<rgb(136, 136, 255)>{12% increased Attack Speed}\n<rgb(136, 136, 255)>{+15 to Dexterity}\n<rgb(240, 80, 80)>{Engage applies Parried on Hit while in Off-hand (Not supported in PoB yet)}\n<rgb(240, 80, 80)>{Hits do not remove the Parried Debuff while in your Main Hand (Not supported in PoB yet)}\n<rgb(240, 80, 80)>{All Hits count as Consuming the Parried Debuff while in your Main Hand (Not supported in PoB yet)}",
+      "inventory_id": "Weapon2",
+      "level_interval": [
+        73,
+        100
+      ],
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(175, 96, 37)>{<b>{Rondel de Ezo\nPlated Buckler}}\n<rgb(136, 136, 255)>{Grants Skill: Parry}\n<rgb(136, 136, 255)>{101% increased Evasion Rating}\n<rgb(136, 136, 255)>{+24 to Dexterity}\n<rgb(136, 136, 255)>{5.6 Life Regeneration per second}\n<rgb(136, 136, 255)>{111% increased Block chance against Projectiles}\n<rgb(136, 136, 255)>{Curse Enemies with Enfeeble on Block}",
+      "inventory_id": "Offhand2",
+      "level_interval": [
+        1,
+        72
+      ],
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(175, 96, 37)>{<b>{Greentusk\nSanctuary Sword}}\n<rgb(136, 136, 255)>{Grants Skill: Parry}\n<rgb(240, 80, 80)>{Parried Debuff lasts for an additional +1 second (Not supported in PoB yet)}\n<rgb(136, 136, 255)>{Adds 10 to 17 Physical Damage}\n<rgb(136, 136, 255)>{12% increased Attack Speed}\n<rgb(136, 136, 255)>{+15 to Dexterity}\n<rgb(240, 80, 80)>{Engage applies Parried on Hit while in Off-hand (Not supported in PoB yet)}\n<rgb(240, 80, 80)>{Hits do not remove the Parried Debuff while in your Main Hand (Not supported in PoB yet)}\n<rgb(240, 80, 80)>{All Hits count as Consuming the Parried Debuff while in your Main Hand (Not supported in PoB yet)}",
+      "inventory_id": "Offhand2",
+      "level_interval": [
+        73,
+        100
+      ],
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Havoc Slicer\nArming Longsword}}\n<rgb(184, 218, 241)>{18% increased Physical Damage}\n<rgb(184, 218, 241)>{40% increased Magnitude of Bleeding you inflict}\n<rgb(184, 218, 241)>{Bonded: 20% increased effect of Fully Broken Armour}\n<rgb(162, 145, 96)>{Adds 23 to 29 Fire Damage}\n<rgb(136, 136, 255)>{Adds 1 to 18 Lightning Damage}\n<rgb(136, 136, 255)>{Gain 24 Life per enemy killed}\n<rgb(136, 136, 255)>{Gain 16 Mana per enemy killed}\n<rgb(136, 136, 255)>{Causes 42% increased Stun Buildup}\n<rgb(184, 218, 241)>{Adds 30 to 49 Physical Damage}",
+      "inventory_id": "Weapon3",
+      "level_interval": [
+        1,
+        72
+      ],
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(175, 96, 37)>{<b>{Spiteful Floret\nNettle Talisman}}\n<rgb(136, 136, 255)>{Grants Skill: Level 2 Sanguine Revelry}\n<rgb(136, 136, 255)>{75% increased Physical Damage}\n<rgb(136, 136, 255)>{8% increased Attack Speed}\n<rgb(136, 136, 255)>{+10 to Strength}\n<rgb(136, 136, 255)>{50% chance to inflict Bleeding on Hit}\n<rgb(136, 136, 255)>{Every 5 Rage also grants 5% of Damage taken Recouped as Life}",
+      "inventory_id": "Weapon3",
+      "level_interval": [
+        73,
+        100
+      ],
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Golem Visor\nLace Hood}}\n<rgb(162, 145, 96)>{+46 to maximum Life}\n<rgb(136, 136, 255)>{+58 to Evasion Rating}\n<rgb(136, 136, 255)>{+14 to Dexterity}\n<rgb(136, 136, 255)>{+11 to Intelligence}\n<rgb(136, 136, 255)>{Gain Deflection Rating equal to 9% of Evasion Rating}",
+      "inventory_id": "Helm1",
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Soul Skin\nAncestral Mail}}\n<rgb(136, 136, 255)>{+74 to Armour}\n<rgb(136, 136, 255)>{+76 to Evasion Rating}\n<rgb(136, 136, 255)>{Gain Deflection Rating equal to 20% of Evasion Rating}\n<rgb(136, 136, 255)>{1.2 Life Regeneration per second}\n<rgb(136, 136, 255)>{40% reduced Duration of Bleeding on You}",
+      "inventory_id": "BodyArmour1",
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Woe Claw\nDoubled Gauntlets}}\n<rgb(136, 136, 255)>{25% increased Armour and Evasion}\n<rgb(136, 136, 255)>{+73 to maximum Life}\n<rgb(136, 136, 255)>{+57 to maximum Mana}\n<rgb(136, 136, 255)>{12% increased Attack Speed}\n<rgb(136, 136, 255)>{Leech 7.21% of Physical Attack Damage as Life}",
+      "inventory_id": "Gloves1",
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(175, 96, 37)>{<b>{Bushwhack\nLizardscale Boots}}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Mana}\n<rgb(184, 218, 241)>{+14% to Lightning Resistance}\n<rgb(136, 136, 255)>{24% increased Movement Speed}\n<rgb(136, 136, 255)>{61% increased Evasion Rating}\n<rgb(136, 136, 255)>{+20 to Dexterity}\n<rgb(136, 136, 255)>{Physical Damage is Pinning}",
+      "inventory_id": "Boots1",
+      "level_interval": [
+        1,
+        72
+      ],
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{TEMPLATE Rare Boots\nLizardscale Boots}}\n<rgb(136, 136, 255)>{30% increased Movement Speed}\n<rgb(136, 136, 255)>{60% increased Evasion Rating}\n<rgb(136, 136, 255)>{+40 to Dexterity}\n<rgb(136, 136, 255)>{+30% to Fire Resistance}\n<rgb(136, 136, 255)>{+25% to Cold Resistance}",
+      "inventory_id": "Boots1",
+      "level_interval": [
+        73,
+        100
+      ],
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Pandemonium Pendant\nSolar Amulet}}\n<rgb(136, 136, 255)>{+14 to Spirit}\n<rgb(136, 136, 255)>{+81 to maximum Life}\n<rgb(136, 136, 255)>{+11 to maximum Mana}\n<rgb(136, 136, 255)>{+14 to all Attributes}\n<rgb(136, 136, 255)>{+5 to Strength}",
+      "inventory_id": "Amulet1",
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Brood Finger\nAmethyst Ring}}\n<rgb(136, 136, 255)>{+9% to Chaos Resistance}\n<rgb(162, 145, 96)>{Adds 1 to 17 Lightning damage to Attacks}\n<rgb(136, 136, 255)>{+13 to Dexterity}\n<rgb(136, 136, 255)>{+13 to Intelligence}\n<rgb(136, 136, 255)>{4.1 Life Regeneration per second}",
+      "inventory_id": "Ring1",
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Behemoth Gyre\nIron Ring}}\n<rgb(136, 136, 255)>{Adds 1 to 4 Physical Damage to Attacks}\n<rgb(136, 136, 255)>{Adds 4 to 5 Physical Damage to Attacks}\n<rgb(136, 136, 255)>{Adds 1 to 3 Cold damage to Attacks}\n<rgb(136, 136, 255)>{+69 to Accuracy Rating}\n<rgb(136, 136, 255)>{Leech 5.52% of Physical Attack Damage as Mana}",
+      "inventory_id": "Ring2",
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(255, 255, 119)>{<b>{Oblivion Twine\nRawhide Belt}}\n<rgb(136, 136, 255)>{Has 1 Charm Slot}\n<rgb(136, 136, 255)>{32% increased Life Recovery from Flasks}\n<rgb(136, 136, 255)>{+76 to maximum Life}\n<rgb(136, 136, 255)>{+64 to maximum Mana}\n<rgb(136, 136, 255)>{+25% to Fire Resistance}\n<rgb(136, 136, 255)>{+7% to Lightning Resistance}\n<rgb(136, 136, 255)>{2.2 Life Regeneration per second}\n<rgb(136, 136, 255)>{Flasks gain 0.38 charges per Second}",
+      "inventory_id": "Belt1",
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(136, 136, 255)>{<b>{Gargantuan Life Flask of the Practitioner}}\n<rgb(136, 136, 255)>{20% reduced Charges per use}",
+      "inventory_id": "Flask1",
+      "slot_x": 0
+    },
+    {
+      "additional_text": "<rgb(200, 200, 200)>{<b>{Gargantuan Mana Flask}}",
+      "inventory_id": "Flask1",
+      "slot_x": 1
+    },
+    {
+      "additional_text": "<rgb(136, 136, 255)>{<b>{Investigator's Staunching Charm of the Wide}}\n<rgb(240, 80, 80)>{Used when you start Bleeding (Not supported in PoB yet)}\n<rgb(136, 136, 255)>{17% increased Duration}\n<rgb(136, 136, 255)>{24% increased maximum Charges}",
+      "inventory_id": "Flask1",
+      "slot_x": 2
+    },
+    {
+      "additional_text": "<rgb(175, 96, 37)>{<b>{Breath of the Mountains\nSapphire Charm}}\n<rgb(240, 80, 80)>{Used when you take Cold damage from a Hit (Not supported in PoB yet)}\n<rgb(136, 136, 255)>{13% reduced Charges per use}\n<rgb(240, 80, 80)>{Grants a Power Charge on use (Not supported in PoB yet)}",
+      "inventory_id": "Flask1",
+      "slot_x": 3
+    }
+  ],
+  "name": "Storm Blade Duelist - Greentusk twin + Roar",
+  "passives": [
+    "projectiles19",
+    "jewel_slot1974",
+    "rage9",
+    {
+      "id": "duelist71",
+      "level_interval": [
+        1,
+        60
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "deflect19",
+      "level_interval": [
+        1,
+        72
+      ],
+      "weapon_set": 2
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength38"
+    },
+    "projectiles7",
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "attributes7"
+    },
+    "life_leech26",
+    {
+      "id": "two_handed17",
+      "weapon_set": 1
+    },
+    {
+      "id": "deflect18",
+      "level_interval": [
+        1,
+        72
+      ],
+      "weapon_set": 2
+    },
+    "life_leech28_",
+    {
+      "id": "duelist52",
+      "weapon_set": 1
+    },
+    {
+      "id": "cooldowns20",
+      "weapon_set": 2
+    },
+    "projectiles21_",
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength41"
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength78_",
+      "level_interval": [
+        1,
+        60
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "AscendancyDuelist1Style3Choice3Notable3",
+      "weapon_set": 1
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "dexterity70",
+      "weapon_set": 2
+    },
+    {
+      "id": "cooldowns2",
+      "weapon_set": 2
+    },
+    {
+      "id": "duelist53",
+      "level_interval": [
+        1,
+        60
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "two_handed7",
+      "weapon_set": 1
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength87",
+      "weapon_set": 2
+    },
+    "life_leech27",
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength21",
+      "weapon_set": 1
+    },
+    "melee23_",
+    {
+      "id": "duelist50",
+      "weapon_set": 2
+    },
+    "life_leech25",
+    {
+      "additional_text": "Choose <b>{Dexterity}",
+      "id": "attributes85"
+    },
+    {
+      "id": "armour_and_evasion51",
+      "level_interval": [
+        1,
+        60
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "attack_speed4",
+      "weapon_set": 1
+    },
+    {
+      "id": "two_handed18",
+      "weapon_set": 1
+    },
+    {
+      "id": "fire57",
+      "level_interval": [
+        1,
+        60
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "fire55",
+      "level_interval": [
+        1,
+        60
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "two_handed4",
+      "weapon_set": 1
+    },
+    "life_leech4",
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "dexterity66",
+      "weapon_set": 2
+    },
+    {
+      "id": "attack_speed33",
+      "weapon_set": 1
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength85"
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "attributes17_"
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength36"
+    },
+    {
+      "id": "duelist84",
+      "weapon_set": 2
+    },
+    "life_leech3",
+    {
+      "id": "two_handed3",
+      "weapon_set": 1
+    },
+    "AscendancyDuelist1StyleSelection1",
+    {
+      "id": "duelist81",
+      "level_interval": [
+        1,
+        60
+      ],
+      "weapon_set": 2
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength76"
+    },
+    {
+      "id": "two_handed6",
+      "weapon_set": 1
+    },
+    {
+      "id": "deflect20",
+      "weapon_set": 2
+    },
+    {
+      "id": "deflect22",
+      "weapon_set": 2
+    },
+    {
+      "id": "two_handed1",
+      "weapon_set": 1
+    },
+    "AscendancyDuelist1Style1Choice1Small3",
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength79"
+    },
+    {
+      "id": "armour_and_evasion56_",
+      "level_interval": [
+        1,
+        60
+      ],
+      "weapon_set": 2
+    },
+    "life_leech13",
+    "armour_and_evasion4",
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength22",
+      "weapon_set": 1
+    },
+    {
+      "id": "duelist76",
+      "weapon_set": 1
+    },
+    "life_leech11",
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "attributes18"
+    },
+    "bleed22_",
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "attributes44",
+      "level_interval": [
+        1,
+        60
+      ],
+      "weapon_set": 2
+    },
+    "sword11_",
+    {
+      "id": "attack_speed29",
+      "weapon_set": 1
+    },
+    {
+      "id": "sword4",
+      "weapon_set": 1
+    },
+    "bleed14",
+    "projectiles28_",
+    "melee37_",
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength39_"
+    },
+    {
+      "id": "deflect17",
+      "weapon_set": 2
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "dexterity65_",
+      "weapon_set": 2
+    },
+    {
+      "id": "deflect21",
+      "weapon_set": 2
+    },
+    {
+      "id": "fire56",
+      "level_interval": [
+        1,
+        60
+      ],
+      "weapon_set": 1
+    },
+    "melee24_",
+    "projectiles4__",
+    "life_leech5_",
+    "duelist_mercenary_notable2",
+    "AscendancyDuelist1Style1Choice1Small2",
+    {
+      "id": "armour_and_evasion47",
+      "level_interval": [
+        1,
+        60
+      ],
+      "weapon_set": 2
+    },
+    "sword1",
+    "life_leech14",
+    {
+      "id": "duelist70_",
+      "level_interval": [
+        1,
+        60
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "AscendancyDuelist1Style3Choice2Notable2",
+      "weapon_set": 2
+    },
+    "life_leech16",
+    {
+      "id": "two_handed14",
+      "weapon_set": 1
+    },
+    {
+      "id": "two_handed5_",
+      "weapon_set": 1
+    },
+    "projectiles20",
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength40_"
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "dexterity30_"
+    },
+    "AscendancyDuelist1ThreeWeaponSetsNode_",
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength50"
+    },
+    {
+      "id": "two_handed20",
+      "weapon_set": 1
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength42"
+    },
+    {
+      "id": "two_handed8",
+      "weapon_set": 1
+    },
+    "armour_and_evasion13",
+    "sword8",
+    {
+      "id": "bleed6",
+      "weapon_set": 1
+    },
+    "bleed21_",
+    "rage8",
+    {
+      "id": "cooldowns1",
+      "weapon_set": 2
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "dexterity69"
+    },
+    {
+      "id": "duelist105",
+      "weapon_set": 1
+    },
+    "projectiles6__",
+    "projectiles18",
+    "sword7_",
+    {
+      "id": "armour_and_evasion46",
+      "level_interval": [
+        1,
+        60
+      ],
+      "weapon_set": 2
+    },
+    "rage7",
+    {
+      "id": "attack_speed28",
+      "weapon_set": 1
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength37"
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength84"
+    },
+    {
+      "id": "two_handed2",
+      "weapon_set": 1
+    },
+    {
+      "id": "AscendancyDuelist1Style3Choice1Notable1",
+      "level_interval": [
+        61,
+        100
+      ]
+    },
+    {
+      "id": "armour47",
+      "level_interval": [
+        61,
+        100
+      ]
+    },
+    {
+      "id": "armour46",
+      "level_interval": [
+        61,
+        100
+      ]
+    },
+    {
+      "id": "armour49",
+      "level_interval": [
+        61,
+        100
+      ]
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "dexterity64",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "melee56",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "buckler12",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "buckler3",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "attributes37",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "buckler11",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "dexterity82_",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "dexterity81",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "attributes19",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "AscendancyDuelist1Style1Choice2Small1",
+      "level_interval": [
+        61,
+        100
+      ]
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength19",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "buckler9",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "armour48",
+      "level_interval": [
+        61,
+        100
+      ]
+    },
+    {
+      "id": "attributes9",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "dexterity55",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "attributes20-",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "AscendancyDuelist1StyleSelection3",
+      "level_interval": [
+        61,
+        100
+      ]
+    },
+    {
+      "id": "buckler7",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "dexterity80",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "melee55",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 1
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength71",
+      "level_interval": [
+        61,
+        100
+      ]
+    },
+    {
+      "id": "buckler5",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "attributes6",
+      "level_interval": [
+        61,
+        100
+      ]
+    },
+    {
+      "id": "melee19",
+      "level_interval": [
+        61,
+        100
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "warcries34",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "warcries5",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "duelist71",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "armour_break14",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "duelist15",
+      "level_interval": [
+        73,
+        100
+      ]
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "attributes82",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "armour_break28",
+      "level_interval": [
+        73,
+        100
+      ]
+    },
+    {
+      "id": "duelist53",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "duelist16",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 1
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "attributes48",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "warcries29",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "armour_break11",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "strength67",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "attributes58",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "duelist35",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "armour_break29",
+      "level_interval": [
+        73,
+        100
+      ]
+    },
+    {
+      "id": "armour_break4",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength73",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "armour_break26",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "duelist81",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "AscendancyDuelist1Style1Choice1Notable2",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "ailments3",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "attributes59_",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "warcries35",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "buckler6",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 2
+    },
+    {
+      "id": "armour_break10",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "armour_break37",
+      "level_interval": [
+        73,
+        100
+      ]
+    },
+    {
+      "id": "armour_break13",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "ailments20",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "armour_break7",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "duelist70_",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "sword18",
+      "level_interval": [
+        73,
+        100
+      ]
+    },
+    {
+      "id": "armour_break12",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "duelist18",
+      "level_interval": [
+        73,
+        100
+      ]
+    },
+    {
+      "id": "duelist75",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 1
+    },
+    {
+      "id": "armour_break27",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength75",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "armour_break15__",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "strength68",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "warcries37",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    },
+    {
+      "id": "warcries32",
+      "level_interval": [
+        73,
+        100
+      ],
+      "weapon_set": 3
+    }
+  ],
+  "skills": [
+    {
+      "id": "Metadata/Items/Gems/SkillGemPerforate",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemBrutalityTwo",
+        "Metadata/Items/Gems/SupportGemConcentratedEffect",
+        "Metadata/Items/Gems/SupportGemCloseCombat"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemBloodiedBlade",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemOpenWound",
+        "Metadata/Items/Gems/SupportGemMartialTempo"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemEviscerate",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemBrutalityTwo",
+        "Metadata/Items/Gems/SupportGemConcentratedEffect",
+        "Metadata/Items/Gems/SupportGemHeavySwing"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemRendingDash",
+      "level_interval": [
+        1,
+        72
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemSecondWind",
+          "level_interval": [
+            1,
+            72
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemIngenuity",
+          "level_interval": [
+            1,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "additional_text": "Level 13",
+      "id": "Metadata/Items/Gems/SkillGemEngage",
+      "level_interval": [
+        1,
+        60
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemProfusion",
+          "level_interval": [
+            1,
+            60
+          ]
+        }
+      ]
+    },
+    {
+      "additional_text": "Level 13",
+      "id": "Metadata/Items/Gems/SkillGemIntimidate",
+      "level_interval": [
+        1,
+        60
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemTireless",
+          "level_interval": [
+            1,
+            60
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+          "level_interval": [
+            1,
+            60
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemCombatFrenzy",
+      "level_interval": [
+        1,
+        72
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemProfusion",
+          "level_interval": [
+            1,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemBrutalityTwo"
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemBloodhoundsMark",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemEternalMark"
+      ]
+    },
+    {
+      "additional_text": "Level 12",
+      "id": "Metadata/Items/Gems/SkillGemAscendancyBloodOfTheArena"
+    },
+    {
+      "additional_text": "Level 1",
+      "id": "Metadata/Items/Gem/SkillGemParrySwordTwoHand"
+    },
+    {
+      "additional_text": "Level 16",
+      "id": "Metadata/Items/Gems/SkillGemEngage",
+      "level_interval": [
+        73,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemProfusion",
+          "level_interval": [
+            73,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "additional_text": "Level 16",
+      "id": "Metadata/Items/Gems/SkillGemIntimidate",
+      "level_interval": [
+        73,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemTireless",
+          "level_interval": [
+            73,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+          "level_interval": [
+            73,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "additional_text": "Level 16",
+      "id": "Metadata/Items/Gem/SkillGemWarBanner",
+      "level_interval": [
+        73,
+        100
+      ]
+    }
+  ]
+}
