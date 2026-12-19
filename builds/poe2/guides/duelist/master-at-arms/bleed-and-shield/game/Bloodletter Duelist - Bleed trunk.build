@@ -1003,44 +1003,6 @@
     {
       "additional_text": "Level 1",
       "id": "Metadata/Items/Gem/SkillGemParrySwordTwoHand"
-    },
-    {
-      "additional_text": "Level 16",
-      "id": "Metadata/Items/Gems/SkillGemHaemorrhage",
-      "level_interval": [
-        61,
-        100
-      ],
-      "support_skills": [
-        {
-          "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-          "level_interval": [
-            61,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemCloseCombat",
-          "level_interval": [
-            61,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemHeavySwing",
-          "level_interval": [
-            61,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
-          "level_interval": [
-            61,
-            100
-          ]
-        }
-      ]
     }
   ]
 }

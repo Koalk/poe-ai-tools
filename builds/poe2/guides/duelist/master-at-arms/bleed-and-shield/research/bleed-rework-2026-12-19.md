@@ -75,4 +75,20 @@ Warm Blooded / Strong Hearted (only useful if you have an ailment problem).
 ## 5. Supports in order of precedence
 Precedence = what to add as you improve the skill; sockets fill from the top. Source tags: `[PoB]` measured in this
 repo, `[poe2db]` the gem page's tier list, `[Estimate]` reasoned from the skill text.
-See the guide's "Bleed rework" section for the final table (kept in step with this one).
+The final table lives in the guide's "Bleed rework" section.
+
+## 6. Revision (2026-12-19, after the user's review)
+- **Haemorrhage rejected:** a rupture deals the existing bleed faster, not more of it; the bleed is not large enough for
+  that to pay. (§2's "add as payoff" is superseded.)
+- **Coagulation = dud:** poe2db Blood Ground sources are Worldcutter, Blood Nova (life-flask trigger, Sevira's Devotion
+  support), and spinning skills (Cyclone, Blade Plunge) interacting with it; Perforate's page doesn't create it. PoB:
+  deallocating Coagulation removes 5 nodes (it is on the path to Slicing Stance / Staggering Wounds / Non Lethal / socket).
+- **Aggravated vs moving `[PoB]`:** `conditionEnemyMoving` and `conditionBleedAggravated` each give bleed 5.6k → 11.2k
+  (10.3k → 20.6k with the nodes) and together add nothing, matching poe2db ("treated as always moving, 100% extra damage").
+  Aggravation therefore only helps against a boss that stands still.
+- **Aggravate sources `[poe2db]`:** Compound Fracture (T3, Heavily Stunned), Rusted Spikes (Pin), Vaal Artefacts (10% per
+  Hit), Aggravation Liquid Emotion (Hits aggravate bleed older than 4 s), Perforation Liquid Emotion (Jagged Ground), The Smiling
+  Knight (helmet, Lv 26, crit), Legacy of The Smiling Knight, Beetlebite (boots, Lv 16, enemies entering Presence), Saitha's
+  Spear, Shattered Moon, Spirit of the Boar, Crimson Assault keystone (1 s base duration, 50% more magnitude), Apron of Emiran
+  (~10 chaos, user: not worth it over a good chest).
+- **Supports:** now five per skill incl. Blood of the Arena (sockets unlock with level); the table lives in guide.md.

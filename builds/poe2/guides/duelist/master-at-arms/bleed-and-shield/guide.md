@@ -3,21 +3,19 @@
 > **Update log (newest first).** This is the only change history. The public page ([site/index.html](site/index.html))
 > is a one-page sheet of the *current* plan with a single "Updated <date>" line: when the build changes, rewrite the
 > affected parts of the page (no log there) and re-embed `pob-leveling.txt`. Keep guide, page and PoB code in step.
-> - **2026-12-19 (bleed rework, APPLIED; committed with every output):** your call: rename around bleed (**Bloodletter
->   Duelist**), take the trunk to Bleeding Out, fill Blood of the Arena's sockets, check bleed skills, rank 4+ supports per
->   skill. New section [Bleed rework](#bleed-rework-2026-12-19), evidence in
->   [research/bleed-rework-2026-12-19.md](research/bleed-rework-2026-12-19.md). **Outputs:** PoB build renamed and saved as
->   "Bloodletter Duelist 2026-12-19" (the old "Perforate Eviscerate pivots" file is left on disk); new loadout **06 Bleed
->   trunk Lv 72** = 02's tree + Bleeding Out, Coagulation, Slicing Stance, Staggering Wounds, Non Lethal and jewel socket
->   24912 (19 points), paid by cutting 11 shared points (Tempered Defences chain 4, Backup Plan 2, Fortifying Blood 3,
->   Goring 2); Perforate gets Open Wound as 4th support; new Haemorrhage group (Set 1). `[PoB]` 06 Perforate Blood Waves
->   hit 12.9k + bleed 10.3k = **23.2k** (02: 12.1k + 5.6k = 17.7k), life 1,705, EHP 1,606 (02: 1,737, **−7.6%**). Aggravated
->   bleed on top: +31.5% alone, +89% with the nodes. `pob-leveling.txt` re-exported (6 loadouts, notes renamed),
->   `game/Bloodletter Duelist - Bleed trunk.build` (01 from Lv 52, 06 from Lv 61), page republished as "Bloodletter
->   Duelist" (version 1797718764-81d8). 03-05 pivots are still built on 02's tree (not re-based on 06). The older
->   planner files keep their "Storm Blade Duelist - ..." names. `tools/pob-local/Stage.lua` gained a `clone` mode and
->   `set1/set2/set3` on `groups` (copied to the installed PoBMCP). Eviscerate has no bleed (burst only); Haemorrhage is
->   the payoff; Worldcutter, Blood Hunt, Guillotine, Rake rejected. Every skill has a ranked support list (4-6 entries).
+> - **2026-12-19 (bleed rework, APPLIED; revised the same day on your feedback):** rename around bleed (**Bloodletter
+>   Duelist**), trunk to Bleeding Out, ranked supports (five per skill, Blood of the Arena included). Section
+>   [Bleed rework](#bleed-rework-2026-12-19), evidence in [research/bleed-rework-2026-12-19.md](research/bleed-rework-2026-12-19.md).
+>   **Your corrections:** Haemorrhage dropped (its rupture only speeds the bleed up); Coagulation is a pass-through node (no
+>   Blood Ground source in the build); Apron of Emiran not worth ~10 chaos over a good chest; BotA's sockets grow with level.
+>   Found: bleed doubles when the enemy moves OR is aggravated, never both (`[PoB]`), so aggravation only helps vs a standing boss.
+>   **Outputs:** PoB build "Bloodletter Duelist 2026-12-19" (old "pivots" file left on disk), loadout **06 Bleed trunk Lv 72** =
+>   02's tree + Bleeding Out, Slicing Stance, Staggering Wounds, Non Lethal, jewel socket 24912 (19 points, paid by cutting
+>   Tempered Defences chain, Backup Plan, Fortifying Blood, Goring = 11), Perforate + Open Wound. `[PoB]` Perforate Blood Waves
+>   12.9k hit + 10.3k bleed = **23.2k** (02: 17.7k), EHP 1,606 (−7.6%). `pob-leveling.txt` (6 loadouts),
+>   `game/Bloodletter Duelist - Bleed trunk.build` (01 from Lv 52, 06 from Lv 61) and the page re-exported. 03-05 pivots are still
+>   built on 02's tree; older planner files keep their "Storm Blade Duelist - ..." names. `tools/pob-local/Stage.lua` gained a
+>   `clone` mode and `set1/set2/set3` on `groups`.
 > - **2026-12-19 (pivot loadouts built, separate PoB build; 01/02 and the page untouched):** [pob-leveling.txt](pob-leveling.txt)
 >   = build "Perforate Eviscerate pivots 2026-12-19": 01 and 02 unchanged, **03** Greentusk twin (Set 2, Engage) + Ferocious
 >   Roar talisman and all armour-break nodes (Set 3), War Banner for the freed Spirit, no Combat Frenzy / Rending Dash /
@@ -195,62 +193,63 @@
 
 ## Bleed rework (2026-12-19)
 
-Applied 2026-12-19 as loadout 06. Evidence and every source:
-[research/bleed-rework-2026-12-19.md](research/bleed-rework-2026-12-19.md). PoB is only used for same-build comparisons
-here (it skips parts of the new nodes and the ascendancy); absolute DPS is not a claim.
+Applied as loadout **06 Bleed trunk** (PoB build "Bloodletter Duelist 2026-12-19"). Evidence and sources:
+[research/bleed-rework-2026-12-19.md](research/bleed-rework-2026-12-19.md). PoB is used for same-build comparisons only
+(it skips parts of the new nodes and the ascendancy); absolute DPS is not a claim.
 
 **What is a bleed skill.** Perforate is (Drill: 400% more bleed magnitude). **Eviscerate is not**: no Bleeding line, it
-is the hit burst (3 Strikes per Frenzy Charge). Bleed payoff = **Haemorrhage** (Lv 6 gem: its strikes rupture 200% of the
-Hit, its Final Strike 400%, dealt faster; immediate from Ready Stance) and **Rending Dash** (Blood Loss cash-in,
-35-50% of consumed Blood Loss as life loss). Rejected: Worldcutter (no bleed; ~19k per 3-stage cast `[Estimate]`, below
-Eviscerate's 23-78k burst), Blood Hunt (spear, 25% of Blood Loss), Gladiator's Prowess (~60% of Perforate), Guillotine
-(granted at level 1 by the Apron, 10 s cooldown), Rake / Rapid Assault (spears).
-Boss sequence: Perforate (bleed up) → Haemorrhage Final Strike (rupture) → Rending Dash (cash in) → Eviscerate (burst).
+is the hit burst (3 Strikes per Frenzy Charge). Rending Dash is the Blood Loss cash-in (35-50% of consumed Blood Loss as
+life loss). Rejected: **Haemorrhage** (your call: its rupture only deals the bleed faster, and the bleed is not large
+enough for that to matter), Worldcutter (no bleed; ~19k per 3-stage cast `[Estimate]`, below Eviscerate's 23-78k burst),
+Blood Hunt (spear, 25% of Blood Loss), Gladiator's Prowess (~60% of Perforate), Guillotine (granted at level 1 by the
+Apron), Rake / Rapid Assault (spears).
+Boss sequence: Parry → Engage → Eviscerate (burst), then Parry → Bloodied Blade → Perforate (bleed), Rending Dash to cash in.
 
 **Trunk to Bleeding Out `[PoB]` (Perforate Blood Waves, Readied conditions on, previews):**
 | Package | Points | Combined | vs now |
 |---|---|---|---|
 | Bleeding Out + Coagulation | 9 | 19.6k | +10.7% |
 | Slicing Stance + Staggering Wounds + Non Lethal, no trunk | 13 | 21.4k | +20.9% |
-| **All five via the trunk** (+ jewel socket 24912: 19) | 18 | 23.2k | **+31.3%** |
-| Aggravated bleed only (config) | – | 23.3k | +31.5% |
-| Aggravated + all five | 18 | 33.5k | +89% (bleed 62% of the total, now 32%) |
-The trunk adds 5 points over the no-trunk package for +8.6% more, so it is worth it, and it takes the jewel socket
-with it. It must be paid from **regular** points (set points can't hold trunk nodes): about 14 shared points have to go;
-which ones is the open job (candidates: Rage on Hit ×3, Tempered Defences, Stomped). Coagulation (bleed magnitude also on
-Blood Ground, +20% ground area) is unmodelled `[Unknown]`; take it for the 2 points it costs after Bleeding Out.
+| **All through the trunk** (+ jewel socket 24912: 19) | 18 | 23.2k | **+31.3%** |
+**Coagulation is a dud** (your call, confirmed): it makes bleed magnitude apply to Blood Ground, and on poe2db only
+Worldcutter, Blood Nova (life-flask trigger or the Sevira's Devotion support, not Perforate), Blade Plunge / Cyclone
+interactions create it. It stays only because it is a path node: deallocating it removes the 5 nodes behind it (Slicing
+Stance, Staggering Wounds, Non Lethal, socket). The trunk is paid from **regular** points: 06 cuts 11 shared points
+(Tempered Defences chain 4, Backup Plan 2, Fortifying Blood 3, Goring 2): PoB Perforate 23.2k combined (02: 17.7k), EHP
+1,606 (02: 1,737, −7.6%).
 
-**Biggest single lever: aggravated bleed.** The unique **Apron of Emiran** (Level 1, evasion / ES body armour,
-"Bleeding you inflict is Aggravated", +50-60 life, +10-20 Dex, also grants Guillotine) gives it permanently; drop source
-`[Unknown]`. Otherwise Compound Fracture on Perforate (Heavily Stunned targets; Bloodhound's Mark builds Heavy Stun from
-Blood Loss, so they may combine) or Rusted Spikes (Pin). Test in game.
+**Aggravated bleed `[poe2db]`:** an aggravated bleed is treated as always moving, "100% extra damage". `[PoB]` the same
++99% bleed appears when the enemy is **moving** (`conditionEnemyMoving`) or the bleed is aggravated, and they do not stack
+(bleed 5.6k → 11.2k alone; with the five nodes 10.3k → 20.6k, combined 23.2k → 33.5k either way). So aggravation only
+adds anything against a boss that stands still. **Apron of Emiran** (permanent aggravate, ~10 chaos, Level 1 so low
+attributes) is not worth chasing over a good rare chest or a high-level unique (your call). Other sources: Compound Fracture
+(Heavily Stunned), Rusted Spikes (Pinned; Bushwhack already Pins), Vaal Artefacts (10% chance per Hit, already taken), the
+**Aggravation** Liquid Emotion jewel (Hits aggravate bleed older than 4 s), The Smiling Knight helmet (Lv 26, on a crit),
+Beetlebite boots (Lv 16, enemies entering your Presence), Crimson Assault keystone (always aggravated, but base bleed
+duration 1 s, 50% more magnitude: not planned).
 
-**Blood of the Arena sockets.** 3 sockets `[Unknown]` (poe2db lists supports, no count). None adds bleed damage. Use
-the list below; Her Declaration (enemies in Presence are Intimidated) might free the Intimidate gem, which also
-empowers attacks, so test before dropping it.
+**Blood of the Arena sockets.** 3 sockets now, more as you level (your read, like common attacks). None of its supports adds
+bleed damage; see the list.
 
-### Supports in order of precedence (fill from the top; "now" = socketed today in the PoB build)
+### Supports in order of precedence (five per skill; fill from the top as sockets unlock)
 `[PoB]` = measured in this repo, `[poe2db]` = the gem page's tier list, `[Est]` = reasoned from the skill text.
-| Skill | 1 | 2 | 3 | 4 | 5+ |
-|---|---|---|---|---|---|
-| **Perforate** | Brutality II `[PoB]` | Concentrated Area `[PoB]` | Close Combat I `[PoB]` (→ Heavy Swing when owned) | **Open Wound** (→ II at T5): it is the bleeding source, so the vulnerability stays up `[Est]` | Compound Fracture (aggravate, +99% bleed in PoB when up) · Pure Brutality (T5) · Gouge · Rapid Attacks II. Not Deep Cuts (−9% `[PoB]`) |
-| **Haemorrhage** (new) | Brutality II (rupture = % of the Hit) `[Est]` | Close Combat I `[Est]` | Heavy Swing `[Est]` | Rapid Attacks II `[guide]` | Culling Strike II · Pure Brutality · Close Combat II |
-| **Rending Dash** | Second Wind I (now) | Cooldown Recovery I (now) | Dismember I `[poe2db T1]` | Magnified Area I `[poe2db T1]` | Opening Move · Close Combat I · Second Wind II |
-| **Eviscerate** (burst) | Brutality II `[PoB]` | Concentrated Area `[PoB]` | Heavy Swing `[PoB]` | Close Combat I or Culling Strike I `[guide]` | Rageforged (only at full Rage) · Pure Brutality (T5) |
-| **Bloodied Blade** | Open Wound `[PoB-sim]` (move to Perforate if BB doesn't count as the bleed source) | Rapid Attacks I → II | Close Combat I `[Est]` | Rage III `[guide]` | Defensive Stance |
-| **Parry** | Shattering Parry (now) | Prolonged Duration I (now) | Armour Demolisher I (now) | Vanguard I `[poe2db T1]` | Steadfast I · Stun I · Retaliate II |
-| **Engage** | Charge Profusion I (now) | Rapid Attacks I `[poe2db T1]` | Impaling Blade I `[poe2db T1]` | Stun I `[poe2db T2]` | Maim · Close Combat I |
-| **Intimidate** | Tireless (now) | Magnified Area I (now) | Cooldown Recovery I `[poe2db T3]` | Brutality II `[poe2db T2]` | Infernal Empowerment · Raging Cry |
-| **Herald of Blood** (bleed +10-26%, kills detonate Blood Loss) | Magnified Area I `[poe2db T1]` | Pin `[poe2db T1]` | Vitality I `[poe2db T1]` | Maim `[poe2db T2]` | Bounty · Magnified Area II · Life Leech II. "now" holds Brutality II, which is not on the page's list: check it works |
-| **Bloodhound's Mark** | Eternal Mark (now) | Compound Fracture `[poe2db T3]`, if its explosion aggravates `[Unknown]` | Brutality I `[poe2db T1]` | Pin `[poe2db T1]` | Mark of Siphoning I · Close Combat I · Pure Brutality |
-| **Combat Frenzy** | Charge Profusion I (now) | Vitality I `[poe2db T1]` | Herbalism I `[poe2db T2]` | Precision II `[poe2db T4]` | Charge Profusion II |
-| **Blood of the Arena** (3 sockets `[Unknown]`) | Vitality I → II | Cannibalism I → II | Her Declaration | Precision I → II | Herbalism I · Atziri's Communion (reserve Life, frees Spirit) · Physical Mastery |
+| Skill | 1 | 2 | 3 | 4 | 5 | Next |
+|---|---|---|---|---|---|---|
+| **Perforate** | Brutality II `[PoB]` | Concentrated Area `[PoB]` | Close Combat I `[PoB]` (→ Heavy Swing when owned) | Open Wound (→ II at T5): it is the bleeding source `[Est]` | Compound Fracture (aggravate on Heavy Stun; only pays vs a standing boss) | Pure Brutality · Gouge · Rapid Attacks II. Not Deep Cuts (−9% `[PoB]`) |
+| **Eviscerate** | Brutality II `[PoB]` | Concentrated Area `[PoB]` | Heavy Swing `[PoB]` | Close Combat I or Culling Strike I | Pure Brutality (T5) | Rageforged (only at full Rage) |
+| **Rending Dash** | Second Wind I | Cooldown Recovery I | Dismember I `[poe2db]` | Magnified Area I `[poe2db]` | Close Combat I | Opening Move · Second Wind II |
+| **Bloodied Blade** | Open Wound `[PoB-sim]` (move to Perforate if BB doesn't count as the bleed source) | Rapid Attacks I → II | Close Combat I `[Est]` | Rage III | Defensive Stance | – |
+| **Parry** | Shattering Parry | Prolonged Duration I | Armour Demolisher I | Vanguard I `[poe2db]` | Steadfast I `[poe2db]` | Stun I · Retaliate II |
+| **Engage** | Charge Profusion I | Rapid Attacks I `[poe2db]` | Impaling Blade I `[poe2db]` | Stun I | Maim | Close Combat I |
+| **Intimidate** | Tireless | Magnified Area I | Cooldown Recovery I `[poe2db]` | Brutality II `[poe2db]` | Infernal Empowerment | Raging Cry |
+| **Herald of Blood** (bleed +10-26%) | Magnified Area I | Pin | Vitality I | Maim | Bounty | Magnified Area II · Life Leech II. "now" holds Brutality II, not on the page's list: check it works |
+| **Bloodhound's Mark** | Eternal Mark | Compound Fracture (if its explosion aggravates `[Unknown]`) | Brutality I | Pin | Mark of Siphoning I | Close Combat I · Pure Brutality |
+| **Combat Frenzy** | Charge Profusion I | Vitality I | Herbalism I | Precision II | Charge Profusion II | – |
+| **Blood of the Arena** (3 now) | Vitality I → II | Cannibalism I → II | Her Declaration | Precision I → II | Herbalism I | Atziri's Communion · Physical Mastery |
 
-**Done 2026-12-19:** loadout 06 (see the update log), PoB code, planner file, page. **Still open:** re-base the 03-05
-pivots on 06, decide whether 02 stays as the non-bleed fallback, and the in-game tests: Haemorrhage rupture size vs the
-Perforate bleed, whether Open Wound on Perforate or Bloodied Blade holds uptime, Coagulation on Blood Nova, BotA's real
-socket count, Apron of Emiran drop source, the real cost of losing Tempered Defences / Backup Plan / Fortifying Blood /
-Goring (EHP −7.6% in PoB, leech nodes included).
+**Still open:** re-base the 03-05 pivots on 06, decide whether 02 stays as the non-bleed fallback, and the in-game tests:
+whether Open Wound on Perforate or Bloodied Blade holds uptime, Compound Fracture uptime, whether Her Declaration replaces
+Intimidate, the real cost of losing Tempered Defences / Backup Plan / Fortifying Blood / Goring (EHP −7.6% in PoB, leech nodes included).
 
 ## Current route (2026-12-18): Perforate + Eviscerate, Act 4 → early maps
 
