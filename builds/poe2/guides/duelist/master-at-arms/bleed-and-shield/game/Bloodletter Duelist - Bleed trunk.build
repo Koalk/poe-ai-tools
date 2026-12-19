@@ -934,10 +934,11 @@
         "Metadata/Items/Gems/SupportGemBrutalityTwo",
         "Metadata/Items/Gems/SupportGemConcentratedEffect",
         "Metadata/Items/Gems/SupportGemCloseCombat",
+        "Metadata/Items/Gems/SupportGemOpenWound",
         {
-          "id": "Metadata/Items/Gems/SupportGemOpenWound",
+          "id": "Metadata/Items/Gem/SupportGemRupture",
           "level_interval": [
-            77,
+            61,
             100
           ]
         }
@@ -947,7 +948,16 @@
       "id": "Metadata/Items/Gems/SkillGemBloodiedBlade",
       "support_skills": [
         "Metadata/Items/Gems/SupportGemOpenWound",
-        "Metadata/Items/Gems/SupportGemMartialTempo"
+        "Metadata/Items/Gems/SupportGemMartialTempo",
+        "Metadata/Items/Gems/SupportGemCloseCombat",
+        "Metadata/Items/Gems/SupportGemRageThree",
+        {
+          "id": "Metadata/Items/Gems/SupportGemDefensiveStance",
+          "level_interval": [
+            61,
+            100
+          ]
+        }
       ]
     },
     {
@@ -955,71 +965,124 @@
       "support_skills": [
         "Metadata/Items/Gems/SupportGemBrutalityTwo",
         "Metadata/Items/Gems/SupportGemConcentratedEffect",
-        "Metadata/Items/Gems/SupportGemHeavySwing"
+        "Metadata/Items/Gems/SupportGemHeavySwing",
+        "Metadata/Items/Gems/SupportGemCloseCombat",
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityThree",
+          "level_interval": [
+            61,
+            100
+          ]
+        }
       ]
     },
     {
       "id": "Metadata/Items/Gems/SkillGemRendingDash",
       "support_skills": [
         "Metadata/Items/Gems/SupportGemSecondWind",
-        "Metadata/Items/Gems/SupportGemIngenuity"
+        "Metadata/Items/Gems/SupportGemIngenuity",
+        "Metadata/Items/Gems/SupportGemDismember",
+        "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+        {
+          "id": "Metadata/Items/Gems/SupportGemCloseCombat",
+          "level_interval": [
+            61,
+            100
+          ]
+        }
       ]
     },
     {
       "id": "Metadata/Items/Gems/SkillGemEngage",
-      "level_interval": [
-        52,
-        76
-      ],
       "support_skills": [
+        "Metadata/Items/Gems/SupportGemProfusion",
+        "Metadata/Items/Gems/SupportGemMartialTempo",
+        "Metadata/Items/Gems/SupportGemImpalingBlade",
+        "Metadata/Items/Gems/SupportGemOverpower",
         {
-          "id": "Metadata/Items/Gems/SupportGemProfusion",
+          "id": "Metadata/Items/Gems/SupportGemMaim",
           "level_interval": [
-            52,
-            76
+            61,
+            100
           ]
         }
       ]
     },
     {
       "id": "Metadata/Items/Gems/SkillGemIntimidate",
-      "level_interval": [
-        52,
-        76
-      ],
       "support_skills": [
+        "Metadata/Items/Gem/SupportGemTireless",
+        "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+        "Metadata/Items/Gems/SupportGemIngenuity",
+        "Metadata/Items/Gems/SupportGemBrutalityTwo",
         {
-          "id": "Metadata/Items/Gem/SupportGemTireless",
+          "id": "Metadata/Items/Gems/SupportGemInfernalEmpowerment",
           "level_interval": [
-            52,
-            76
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
-          "level_interval": [
-            52,
-            76
+            61,
+            100
           ]
         }
       ]
     },
     {
+      "additional_text": "Level 16",
       "id": "Metadata/Items/Gem/SkillGemCombatFrenzy",
       "support_skills": [
-        "Metadata/Items/Gems/SupportGemProfusion"
+        "Metadata/Items/Gems/SupportGemProfusion",
+        {
+          "id": "Metadata/Items/Gems/SupportGemVitality",
+          "level_interval": [
+            61,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemHerbalism",
+          "level_interval": [
+            61,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemWarmBlooded",
+          "level_interval": [
+            61,
+            100
+          ]
+        }
       ]
     },
     {
+      "additional_text": "Level 16",
       "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",
       "support_skills": [
-        "Metadata/Items/Gems/SupportGemBrutalityTwo"
+        "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+        "Metadata/Items/Gems/SupportGemPin",
+        "Metadata/Items/Gems/SupportGemMaim",
+        "Metadata/Items/Gems/SupportGemBounty",
+        {
+          "id": "Metadata/Items/Gems/SupportGemOverpower",
+          "level_interval": [
+            61,
+            100
+          ]
+        }
       ]
     },
     {
       "id": "Metadata/Items/Gem/SkillGemBloodhoundsMark",
       "support_skills": [
-        "Metadata/Items/Gems/SupportGemEternalMark"
+        "Metadata/Items/Gems/SupportGemEternalMark",
+        "Metadata/Items/Gem/SupportGemRupture",
+        "Metadata/Items/Gems/SupportGemBrutality",
+        "Metadata/Items/Gems/SupportGemPin",
+        {
+          "id": "Metadata/Items/Gems/SupportGemMarkOfSiphoning",
+          "level_interval": [
+            61,
+            100
+          ]
+        }
       ]
     },
     {

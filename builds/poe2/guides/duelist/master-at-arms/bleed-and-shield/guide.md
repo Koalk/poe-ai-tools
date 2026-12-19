@@ -3,6 +3,7 @@
 > **Update log (newest first).** This is the only change history. The public page ([site/index.html](site/index.html))
 > is a one-page sheet of the *current* plan with a single "Updated <date>" line: when the build changes, rewrite the
 > affected parts of the page (no log there) and re-embed `pob-leveling.txt`. Keep guide, page and PoB code in step.
+> - **2026-12-19 (ranked supports written into PoB, all 6 loadouts):** every skill group now holds its ranked supports (up to 5; Parry 5, Perforate, Bloodied Blade, Eviscerate, Rending Dash, Engage, Intimidate, Herald, Mark, Combat Frenzy). Spirit checked per loadout (unreserved: 01 +14, 02/06 +4, 03-05 +54/+54/+54 `[PoB]`). **Blood of the Arena supports all raise its Spirit cost** (Precision I +10, Vitality I +20, Cannibalism I +15, Herbalism I +15, Her Declaration +30 `[PoB]`), so PoB holds none; the ranked list stays in the table for when Spirit allows. Herald list lost Vitality I (+20 Spirit); Combat Frenzy gained Warm Blooded. PoB code, planner files and page re-exported.
 > - **2026-12-19 (bleed rework, APPLIED; revised the same day on your feedback):** rename around bleed (**Bloodletter
 >   Duelist**), trunk to Bleeding Out, ranked supports (five per skill, Blood of the Arena included). Section
 >   [Bleed rework](#bleed-rework-2026-12-19), evidence in [research/bleed-rework-2026-12-19.md](research/bleed-rework-2026-12-19.md).
@@ -247,10 +248,10 @@ bleed damage; see the list.
 | **Parry** | Shattering Parry | Prolonged Duration I | Armour Demolisher I | Vanguard I `[poe2db]` | Steadfast I `[poe2db]` | Stun I · Retaliate II |
 | **Engage** | Charge Profusion I | Rapid Attacks I `[poe2db]` | Impaling Blade I `[poe2db]` | Stun I | Maim | Close Combat I |
 | **Intimidate** | Tireless | Magnified Area I | Cooldown Recovery I `[poe2db]` | Brutality II `[poe2db]` | Infernal Empowerment | Raging Cry |
-| **Herald of Blood** (bleed +10-26%) | Magnified Area I | Pin | Vitality I | Maim | Bounty | Magnified Area II · Life Leech II. "now" holds Brutality II, not on the page's list: check it works |
+| **Herald of Blood** (bleed +10-26%) | Magnified Area I | Pin | Maim | Bounty | Stun I | Magnified Area II · Life Leech II. These cost 0 Spirit `[PoB]`; Vitality I would add +20 Spirit `[PoB]` |
 | **Bloodhound's Mark** | Eternal Mark | Compound Fracture (if its explosion aggravates `[Unknown]`) | Brutality I | Pin | Mark of Siphoning I | Close Combat I · Pure Brutality |
-| **Combat Frenzy** | Charge Profusion I | Vitality I | Herbalism I | Precision II | Charge Profusion II | – |
-| **Blood of the Arena** (3 now) | Vitality I → II | Cannibalism I → II | Her Declaration | Precision I → II | Herbalism I | Atziri's Communion · Physical Mastery |
+| **Combat Frenzy** | Charge Profusion I | Vitality I (+20 Spirit `[PoB]`) | Herbalism I (+15) | Warm Blooded (~+15) | Precision II (~+19, only with Spirit spare) | Charge Profusion II. PoB holds the first four on 02/06 (Spirit left +4); 01 holds Charge Profusion I only |
+| **Blood of the Arena** (3 now) | Precision I → II (+10 Spirit `[PoB]`) | Vitality I (+20) | Cannibalism I (+15) | Herbalism I (+15) | Her Declaration (+30) | Atziri's Communion · Physical Mastery. **Every BotA support raises its Spirit reservation** `[PoB]`: five on two groups = −176 Spirit unreserved, so PoB holds none (02 has +4 spare). Fill as Spirit allows, cheapest first |
 
 **Still open:** pivots 03-05 stay on 02's tree (the trunk doesn't fit their pools before Lv 82-84), and the in-game tests:
 whether Open Wound on Perforate or Bloodied Blade holds uptime, Compound Fracture uptime, whether Her Declaration replaces
