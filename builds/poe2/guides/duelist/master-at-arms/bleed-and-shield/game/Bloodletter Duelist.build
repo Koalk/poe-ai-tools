@@ -170,7 +170,7 @@
       "id": "strength81",
       "level_interval": [
         52,
-        88
+        89
       ]
     },
     "rage9",
@@ -798,13 +798,6 @@
       "weapon_set": 1
     },
     {
-      "id": "armour_and_evasion23",
-      "level_interval": [
-        67,
-        100
-      ]
-    },
-    {
       "id": "duelist52",
       "level_interval": [
         67,
@@ -812,7 +805,7 @@
       ]
     },
     {
-      "id": "armour37",
+      "id": "rage2",
       "level_interval": [
         67,
         100
@@ -820,20 +813,6 @@
     },
     {
       "id": "melee23_",
-      "level_interval": [
-        67,
-        100
-      ]
-    },
-    {
-      "id": "armour_and_evasion21",
-      "level_interval": [
-        67,
-        100
-      ]
-    },
-    {
-      "id": "jewel_slot1995",
       "level_interval": [
         67,
         100
@@ -861,6 +840,13 @@
       ]
     },
     {
+      "id": "rage6",
+      "level_interval": [
+        67,
+        100
+      ]
+    },
+    {
       "id": "melee37_",
       "level_interval": [
         67,
@@ -881,6 +867,20 @@
         100
       ],
       "weapon_set": 1
+    },
+    {
+      "id": "rage1",
+      "level_interval": [
+        67,
+        100
+      ]
+    },
+    {
+      "id": "rage3",
+      "level_interval": [
+        67,
+        100
+      ]
     },
     {
       "id": "AscendancyDuelist1Style3Choice2Notable3",
@@ -911,6 +911,13 @@
       ]
     },
     {
+      "id": "armour_and_evasion23",
+      "level_interval": [
+        80,
+        100
+      ]
+    },
+    {
       "id": "armour47",
       "level_interval": [
         80,
@@ -925,7 +932,7 @@
       ]
     },
     {
-      "id": "armour_break28",
+      "id": "armour37",
       "level_interval": [
         80,
         100
@@ -939,7 +946,14 @@
       ]
     },
     {
-      "id": "armour_break29",
+      "id": "armour_and_evasion21",
+      "level_interval": [
+        80,
+        100
+      ]
+    },
+    {
+      "id": "jewel_slot1995",
       "level_interval": [
         80,
         100
@@ -967,13 +981,6 @@
       ]
     },
     {
-      "id": "armour_break37",
-      "level_interval": [
-        80,
-        100
-      ]
-    },
-    {
       "additional_text": "Choose <b>{Strength}",
       "id": "strength71",
       "level_interval": [
@@ -992,14 +999,14 @@
     {
       "id": "armour_and_evasion55",
       "level_interval": [
-        89,
+        90,
         100
       ]
     },
     {
       "id": "armour_and_evasion52",
       "level_interval": [
-        89,
+        90,
         100
       ]
     },
@@ -1007,21 +1014,7 @@
       "additional_text": "Choose <b>{Dexterity}",
       "id": "strength81",
       "level_interval": [
-        89,
-        100
-      ]
-    },
-    {
-      "id": "armour_and_evasion49_",
-      "level_interval": [
-        89,
-        100
-      ]
-    },
-    {
-      "id": "armour_and_evasion53",
-      "level_interval": [
-        89,
+        90,
         100
       ]
     },
@@ -1029,21 +1022,28 @@
       "additional_text": "Choose <b>{Strength}",
       "id": "strength78_",
       "level_interval": [
-        89,
+        90,
+        100
+      ]
+    },
+    {
+      "id": "armour_break28",
+      "level_interval": [
+        90,
         100
       ]
     },
     {
       "id": "armour_and_evasion48",
       "level_interval": [
-        89,
+        90,
         100
       ]
     },
     {
-      "id": "armour_and_evasion51",
+      "id": "armour_break29",
       "level_interval": [
-        89,
+        90,
         100
       ]
     },
@@ -1051,21 +1051,21 @@
       "additional_text": "Choose <b>{Strength}",
       "id": "attributes44",
       "level_interval": [
-        89,
+        90,
+        100
+      ]
+    },
+    {
+      "id": "armour_break37",
+      "level_interval": [
+        90,
         100
       ]
     },
     {
       "id": "armour_and_evasion46",
       "level_interval": [
-        89,
-        100
-      ]
-    },
-    {
-      "id": "armour_and_evasion50",
-      "level_interval": [
-        89,
+        90,
         100
       ]
     }
@@ -1076,24 +1076,24 @@
       "id": "Metadata/Items/Gems/SkillGemPerforate",
       "support_skills": [
         "Metadata/Items/Gems/SupportGemBrutalityTwo",
+        "Metadata/Items/Gems/SupportGemHeavySwing",
         "Metadata/Items/Gems/SupportGemConcentratedEffect",
         {
           "id": "Metadata/Items/Gems/SupportGemCloseCombat",
           "level_interval": [
             52,
-            66
+            60
           ]
         },
-        "Metadata/Items/Gems/SupportGemOpenWound",
         {
-          "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+          "id": "Metadata/Items/Gem/SupportGemHeft",
           "level_interval": [
-            67,
+            61,
             100
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemCloseCombat",
+          "id": "Metadata/Items/Gems/SupportGemCrescendoThree",
           "level_interval": [
             80,
             100
@@ -1145,9 +1145,16 @@
         "Metadata/Items/Gems/SupportGemConcentratedEffect",
         "Metadata/Items/Gems/SupportGemHeavySwing",
         {
-          "id": "Metadata/Items/Gems/SupportGemCloseCombat",
+          "id": "Metadata/Items/Gem/SupportGemHeft",
           "level_interval": [
             67,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemCloseCombat",
+          "level_interval": [
+            80,
             100
           ]
         }
@@ -1252,15 +1259,9 @@
       "support_skills": [
         "Metadata/Items/Gems/SupportGemPin",
         "Metadata/Items/Gems/SupportGemBrutalityTwo",
+        "Metadata/Items/Gems/SupportGemMagnifiedEffect",
         {
           "id": "Metadata/Items/Gems/SupportGemOverpower",
-          "level_interval": [
-            67,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
           "level_interval": [
             67,
             100

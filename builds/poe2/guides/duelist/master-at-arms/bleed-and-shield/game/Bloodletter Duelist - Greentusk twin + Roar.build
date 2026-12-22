@@ -12,7 +12,7 @@
       "inventory_id": "Weapon2",
       "level_interval": [
         52,
-        87
+        88
       ],
       "slot_x": 0
     },
@@ -20,7 +20,7 @@
       "additional_text": "<rgb(175, 96, 37)>{<b>{Greentusk\nSanctuary Sword}}\n<rgb(136, 136, 255)>{Grants Skill: Parry}\n<rgb(240, 80, 80)>{Parried Debuff lasts for an additional +1 second (Not supported in PoB yet)}\n<rgb(136, 136, 255)>{Adds 10 to 17 Physical Damage}\n<rgb(136, 136, 255)>{12% increased Attack Speed}\n<rgb(136, 136, 255)>{+15 to Dexterity}\n<rgb(240, 80, 80)>{Engage applies Parried on Hit while in Off-hand (Not supported in PoB yet)}\n<rgb(240, 80, 80)>{Hits do not remove the Parried Debuff while in your Main Hand (Not supported in PoB yet)}\n<rgb(240, 80, 80)>{All Hits count as Consuming the Parried Debuff while in your Main Hand (Not supported in PoB yet)}",
       "inventory_id": "Weapon2",
       "level_interval": [
-        88,
+        89,
         100
       ],
       "slot_x": 0
@@ -30,7 +30,7 @@
       "inventory_id": "Offhand2",
       "level_interval": [
         52,
-        87
+        88
       ],
       "slot_x": 0
     },
@@ -38,7 +38,7 @@
       "additional_text": "<rgb(175, 96, 37)>{<b>{Greentusk\nSanctuary Sword}}\n<rgb(136, 136, 255)>{Grants Skill: Parry}\n<rgb(240, 80, 80)>{Parried Debuff lasts for an additional +1 second (Not supported in PoB yet)}\n<rgb(136, 136, 255)>{Adds 10 to 17 Physical Damage}\n<rgb(136, 136, 255)>{12% increased Attack Speed}\n<rgb(136, 136, 255)>{+15 to Dexterity}\n<rgb(240, 80, 80)>{Engage applies Parried on Hit while in Off-hand (Not supported in PoB yet)}\n<rgb(240, 80, 80)>{Hits do not remove the Parried Debuff while in your Main Hand (Not supported in PoB yet)}\n<rgb(240, 80, 80)>{All Hits count as Consuming the Parried Debuff while in your Main Hand (Not supported in PoB yet)}",
       "inventory_id": "Offhand2",
       "level_interval": [
-        88,
+        89,
         100
       ],
       "slot_x": 0
@@ -48,7 +48,7 @@
       "inventory_id": "Weapon3",
       "level_interval": [
         52,
-        87
+        88
       ],
       "slot_x": 0
     },
@@ -56,7 +56,7 @@
       "additional_text": "<rgb(175, 96, 37)>{<b>{Spiteful Floret\nNettle Talisman}}\n<rgb(136, 136, 255)>{Grants Skill: Level 2 Sanguine Revelry}\n<rgb(136, 136, 255)>{75% increased Physical Damage}\n<rgb(136, 136, 255)>{8% increased Attack Speed}\n<rgb(136, 136, 255)>{+10 to Strength}\n<rgb(136, 136, 255)>{50% chance to inflict Bleeding on Hit}\n<rgb(136, 136, 255)>{Every 5 Rage also grants 5% of Damage taken Recouped as Life}",
       "inventory_id": "Weapon3",
       "level_interval": [
-        88,
+        89,
         100
       ],
       "slot_x": 0
@@ -463,7 +463,7 @@
       "id": "marks9",
       "level_interval": [
         52,
-        87
+        88
       ],
       "weapon_set": 3
     },
@@ -669,7 +669,7 @@
       "id": "banners9",
       "level_interval": [
         52,
-        87
+        88
       ],
       "weapon_set": 3
     },
@@ -705,7 +705,7 @@
       "id": "glory7",
       "level_interval": [
         61,
-        87
+        88
       ],
       "weapon_set": 3
     },
@@ -729,7 +729,7 @@
       "id": "glory5",
       "level_interval": [
         61,
-        87
+        88
       ],
       "weapon_set": 3
     },
@@ -751,7 +751,7 @@
       "id": "ailments3",
       "level_interval": [
         61,
-        87
+        88
       ],
       "weapon_set": 2
     },
@@ -759,7 +759,7 @@
       "id": "glory1",
       "level_interval": [
         61,
-        87
+        88
       ],
       "weapon_set": 3
     },
@@ -768,7 +768,7 @@
       "id": "attributes59_",
       "level_interval": [
         61,
-        87
+        88
       ],
       "weapon_set": 3
     },
@@ -776,7 +776,7 @@
       "id": "ailments20",
       "level_interval": [
         61,
-        87
+        88
       ],
       "weapon_set": 2
     },
@@ -799,7 +799,7 @@
       "id": "glory4",
       "level_interval": [
         61,
-        87
+        88
       ],
       "weapon_set": 3
     },
@@ -841,13 +841,6 @@
       "weapon_set": 1
     },
     {
-      "id": "armour_and_evasion23",
-      "level_interval": [
-        67,
-        100
-      ]
-    },
-    {
       "id": "duelist52",
       "level_interval": [
         67,
@@ -855,7 +848,7 @@
       ]
     },
     {
-      "id": "armour37",
+      "id": "rage2",
       "level_interval": [
         67,
         100
@@ -863,20 +856,6 @@
     },
     {
       "id": "melee23_",
-      "level_interval": [
-        67,
-        100
-      ]
-    },
-    {
-      "id": "armour_and_evasion21",
-      "level_interval": [
-        67,
-        100
-      ]
-    },
-    {
-      "id": "jewel_slot1995",
       "level_interval": [
         67,
         100
@@ -904,6 +883,13 @@
       ]
     },
     {
+      "id": "rage6",
+      "level_interval": [
+        67,
+        100
+      ]
+    },
+    {
       "id": "melee37_",
       "level_interval": [
         67,
@@ -924,6 +910,20 @@
         100
       ],
       "weapon_set": 1
+    },
+    {
+      "id": "rage1",
+      "level_interval": [
+        67,
+        100
+      ]
+    },
+    {
+      "id": "rage3",
+      "level_interval": [
+        67,
+        100
+      ]
     },
     {
       "id": "AscendancyDuelist1Style3Choice2Notable3",
@@ -954,6 +954,13 @@
       ]
     },
     {
+      "id": "armour_and_evasion23",
+      "level_interval": [
+        80,
+        100
+      ]
+    },
+    {
       "id": "armour47",
       "level_interval": [
         80,
@@ -968,7 +975,7 @@
       ]
     },
     {
-      "id": "armour_break28",
+      "id": "armour37",
       "level_interval": [
         80,
         100
@@ -982,7 +989,14 @@
       ]
     },
     {
-      "id": "armour_break29",
+      "id": "armour_and_evasion21",
+      "level_interval": [
+        80,
+        100
+      ]
+    },
+    {
+      "id": "jewel_slot1995",
       "level_interval": [
         80,
         100
@@ -1010,13 +1024,6 @@
       ]
     },
     {
-      "id": "armour_break37",
-      "level_interval": [
-        80,
-        100
-      ]
-    },
-    {
       "additional_text": "Choose <b>{Strength}",
       "id": "strength71",
       "level_interval": [
@@ -1035,7 +1042,7 @@
     {
       "id": "duelist71",
       "level_interval": [
-        88,
+        89,
         100
       ],
       "weapon_set": 3
@@ -1043,7 +1050,7 @@
     {
       "id": "armour_break14",
       "level_interval": [
-        88,
+        89,
         100
       ],
       "weapon_set": 3
@@ -1051,7 +1058,7 @@
     {
       "id": "duelist53",
       "level_interval": [
-        88,
+        89,
         100
       ],
       "weapon_set": 3
@@ -1059,7 +1066,7 @@
     {
       "id": "armour_break11",
       "level_interval": [
-        88,
+        89,
         100
       ],
       "weapon_set": 3
@@ -1067,7 +1074,7 @@
     {
       "id": "ailments3",
       "level_interval": [
-        88,
+        89,
         100
       ],
       "weapon_set": 3
@@ -1075,7 +1082,7 @@
     {
       "id": "ailments20",
       "level_interval": [
-        88,
+        89,
         100
       ],
       "weapon_set": 3
@@ -1083,7 +1090,7 @@
     {
       "id": "duelist70_",
       "level_interval": [
-        88,
+        89,
         100
       ],
       "weapon_set": 3
@@ -1095,24 +1102,24 @@
       "id": "Metadata/Items/Gems/SkillGemPerforate",
       "support_skills": [
         "Metadata/Items/Gems/SupportGemBrutalityTwo",
+        "Metadata/Items/Gems/SupportGemHeavySwing",
         "Metadata/Items/Gems/SupportGemConcentratedEffect",
         {
           "id": "Metadata/Items/Gems/SupportGemCloseCombat",
           "level_interval": [
             52,
-            66
+            60
           ]
         },
-        "Metadata/Items/Gems/SupportGemOpenWound",
         {
-          "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+          "id": "Metadata/Items/Gem/SupportGemHeft",
           "level_interval": [
-            67,
+            61,
             100
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemCloseCombat",
+          "id": "Metadata/Items/Gems/SupportGemCrescendoThree",
           "level_interval": [
             80,
             100
@@ -1164,9 +1171,16 @@
         "Metadata/Items/Gems/SupportGemConcentratedEffect",
         "Metadata/Items/Gems/SupportGemHeavySwing",
         {
-          "id": "Metadata/Items/Gems/SupportGemCloseCombat",
+          "id": "Metadata/Items/Gem/SupportGemHeft",
           "level_interval": [
             67,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemCloseCombat",
+          "level_interval": [
+            80,
             100
           ]
         }
@@ -1177,42 +1191,42 @@
       "id": "Metadata/Items/Gems/SkillGemRendingDash",
       "level_interval": [
         52,
-        87
+        88
       ],
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemSecondWind",
           "level_interval": [
             52,
-            87
+            88
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemIngenuity",
           "level_interval": [
             52,
-            87
+            88
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemDismember",
           "level_interval": [
             67,
-            87
+            88
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
           "level_interval": [
             67,
-            87
+            88
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemCloseCombat",
           "level_interval": [
             80,
-            87
+            88
           ]
         }
       ]
@@ -1221,28 +1235,28 @@
       "id": "Metadata/Items/Gems/SkillGemBloodRage",
       "level_interval": [
         52,
-        87
+        88
       ],
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemProfusion",
           "level_interval": [
             52,
-            87
+            88
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemSecondWind",
           "level_interval": [
             52,
-            87
+            88
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemIngenuity",
           "level_interval": [
             52,
-            87
+            88
           ]
         }
       ]
@@ -1309,15 +1323,9 @@
       "support_skills": [
         "Metadata/Items/Gems/SupportGemPin",
         "Metadata/Items/Gems/SupportGemBrutalityTwo",
+        "Metadata/Items/Gems/SupportGemMagnifiedEffect",
         {
           "id": "Metadata/Items/Gems/SupportGemOverpower",
-          "level_interval": [
-            67,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
           "level_interval": [
             67,
             100
@@ -1337,14 +1345,14 @@
       "id": "Metadata/Items/Gem/SkillGemCombatFrenzy",
       "level_interval": [
         52,
-        87
+        88
       ],
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemProfusion",
           "level_interval": [
             52,
-            87
+            88
           ]
         }
       ]
@@ -1371,7 +1379,7 @@
         {
           "id": "Metadata/Items/Gems/SupportGemCannibalismTwo",
           "level_interval": [
-            88,
+            89,
             100
           ]
         }
@@ -1382,42 +1390,42 @@
       "id": "Metadata/Items/Gem/SkillGemParry",
       "level_interval": [
         52,
-        87
+        88
       ],
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemShatteringParry",
           "level_interval": [
             52,
-            87
+            88
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemPersistence",
           "level_interval": [
             52,
-            87
+            88
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemDemolisher",
           "level_interval": [
             52,
-            87
+            88
           ]
         },
         {
           "id": "Metadata/Items/Gem/SupportGemVanguard",
           "level_interval": [
             67,
-            87
+            88
           ]
         },
         {
           "id": "Metadata/Items/Gem/SupportGemSteadfast",
           "level_interval": [
             80,
-            87
+            88
           ]
         }
       ]
@@ -1426,42 +1434,42 @@
       "additional_text": "Set 2, 2x Greentusk. Level 19",
       "id": "Metadata/Items/Gems/SkillGemEngage",
       "level_interval": [
-        88,
+        89,
         100
       ],
       "support_skills": [
         {
           "id": "Metadata/Items/Gems/SupportGemProfusion",
           "level_interval": [
-            88,
+            89,
             100
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemMartialTempo",
           "level_interval": [
-            88,
+            89,
             100
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemImpalingBlade",
           "level_interval": [
-            88,
+            89,
             100
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemOverpower",
           "level_interval": [
-            88,
+            89,
             100
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemMaim",
           "level_interval": [
-            88,
+            89,
             100
           ]
         }
@@ -1471,42 +1479,42 @@
       "additional_text": "Set 3. Level 19",
       "id": "Metadata/Items/Gems/SkillGemIntimidate",
       "level_interval": [
-        88,
+        89,
         100
       ],
       "support_skills": [
         {
           "id": "Metadata/Items/Gem/SupportGemTireless",
           "level_interval": [
-            88,
+            89,
             100
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
           "level_interval": [
-            88,
+            89,
             100
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemIngenuity",
           "level_interval": [
-            88,
+            89,
             100
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
           "level_interval": [
-            88,
+            89,
             100
           ]
         },
         {
           "id": "Metadata/Items/Gems/SupportGemInfernalEmpowerment",
           "level_interval": [
-            88,
+            89,
             100
           ]
         }

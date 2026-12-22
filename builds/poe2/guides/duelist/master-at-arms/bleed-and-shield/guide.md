@@ -3,6 +3,11 @@
 > **Update log (newest first).** This is the only change history. The public page ([site/index.html](site/index.html))
 > is a one-page sheet of the *current* plan with a single "Updated <date>" line: when the build changes, rewrite the
 > affected parts of the page (no log there) and re-embed `pob-leveling.txt`. Keep guide, page and PoB code in step.
+> - **2026-12-22 (night, your call: Battle Trance and new Perforate supports).** **Battle Trance** is the first buy after Lv 66 (4 points, Lv 70): maximum Rage 44, +11%.
+>   **Perforate** drops Open Wound and Close Combat I for **Heavy Swing and Heft**: 20.1k → 28.2k at Lv 66 `[PoB]`. Ancestral Crescendo is the fifth support. Heft was
+>   confirmed on 2026-12-14 and got lost in the bleed rework without a reason; it is also Eviscerate's fourth support now. Herald of Blood gets Magnified Area I as third.
+>   **Order after Lv 66 changed** (4 points later): Battle Trance, Heavy Weaponry, Greatsword, socket 24912, Tempered Defences, General's Bindings, Cruel Methods, Knight of Tarcus.
+>   Knights of Izaro and Chitus no longer fit by Lv 98 (EHP 12,258 → 11,526, DPS 46.9k → 58.0k). Loadout names: 04 and 06 are Lv 89, 07 and 08 are Lv 91.
 > - **2026-12-22 (night, your call: Blood Rage in, Engage out of loadouts 01-05).** Two sources of Frenzy Charges: **Combat Frenzy** fed by **Pin on Herald of
 >   Blood** (now from loadout 01), and **Blood Rage** (Charge Profusion I, Second Wind I, Cooldown Recovery I). Bloodied Blade takes Rage II in 01-02 instead of
 >   Close Combat I, to refill Rage. Set 2 is Parry only. DPS and EHP unchanged `[PoB]`. Pivots 06-08 keep Engage (the Greentusk loop) and have no free
@@ -233,7 +238,7 @@
 ## Final build (2026-12-22)
 
 This is the plan. Everything below this section is history or evidence. Numbers are `[PoB]` 0.27.0 unless labelled: standard
-boss, Rage 30, leeching, enemy bleeding, Readied, hit recently, **banner not planted**. EHP includes about 11% from the buckler's
+boss, full Rage (30, or 44 with Battle Trance), leeching, enemy bleeding, Readied, hit recently, **banner not planted**. EHP includes about 11% from the buckler's
 Enfeeble (4,604 → 4,129 without it at Lv 66). Evidence for the defence part:
 [hybrid vs armour study](research/hybrid-vs-armour-study-2026-12-22.md).
 
@@ -261,14 +266,14 @@ one shared point. PoB shows "1 too many" on a full set because it counts the fre
 ### Loadouts (`pob-leveling.txt`, planner files in `game/`)
 | Loadout | Shared | Adds | Perforate / Eviscerate | Life / EHP |
 |---|---|---|---|---|
-| **01 Acts 4-6 Lv 60** (from 52) | 54 | Armed to the Teeth, Guts and Glory, Voracious, Readied Recovery, Fortifying Blood, Goring, two jewel sockets | 19.4k / 8.1k | 1,466 / 4,132 |
-| **02 Early maps Lv 66** (from 61) | 60 | Backup Plan, Saqawal's Talon, Saqawal's Hide | 20.1k / 8.4k | 1,518 / 4,604 |
-| **03 Maps Lv 79** (from 67) | 73 | Heavy Weaponry (Lv 69), General's Bindings (72), Greatsword + socket 24912 (79) | target 34.7k / 16.5k; live gear 35.7k / 17.1k | 2,046 / 9,011; 1,708 / 4,839 |
-| **04 Maps Lv 88** (from 80) | 82 | Cruel Methods (82), Tempered Defences (88) | 44.1k / 19.1k; 45.0k / 19.5k | 2,185 / 10,080; 1,848 / 5,308 |
-| **05 Long-term Lv 98** (from 89) | 92 | Knights of Tarcus, Izaro, Chitus | 46.9k / 20.8k; 47.8k / 21.3k | 2,327 / 12,258; 2,000 / 6,522 |
-| **06 Pivot Greentusk twin Lv 88** | 82 | 2× Greentusk, talisman in Set 3 | 44.1k / 19.1k | 2,185 / 8,798 |
-| **07 Pivot Giant's Blood twin 2H Lv 90** | 84 | + Giant's Blood, two Sable Edge | 106k / 44.2k | 2,038 / 8,206 |
-| **08 Pivot Giant's Blood sword and board Lv 90** | 84 | + Sable Edge, Feathered Fortress | 106k / 44.2k | 2,066 / 11,457 |
+| **01 Acts 4-6 Lv 60** (from 52) | 54 | Armed to the Teeth, Guts and Glory, Voracious, Readied Recovery, Fortifying Blood, Goring, two jewel sockets | 24.4k / 8.1k | 1,466 / 4,132 |
+| **02 Early maps Lv 66** (from 61) | 60 | Backup Plan, Saqawal's Talon, Saqawal's Hide | 28.2k / 8.4k | 1,518 / 4,604 |
+| **03 Maps Lv 79** (from 67) | 73 | **Battle Trance** (Lv 70), Heavy Weaponry (73), Greatsword (79) | target 45.7k / 19.5k; live gear 47.0k / 20.1k | 2,046 / 8,549; 1,708 / 4,587 |
+| **04 Maps Lv 89** (from 80) | 83 | Socket 24912 (80), Tempered Defences (86), General's Bindings (89) | 51.9k / 24.8k; 52.9k / 25.4k | 2,199 / 10,145; 1,861 / 5,346 |
+| **05 Long-term Lv 98** (from 90) | 92 | Cruel Methods (92), Knight of Tarcus (98); Knight of Izaro at Lv 100 | 58.0k / 28.6k; 59.1k / 29.2k | 2,327 / 11,526; 1,989 / 6,087 |
+| **06 Pivot Greentusk twin Lv 89** | 83 | 2× Greentusk, talisman in Set 3 | 51.9k / 24.8k | 2,199 / 8,855 |
+| **07 Pivot Giant's Blood twin 2H Lv 91** | 85 | + Giant's Blood, two Sable Edge | 125k / 57.8k | 2,051 / 8,259 |
+| **08 Pivot Giant's Blood sword and board Lv 91** | 85 | + Sable Edge, Feathered Fortress | 125k / 57.8k | 2,079 / 11,529 |
 
 - 01-02 wear the live gear. 03-05 wear target gear and have a second item set "(live gear)" for the honest number. 06-08 have target gear only.
 - Eviscerate is one Strike's DPS; its Strikes per charge are not in PoB.
@@ -288,27 +293,35 @@ Combat Frenzy. Parry comes from the buckler, Blood of the Arena from the ascenda
 
 | Skill | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| Perforate | Brutality II | Concentrated Area | Heavy Swing (Close Combat I until owned) | Open Wound | Close Combat I |
+| Perforate | Brutality II | Heavy Swing | Heft (Close Combat I until owned) | Concentrated Area | Ancestral Crescendo |
 | Bloodied Blade | Open Wound | Rapid Attacks I | Close Combat I (Rage II in 01-02) | Rage III | Defensive Stance |
-| Eviscerate | Brutality II | Concentrated Area | Heavy Swing | Close Combat I | free |
+| Eviscerate | Brutality II | Concentrated Area | Heavy Swing | Heft | Close Combat I |
 | Rending Dash | Second Wind I | Cooldown Recovery I | Dismember I | Magnified Area I | Close Combat I |
 | Parry | Shattering Parry | Prolonged Duration I | Armour Demolisher I | Vanguard I | Steadfast I |
 | Blood Rage | Charge Profusion I | Second Wind I | Cooldown Recovery I | | |
 | Engage (pivots only) | Charge Profusion I | Rapid Attacks I | Impaling Blade I | Stun I | Maim |
 | Bloodhound's Mark | Eternal Mark | Compound Fracture | Mark of Siphoning II | Brutality I | |
 | War Banner | Prolonged Duration II | Glorious Carnage | Refraction II | Daresso's Passion (from 04) | |
-| Herald of Blood | Pin | Brutality II | Stun I | Magnified Area I | Maim |
+| Herald of Blood | Pin | Brutality II | Magnified Area I | Stun I | Maim |
 | Combat Frenzy | Charge Profusion I | | | | |
 | Blood of the Arena | Physical Mastery | Cannibalism II (30 Spirit) | Vitality I (20 Spirit) | | |
 
-- **Blood Rage:** spends all Rage, 5% chance of a Frenzy Charge per Rage `[poe2db]`. At 30 Rage: 1.5, times Charge Profusion I (+30%) = about 1.8
-  `[Estimate]`; at 20 Rage about 1.2. Second Wind I stores two uses but halves recovery: 8.6 s / (1.3 × 0.5) = about 13 s per use at gem 14 `[Patch-math]`. Life cost
+- **Blood Rage:** spends all Rage, 5% chance of a Frenzy Charge per Rage `[poe2db]`. At 30 Rage: 1.5, plus 0.3 from Charge Profusion I = about 1.8
+  `[Estimate]`; at 20 Rage about 1.3. Second Wind I stores two uses but halves recovery: 8.6 s / (1.3 × 0.5) = about 13 s per use at gem 14 `[Patch-math]`. Life cost
   20 × 1.5 × 1.3 × 1.2 = about 47 `[Patch-math]`. It is not pinned to a set, so it does not swap weapons. Same attributes as Engage.
-- **Rage cost:** 30 → 0 Rage is −23.5% DPS `[PoB]`. Refill: three "+1 Rage on Melee Hit" nodes, plus 5 from Rage II/III on Bloodied Blade; only one hit per 0.5 s
+- **Rage cost:** 30 → 0 Rage is −23.5% DPS `[PoB]`, 44 → 0 about −31%. Refill: three "+1 Rage on Melee Hit" nodes, plus 5 from Rage II/III on Bloodied Blade; only one hit per 0.5 s
   counts `[poe2db]`. So use it right after a big hit or when a pack dies.
 - **Combat Frenzy:** Herald of Blood only hits on kills, so with Bushwhack gone a boss without adds gives no Pins. There Blood Rage carries the charges alone.
-- **Option, not taken: Battle Trance** (52556, 16347, 52373, 37276; 4 points from loadout 02, 03 or 04): maximum Rage 30 → 44, +11.0% DPS at full Rage `[PoB]`, and Blood Rage
+- **Battle Trance** (52556, 16347, 52373, 37276; 4 points): maximum Rage 30 → 44, +11.0% DPS at full Rage `[PoB]`, and Blood Rage
   gives about 2.5 charges `[Estimate]`. Per point about the same as Greatsword.
+- **Perforate supports, measured at Lv 66** (Blood Waves, hit + bleed) `[PoB]`, each added to Brutality II + Heavy Swing (17.2k): Concentrated Area +31%, Heft +25%,
+  Close Combat II +18%, Close Combat I +12%, Rapid Attacks II +11%, Swift Affliction I +9%, Deep Cuts I −3%. Not modelled by PoB: Open Wound, Ancestral Crescendo, Execute I, Rage III.
+  - **Open Wound** stays on Bloodied Blade only: its explosion bleeds whenever it enters Blood Stance `[poe2db]`, so the 15% is already on the target.
+  - **Concentrated Area** shrinks each Blood Wave from 1.1 m to 0.7 m and the drill's reach from 5 to 3.5 `[PoB]`. It is the slot to swap when clear matters more.
+  - **Ancestral Crescendo** boosts the Final Strike: two spirits echo it, each at 50% less damage `[poe2db]`. The Blood Nova comes from the drill's *first hit on each enemy*, and an echo
+    is part of the same skill use `[poe2db]`, so on one target the spirits probably add the drill only, and new Blood Waves only on enemies you did not hit yourself `[Estimate]`.
+    One use deals about as much hit damage with the drill (5.9k) as with the waves (6.0k) `[Patch-math]`. 63% of Lv 65+ Perforate Masters at Arms used it at launch
+    ([community-1.0-launch.md](research/community-1.0-launch.md)).
 - **Dexterity:** only the Mark and Combat Frenzy are pure Dexterity gems; both stay at level 12 (82 Dex).
 - **Spirit:** live gear leaves 53 free, used by Cannibalism II and Vitality I. The target body has no Spirit, so both go in 03. When
   Spirit allows, add in this order: Cannibalism II, Vitality II, Her Declaration, Herbalism II.
@@ -345,7 +358,7 @@ ring (60 life, cold and lightning), 4. body (Golden Mail, 90 life, three resista
 
 ### Test in game
 1. Does the banner keep Set 3's aura and resistance bonuses after the swap to Set 1? 2. Does the Mark keep Marked for Sickness?
-3. Does Parried keep Set 2's magnitude? 4. Is Blood Rage enough on a boss alone? If not, Engage back in place of Combat Frenzy. 5. Pin on Herald of Blood feeding Combat Frenzy without Bushwhack.
+3. Does Parried keep Set 2's magnitude? 4. Is Blood Rage enough on a boss alone? If not, Engage back in place of Combat Frenzy. 5. Perforate: Ancestral Crescendo against Concentrated Area in the fourth slot. Pin on Herald of Blood feeding Combat Frenzy without Bushwhack.
 6. If stuns still kill with the Stone Charm: Unwavering Stance (4 points: 27439, 22975, 16845, 14540). 7. Does Second Wind store two
 Blood Rage uses? 8. Pivots: two Greentusks at once; Sable Edge tooltip shows 126 / 88 with Vaal. 9. Abundance: life above maximum, and leech
 buffs still on at full life.
