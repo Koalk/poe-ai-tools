@@ -1,4 +1,4 @@
-# poe-filter-overlay
+# poe-ai-tools
 
 Tooling and data for Path of Exile 1 and 2. The filter-overlay tool works for both games
 (`--game poe1|poe2`).
@@ -122,3 +122,11 @@ uv run pytest
 ```
 
 Python >= 3.11.
+
+## License
+
+[MIT](LICENSE) for this repo's own code and writing. It does not cover third-party material: the NeverSink
+filters in `vendor/` (their own licenses), or Path of Exile text, images and data (including
+`builds/poe2/patch-notes/`), which belong to Grinding Gear Games.
+
+This is a fan project, not affiliated with or endorsed by Grinding Gear Games.
