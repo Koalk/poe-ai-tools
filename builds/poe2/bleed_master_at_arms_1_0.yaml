@@ -1,65 +1,25 @@
-# Bleed Duelist (Master at Arms): Charged Slash campaign -> bleed sword-and-board endgame
-# PoE2 1.0.0 "Conquerors of Wraeclast" league starter
+# Bloodletter Duelist (Master at Arms): bleed Perforate + Eviscerate, PoE2 1.0
+# Guide: builds/poe2/guides/duelist/master-at-arms/bleed-and-shield/guide.md (final plan, 2026-12-22)
+# NeverSink base: 1.0.1a. Checked against GGG's "Full Release Item Filter Information"
+# (builds/poe2/patch-notes/1.0.0/item-filter-information.md). Generate Regular, Semi-Strict and Strict only.
 #
-# Guide:   builds/poe2/guides/duelist/master-at-arms/bleed-and-shield/guide.md
-# Filter info used: GGG "Full Release Item Filter Information" (pathofexile2.com/news/1420, 2026-12-11),
-#          summarised in builds/poe2/patch-notes/1.0.0/item-filter-information.md
-# NeverSink base: 1.0.0 (2026-12-11). Checked against GGG's 1.0 lists: no removed/renamed bases, no old
-#          "Shields" class, all new classes (swords, Targes, Daggers, Traps) and league currency covered.
-#
-# STAGES (guide as of 2026-12-12 late, after the PoB re-run):
-#   1. Campaign (Acts 1-6, single weapon set): a big 2H sword for Charged Slash. Swap at ~20% higher pDPS.
-#      Bloodied Blade (hold) is the Ready Stance button. Charged Slash supports: Lightning Attunement + Innervate,
-#      then Elemental Armament II from the first level-2 uncut support, Rapid Attacks I (Lesser Jeweller's, Act 3),
-#      Rapid Attacks II + Close Combat I (Greater, Act 4+). Intimidate + Tireless for bosses. Spirit: Herald of Ash
-#      (Act 1), War Banner (Act 2), Herald of Blood (Act 5+, from Lv 64). No mana support.
-#   2. Early maps (Lv 65-72): Close Combat II, Elemental Penetration (Perfect Jeweller's), Rage III on Bloodied
-#      Blade. Phase 1 is 30.8k tap DPS / 27.9k EHP at Lv 85 [PoB-dev]. The bleed pivot (Phase 2, sword and board:
-#      1H sword + Targe, Perforate) is optional: 20.3k DPS with 60.3k EHP, i.e. safety, not damage.
-#   3. Endgame: the Charged Slash route stays on a 2H sword, the bleed route on 1H + Targe, so all three weapon
-#      classes keep their rules. Late bleed option: Giant's Blood with a 2H sword + Targe; the guide's cheap base for
-#      it is a Regalia Longsword (low attribute requirements). Chasing high-tier rares and ilvl 81+ crafting bases.
-#
-# Checked against the guide on 2026-12-12 (late, after the PoB re-run). What the guide asks of a filter:
-#   - Chieftain Sword (2H, Lv 47+, "Buried Blades are Ancestrally Boosted"): NOT in NeverSink 1.0 (renamed from
-#     Ancient Greatblade), so eg_chieftain_sword_bases adds it. Ancestral Sword, Balanced Longsword, Machete and
-#     Soaring Targe are already in NeverSink's exotic/crafting base lists at Regular, Semi-Strict and Strict.
-#   - Regalia Longsword (2H, the Giant's Blood base): NOT named in NeverSink 1.0 either; eg_regalia_longsword_bases
-#     adds white/magic ones in maps. Tower Shields are not added: the guide's Giant's Blood plan uses a Targe
-#     (a Tower Shield + Parry is an open question in the guide).
-#   - Uncut gems and Jeweller's Orbs the plan depends on: NeverSink 1.0 shows every Uncut Support Gem (campaign and
-#     up to AreaLevel 78, then a lower tier in maps), every Uncut Spirit Gem in the campaign, and Lesser / Greater /
-#     Perfect Jeweller's Orbs, at Regular, Semi-Strict and Strict. The plan's level-2 (Elemental Armament II),
-#     level-3 (Close Combat I), level-4 (Rapid Attacks II, Herald of Ash, War Banner) and level-5 (Close Combat II,
-#     Rage III) supports and Spirit gems are therefore covered. Nothing to add.
-#   - Mana: the player reports mana is fine with a flask charge or two, so a mana flask is the whole answer (PoB:
-#     175 mana/s at Lv 85 vs 17.6/s regen). eg_mana_flask_ultimate stays, quiet (no sound): it keeps Ultimate Mana
-#     Flasks on screen in maps, which NeverSink only shows from ilvl 83 (or at area levels 65-67 in Regular).
-# Generated for Regular, Semi-Strict and Strict only; the other four NeverSink variants are not used.
+# What the plan wears, so what this overlay lifts:
+# - Set 1 and Set 3: the same two-hand sword. Set 2: one-hand sword + buckler (Rondel de Ezo; no buckler rule needed).
+# - Armour + evasion (Str/Dex) armour with life and cold/lightning resistance; body and boots first.
+# - Life/resistance ring and belt; Stone and Thawing Charm.
+# - Optional pivots: Greentusk, Sable Edge, Spiteful Floret, Feathered Fortress (unique bases).
+# Uncut gems and Jeweller's Orbs are already shown by NeverSink at these strictness levels.
 #
 # Design notes:
-# - Class names "One Hand Swords", "Two Hand Swords" and "Targes" are from GGG's 1.0 filter post. Targes do NOT
-#   match the old "Shields" class, and "Targes" isn't a substring of it, so any old rule silently misses them.
-# - Only one HasExplicitMod rule, using an affix name NeverSink 1.0 itself filters on ("Merciless", in its 1H
-#   Spears and 2H lists). Other affix names (flat phys/lightning, movement speed) are unverified for 1.0.
-#   Every other rule uses BaseType-free class/rarity/tier/ilvl conditions, so it keeps working as bases change.
-# - Leveling rules sit in NeverSink's own leveling sections and expire at AreaLevel 64, NeverSink 1.0's campaign
-#   cut-off (64 rules use AreaLevel <= 64; its endgame starts at >= 65).
-# - What NeverSink 1.0 already does (so these rules add style + strictness-proofing, not raw visibility):
-#   campaign rare 1H/2H swords and Targes are shown through Very Strict, normal/magic through Strict. In maps,
-#   rare swords/Targes are hidden from Semi-Strict up (ilvl 75+, unless tier >= 4) and mostly hidden from
-#   Strict up. The endgame rules below are what keep them on screen.
-# - Endgame rules are anchored at [[0600]] (the first hiding section) so Strict+ variants can't hide the build's
-#   gear before these rules see it. They are split by UnidentifiedItemTier so NeverSink's "this rare rolled high"
-#   signal (tier >= 4) still gets a sound; low-tier rares get only a quiet crimson border.
-# - Build colour: crimson (bleed) border, background and minimap icon. Text colour is never set, so the item
-#   name keeps its rarity colour (white normal, blue magic, yellow rare, or NeverSink's orange ilvl 82+ rare marker).
-
-name: "Bleed Duelist 1.0"
+# - Leveling rules sit in NeverSink's leveling sections and expire at AreaLevel 64 (maps start at 65).
+# - Endgame rules are anchored at [[0600]], the first hiding section, so stricter variants cannot hide them first.
+#   High unidentified tier (>= 4) gets a sound; the rest only a quiet crimson border.
+# - Crimson is the build colour. Text colour is not set, so rarity colours stay.
+name: "Bloodletter Duelist 1.0"
 league: "Conquerors of Wraeclast"
 game_type: "Path of Exile 2"
 source_build_guide: "builds/poe2/guides/duelist/master-at-arms/bleed-and-shield/guide.md"
-description: "Bleed Duelist (Master at Arms) overlay on NeverSink: 2H swords in the campaign, 1H sword + Targe and big 2H swords for the bleed endgame."
+description: "Bloodletter Duelist (Master at Arms) overlay on NeverSink: two-hand and one-hand swords, armour + evasion gear, charms and pivot uniques."
 
 layers:
   leveling:
@@ -77,9 +37,8 @@ layers:
             PlayEffect Red
             MinimapIcon 1 Red Diamond
       notes: >
-        Campaign weapon: every rare 2H sword is a potential Charged Slash upgrade (guide rule: swap at ~20%
-        higher pDPS, or flat lightning at similar pDPS). Placed ahead of NeverSink's universal leveling rares so
-        swords stand out from other rare gear.
+        Main weapon (Set 1). Swap at ~20% higher physical DPS. Placed ahead of NeverSink's universal leveling
+        rares so swords stand out.
 
     - id: lv_normal_magic_2h_sword
       anchor_section: "3702"
@@ -93,9 +52,7 @@ layers:
             SetBackgroundColor 40 0 5 220
             MinimapIcon 2 Red Diamond
       notes: >
-        Normal/magic 2H swords during the campaign: a fresh higher-tier base often beats an older rare on pDPS,
-        and magic ones can carry flat phys/lightning. No sound, to keep it quiet. If it gets too noisy in Acts
-        1-2, lower area_level_max or drop Normal.
+        A fresh higher-tier base often beats an older rare on physical DPS. No sound. If it gets noisy, drop Normal.
 
     - id: lv_magic_boots_until_maps
       anchor_section: "3702"
@@ -113,12 +70,28 @@ layers:
         movement-speed mod (affix name unverified), so this shows every magic boot; check them by hand.
 
   endgame:
-    - id: eg_rare_weapon_set_gear_high_tier
+    - id: eg_pivot_unique_bases
+      anchor_section: "0400"
+      block_text: |
+        Show
+            Rarity Unique
+            BaseType == "Sanctuary Sword" "Covetous Blade" "Nettle Talisman" "Crescent Targe"
+            SetFontSize 45
+            SetBorderColor 220 0 40 255
+            SetBackgroundColor 90 0 15 255
+            PlayAlertSound 3 300
+            PlayEffect Red
+            MinimapIcon 0 Red Star
+      notes: >
+        Bases of the pivot uniques: Greentusk (Sanctuary Sword), Sable Edge (Covetous Blade), Spiteful Floret
+        (Nettle Talisman), Feathered Fortress (Crescent Targe). Another unique can share a base: check it.
+
+    - id: eg_rare_weapon_high_tier
       anchor_section: "0600"
       block_text: |
         Show
             Rarity Rare
-            Class == "One Hand Swords" "Two Hand Swords" "Targes"
+            Class == "One Hand Swords" "Two Hand Swords"
             UnidentifiedItemTier >= 4
             AreaLevel >= 65
             SetFontSize 45
@@ -128,24 +101,92 @@ layers:
             PlayEffect Red
             MinimapIcon 0 Red Diamond
       notes: >
-        Bleed pivot gear (both weapon sets): Set 1 = 1H sword + Targe, Set 2 = big 2H sword. A high
-        unidentified tier means the rare rolled good mods: always worth identifying.
+        Set 1 (and Set 3) two-hand sword, Set 2 one-hand sword. A high unidentified tier means it rolled good mods.
 
-    - id: eg_rare_weapon_set_gear
+    - id: eg_rare_weapon
       anchor_section: "0600"
       block_text: |
         Show
             Rarity Rare
-            Class == "One Hand Swords" "Two Hand Swords" "Targes"
+            Class == "One Hand Swords" "Two Hand Swords"
             AreaLevel >= 65
             SetFontSize 40
             SetBorderColor 200 0 30 230
             SetBackgroundColor 50 0 10 230
             MinimapIcon 2 Red Diamond
       notes: >
-        All other rares of the three classes stay visible in every strictness, with a quiet crimson border, no
-        sound. They're cheap upgrade checks in early maps, when the Set 1 / Set 2 pieces are bought or found.
-        If this gets noisy once geared, delete this rule and keep only the high-tier one.
+        All other rare swords, no sound. Delete once geared.
+
+    - id: eg_rare_hybrid_armour_high_tier
+      anchor_section: "0600"
+      block_text: |
+        Show
+            Rarity Rare
+            Class == "Body Armours" "Boots" "Gloves" "Helmets"
+            BaseArmour > 0
+            BaseEvasion > 0
+            BaseEnergyShield 0
+            UnidentifiedItemTier >= 4
+            AreaLevel >= 65
+            SetFontSize 45
+            SetBorderColor 220 0 40 255
+            SetBackgroundColor 90 0 15 255
+            PlayAlertSound 3 300
+            PlayEffect Red
+            MinimapIcon 0 Red Diamond
+      notes: >
+        Armour + evasion bases, which the tree scales. Look for life plus cold and lightning resistance.
+        Body and boots matter most, for example Golden Mail and Bold Sabatons.
+
+    - id: eg_rare_hybrid_armour
+      anchor_section: "0600"
+      block_text: |
+        Show
+            Rarity Rare
+            Class == "Body Armours" "Boots"
+            BaseArmour > 0
+            BaseEvasion > 0
+            BaseEnergyShield 0
+            AreaLevel >= 65
+            SetFontSize 40
+            SetBorderColor 200 0 30 230
+            SetBackgroundColor 50 0 10 230
+            MinimapIcon 2 Red Diamond
+      notes: >
+        Body armours and boots are the two biggest survivability upgrades, so every rare hybrid one stays visible.
+        No sound. Delete once both slots are done.
+
+    - id: eg_rare_jewellery_high_tier
+      anchor_section: "0600"
+      block_text: |
+        Show
+            Rarity Rare
+            Class == "Amulets" "Belts" "Rings"
+            UnidentifiedItemTier >= 4
+            AreaLevel >= 65
+            SetFontSize 45
+            SetBorderColor 220 0 40 255
+            SetBackgroundColor 90 0 15 255
+            PlayAlertSound 3 300
+            PlayEffect Red
+            MinimapIcon 0 Red Diamond
+      notes: >
+        Second ring and belt: life, cold and lightning resistance; Dexterity helps Bloodhound's Mark and Combat Frenzy.
+
+    - id: eg_defence_charms
+      anchor_section: "0600"
+      block_text: |
+        Show
+            Rarity Normal Magic
+            Class == "Charms"
+            BaseType == "Stone Charm" "Thawing Charm"
+            AreaLevel >= 65
+            SetFontSize 40
+            SetBorderColor 90 220 255 255
+            SetBackgroundColor 0 40 60 230
+            MinimapIcon 2 Cyan Triangle
+      notes: >
+        Stone Charm (stun) and Thawing Charm (freeze) are the two charms the plan wears.
 
     - id: eg_identified_merciless_1h_sword
       anchor_section: "0400"
@@ -164,28 +205,8 @@ layers:
             PlayEffect Red
             MinimapIcon 0 Red Star
       notes: >
-        Identified Set 1 swords with "Merciless", the affix NeverSink 1.0 treats as top-tier on martial weapons
-        (its [[0400]] rule for Spears and 2H swords). NeverSink has no 1H sword version of that rule, so this
-        adds one. It fires on vendor items and anything identified, any area level.
-
-    - id: eg_chieftain_sword_bases
-      anchor_section: "0600"
-      block_text: |
-        Show
-            Rarity Normal Magic
-            Class == "Two Hand Swords"
-            BaseType == "Chieftain Sword"
-            AreaLevel >= 65
-            SetFontSize 42
-            SetBorderColor 220 0 40 255
-            SetBackgroundColor 60 0 12 235
-            MinimapIcon 1 Red Diamond
-      notes: >
-        Chieftain Sword is the guide's mid-game 2H pick (req. Lv 47, 39-72 phys) because it makes Buried Blades
-        Ancestrally Boosted for Earthrend. It was renamed from "Ancient Greatblade" in 1.0 and NeverSink's 1.0
-        lists don't name it, so white and magic ones in maps would be hidden below ilvl 81 on Strict. Rares are
-        already covered by the class rules above. No sound: it is a crafting base, not a find. Drop it once you
-        wear an Ancestral Sword (req. Lv 76), which NeverSink already highlights.
+        Identified Set 2 swords with "Merciless", which NeverSink treats as top-tier on martial weapons but has no
+        one-hand sword rule for. Fires on vendor items too.
 
     - id: eg_regalia_longsword_bases
       anchor_section: "0600"
@@ -200,11 +221,8 @@ layers:
             SetBackgroundColor 60 0 12 235
             MinimapIcon 1 Red Diamond
       notes: >
-        Regalia Longsword is the guide's base for the late Giant's Blood option (2H sword + Targe on the bleed
-        route): its low attribute requirements let Giant's Blood work with Manifold Master alone (ladder example
-        shows 68 Str / 48 Dex). NeverSink 1.0 doesn't name the base, so white and magic ones in maps would be
-        hidden below ilvl 81 on Strict. Rares are already covered by the class rules above. No sound: it is a
-        crafting base, not a find. Delete it if you stay on the Charged Slash route.
+        Low attribute requirements, so it is the cheap base for the Giant's Blood pivots. NeverSink does not name it
+        for white and magic drops in maps. Delete the rule if you skip those pivots.
 
     - id: eg_mana_flask_ultimate
       anchor_section: "0900"
@@ -218,18 +236,15 @@ layers:
             SetBackgroundColor 0 0 45 230
             MinimapIcon 2 Blue Square
       notes: >
-        On paper mana doesn't sustain (guide "Mana" section: the Charged Slash tap spends 175 mana/s at Lv 85
-        against 17.6/s regen). In play the player reports a flask charge or two is enough, so the plan carries no
-        mana support and the mana flask is the whole answer. NeverSink shows Ultimate Mana Flasks in maps only
-        from ilvl 83, or at area levels 65-67 in Regular. This keeps every one visible so you can pick a better
-        roll. A filter can't read the flask's mods, so check them by hand.
+        Mana costs grow with gem level (Perforate 31 per use at level 14, 50 at level 20 [PoB]) and the mana flask is
+        the answer. NeverSink shows them in maps only from ilvl 83. The filter cannot read flask mods.
 
     - id: eg_crafting_bases_ilvl81
       anchor_section: "0600"
       block_text: |
         Show
             Rarity Normal
-            Class == "One Hand Swords" "Two Hand Swords" "Targes"
+            Class == "One Hand Swords" "Two Hand Swords"
             ItemLevel >= 81
             AreaLevel >= 65
             SetFontSize 40
@@ -237,10 +252,7 @@ layers:
             SetBackgroundColor 30 30 30 230
             MinimapIcon 2 White Diamond
       notes: >
-        White crafting bases for the build's weapon slots. NeverSink 1.0's economy crafting tiers ([[0700]])
-        use ilvl 82 / 81 / 79 thresholds but list no sword or Targe bases yet (no 1.0 prices), so this covers
-        that gap at its second threshold, 81. Exceptional bases (quality or sockets) are still caught earlier
-        by NeverSink's [[0300]].
+        White crafting bases for the weapon slots. Exceptional bases are still caught earlier by NeverSink.
 
     - id: eg_common_runes_visible
       anchor_section: "1900"
@@ -278,5 +290,5 @@ layers:
         (red-orange box, yellow beam). Perfect Exalted Orb is already S tier in NeverSink, so it is left out.
 
 vendor_tips:
-  - "Campaign: check every vendor in every town for a 2H sword with ~20% higher pDPS than yours, or flat lightning at similar pDPS (guide weapon rule)."
-  - "Early maps: buy a 1H sword with flat physical damage and a Targe with life + resistances before switching to bleed; keep 75% resistances."
+  - "Two-hand sword: buy at ~20% higher physical DPS than yours."
+  - "Body and boots: armour + evasion base, life, cold and lightning resistance. Keep 75% resistances before damage."

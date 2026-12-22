@@ -142,4 +142,4 @@ def test_poe2_game_uses_poe2_filenames_and_build_folder(tmp_path):
     assert exit_code == 0
     content = output_path.read_text(encoding="utf-8")
     assert "# Game Type: Path of Exile 2" in content
-    assert 'Class == "One Hand Swords" "Two Hand Swords" "Targes"' in content
+    assert 'Class == "One Hand Swords" "Two Hand Swords"' in content

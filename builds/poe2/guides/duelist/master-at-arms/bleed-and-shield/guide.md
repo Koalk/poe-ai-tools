@@ -1,12 +1,24 @@
-# Bloodletter Duelist (formerly Storm Blade): Perforate bleed + Eviscerate burst, Act 4 → early maps, PoE2 1.0.0
+# Bloodletter Duelist (formerly Storm Blade): Perforate bleed + Eviscerate burst, Act 4 → endgame maps, PoE2 1.0
 
 > **Update log (newest first).** This is the only change history. The public page ([site/index.html](site/index.html))
 > is a one-page sheet of the *current* plan with a single "Updated <date>" line: when the build changes, rewrite the
 > affected parts of the page (no log there) and re-embed `pob-leveling.txt`. Keep guide, page and PoB code in step.
+> - **2026-12-22 (FINAL version: study merged with the damage changes; tree, sets, loadouts, supports, PoB code, planner files,
+>   page and filter all rebuilt).** Section [Final build](#final-build-2026-12-22) replaces everything below it as the plan.
+>   PoB build `Bloodletter Duelist 2026-12-22 final` (8 loadouts), built from the live Lv 66 character on PoB 0.27.0.
+>   **New:** hybrid armour/evasion with Deflection; damage-only nodes moved from the shared tree to Set 1 (frees 16 shared points
+>   at no DPS cost); **Set 3 gets a job: Mark and Banner**; three Knights as the long-term defence.
+>   **Reversed on purpose:** (1) ascendancy points 5-6 are now **Bait and Switch**, Vaal Artefacts moves to 7-8 (survival is the
+>   problem now, and it feeds Frenzy Charges); (2) PoB Spirit is legal again, so the best-in-slot Blood of the Arena list waits for
+>   Spirit; (3) **Pure Brutality is out**: PoB applies it instead of Brutality II, −24%; (4) Intimidate leaves the main loadouts
+>   (9 skill gems is the cap, the old loadouts had 10) and stays in the pivots.
+>   **Dropped by your call:** the whole Mass Hysteria cluster (half of it needs allies).
+>   **Fixed:** Greatsword costs 6 points from attribute node 37258 (the 58815-37084 link never existed); node 11037 is **Combatant** for a Duelist, older
+>   text calls it Volatile Catalyst; War Banner must not be pinned to one set, because a reserved skill turns off when you leave it.
 > - **2026-12-22 (survivability in tier 1 maps, decisions for the live character; loadouts, PoB code, planner files and page NOT
 >   changed yet):** direction is hybrid armour/evasion with Deflection, provisional until the
 >   [hybrid vs armour study](research/hybrid-vs-armour-brief-2026-12-22.md) is done. Section "Survivability in early maps (2026-12-22)".
->   Still open from PoB 0.27.0: the tree link 58815-37084 (to Greatsword) never existed, so routes in 01-06 that use it need a fix.
+>   (Superseded the same day by the entry above.) Still open from PoB 0.27.0: the tree link 58815-37084 (to Greatsword) never existed, so routes in 01-06 that use it need a fix.
 > - **2026-12-20 (pivots rebased on the trunk, you asked for the nodes in every version):** pivots 03-05 now sit on 06's tree
 >   (Bleeding Out, Slicing Stance, Staggering Wounds, Non Lethal, socket 24912 all in) plus **10 extra regular points** of their
 >   own nodes (03: Cruel Methods, Spirit of Daresso, Readied Stance Damage, Armour Break and Physical Damage, Bleeding Damage and
@@ -192,11 +204,9 @@
 > ~200 skills (all sword skills included) with empty `baseFlags`, so they ignore the weapon. The numbers here use a local
 > fix that marks them as melee attacks (projectile/area where the skill says so). Re-check every `[PoB-dev]` number
 > once upstream fixes this or PoB-PoE2 makes a 1.0 release.
-> **PoB code:** [pob-leveling.txt](pob-leveling.txt): one build, **11 loadouts** from Lv 12 to Lv 85, the bleed pivot
-> included (see [PoB loadouts](#pob-loadouts-one-per-milestone-2026-12-12-pob-dev)). Paste into PoB-PoE2 (Import/Export
-> → Import from code) or Solved Exile (app.solvedexile.com/poe2).
-> **In-game planner:** [game/](game/) has two Build Planner files: the bleed route and the Charged Slash route (see
-> [In-game Build Planner](#in-game-build-planner)).
+> **PoB code:** [pob-leveling.txt](pob-leveling.txt): one build, **8 loadouts** from Lv 52 (see [Final build](#final-build-2026-12-22)). Paste into
+> PoB-PoE2 (Import/Export → Import from code) or Solved Exile (app.solvedexile.com/poe2).
+> **In-game planner:** [game/](game/) has four Build Planner files: the main route and one per pivot.
 > **Patch theorycraft:** [theorycraft.md](theorycraft.md) (shortlist, verdicts, calculator output).
 > **Community research (2026-12-08/10):** [research/](research/): [knight](research/knight.md),
 > [master-at-arms](research/master-at-arms.md) (superseded by the official tree), [sword-gems](research/sword-gems.md),
@@ -210,34 +220,106 @@
 > **Launch review 2026-12-12 (player feedback at Lv 12):** see [What changed on 2026-12-12](#what-changed-on-2026-12-12)
 > and [research/community-1.0-launch.md](research/community-1.0-launch.md) (poe.ninja + creator guides, with trust tags).
 
-## Survivability in early maps (2026-12-22)
+## Final build (2026-12-22)
 
-Decisions for Koalkado (Lv 66, tier 1 maps). Provisional: the [hybrid vs armour study](research/hybrid-vs-armour-brief-2026-12-22.md)
-has the numbers and can still change the tree part. The PoB loadouts below don't include any of this yet.
+This is the plan. Everything below this section is history or evidence. Numbers are `[PoB]` 0.27.0 unless labelled: standard
+boss, Rage 30, leeching, enemy bleeding, Readied, hit recently, **banner not planted**. EHP includes about 11% from the buckler's
+Enfeeble (4,604 → 4,129 without it at Lv 66). Evidence for the defence part:
+[hybrid vs armour study](research/hybrid-vs-armour-study-2026-12-22.md).
 
-**Tree** `[PoB 0.27]` (EHP 3,655 now; no DPS lost)
+### Weapon sets
+| Set | Weapon | Pinned skills | Nodes | Mastery |
+|---|---|---|---|---|
+| 1: damage | 2H sword | Perforate, Bloodied Blade, Eviscerate, Rending Dash | 30: Overwhelm, Colossal Weapon, Singular Purpose, Bleeding Out, Slicing Stance, Bloodletting, Heavy Blade, Ripping Blade, Spirit of Daresso | Conviction |
+| 2: Parry debuff | 1H sword + buckler | Parry, Engage | 29: Full Counter, Combatant, Reverberating Parry, Reprisal, Exposed Wounds. Parried magnitude +117%, duration +73% | Determination |
+| 3: Mark and Banner | the same 2H sword | Bloodhound's Mark | 30: Inspiring Leader, Reinforced Rallying, Symbol of Defiance, Bannerman, Everlasting Glory, Marked for Sickness, Marked for Death | Ruin |
 
-| Step | Net points | EHP |
-|---|---|---|
-| 1. Refund the Tempered Defences branch (6), take Saqawal's Talon, Saqawal's Hide and Backup Plan (7) | 1 | 4,330 |
-| 2. Knight of Chitus and Knight of Izaro (24% Deflect chance) | +8 | 5,236 |
+- **Set 2** is worth about +28% damage against a Parried enemy over the live Set 2 (magnitude 25% → 117% on a base of 50% more
+  damage taken) `[Estimate]`, if the debuff keeps its magnitude after the swap `[Unknown]`.
+- **Set 3, how it works:** cast the Mark (pinned, so it swaps you to Set 3), then place War Banner while you are still there, then attack
+  (swaps back to Set 1). War Banner stays on **all sets**: bound to Set 3 only, its reservation and Glory gain would stop whenever you
+  leave the set `[mechanics.md §3]`.
+- **What Set 3 gives:** the banner itself is +44% DPS while planted (19.7k → 28.3k). Reinforced Rallying adds +3.4% on top. Not in PoB:
+  Marked for Sickness (10% more damage taken, 10% less accuracy), Inspiring Leader (+25% to all elemental resistances), 8% life on placing.
+  Whether these survive the swap back is `[Unknown]`. It costs no shared points, so nothing is lost if the answer is no.
+- Eviscerate stays in Set 1: moved to Set 3 it would need that set's points for damage.
 
-- Don't take Iron Reflexes for now (better against one big physical hit, worse in EHP) or Glancing Blows (EHP drops).
-- Keep the 13-point bleed branch (Coagulation, Slicing Stance, Bleeding Out): 21.7% of DPS `[PoB]`.
-- Defiance only as filler. Hard to Kill rejected.
-- Loadout 06 cuts Backup Plan as well as Tempered Defences: revisit Backup Plan after the study.
+### Point budget
+Shared points = level − 6; each set can hold 30 more (24 quest + 6 Manifold Master). From Lv 66 all sets are full, so each level is
+one shared point. PoB shows "1 too many" on a full set because it counts the free mastery.
 
-**Gear**
-- Order: boots, belt, second ring, then body. Life plus cold and lightning resistance first; Deflection suffixes once those are near the cap.
+### Loadouts (`pob-leveling.txt`, planner files in `game/`)
+| Loadout | Shared | Adds | Perforate / Eviscerate | Life / EHP |
+|---|---|---|---|---|
+| **01 Acts 4-6 Lv 60** (from 52) | 54 | Armed to the Teeth, Guts and Glory, Voracious, Readied Recovery, Fortifying Blood, Goring, two jewel sockets | 19.4k / 8.1k | 1,466 / 4,132 |
+| **02 Early maps Lv 66** (from 61) | 60 | Backup Plan, Saqawal's Talon, Saqawal's Hide | 20.1k / 8.4k | 1,518 / 4,604 |
+| **03 Maps Lv 79** (from 67) | 73 | Heavy Weaponry (Lv 69), General's Bindings (72), Greatsword + socket 24912 (79) | target 34.7k / 16.5k; live gear 35.7k / 17.1k | 2,046 / 9,011; 1,708 / 4,839 |
+| **04 Maps Lv 88** (from 80) | 82 | Cruel Methods (82), Tempered Defences (88) | 44.1k / 19.1k; 45.0k / 19.5k | 2,185 / 10,080; 1,848 / 5,308 |
+| **05 Long-term Lv 98** (from 89) | 92 | Knights of Tarcus, Izaro, Chitus | 46.9k / 20.8k; 47.8k / 21.3k | 2,327 / 12,258; 2,000 / 6,522 |
+| **06 Pivot Greentusk twin Lv 88** | 82 | 2× Greentusk, talisman in Set 3 | 44.1k / 19.1k | 2,185 / 8,798 |
+| **07 Pivot Giant's Blood twin 2H Lv 90** | 84 | + Giant's Blood, two Sable Edge | 106k / 44.2k | 2,044 / 8,231 |
+| **08 Pivot Giant's Blood sword and board Lv 90** | 84 | + Sable Edge, Feathered Fortress | 106k / 44.2k | 2,071 / 11,485 |
+
+- 01-02 wear the live gear. 03-05 wear target gear and have a second item set "(live gear)" for the honest number. 06-08 have target gear only.
+- Eviscerate is one Strike's DPS; its Strikes per charge are not in PoB.
+- 07 and 08: if PoB empties the off-hand slot, load the other Giant's Blood loadout once and set the slot again.
+
+**Respec from the live Lv 66 tree (net 0 points):** refund Tempered Defences (6), take Backup Plan, Saqawal's Talon and Saqawal's Hide
+(6), and re-buy 16 damage-only shared nodes (Bleeding Out, Slicing Stance, Bloodletting, sword cluster and their paths) with Set 1
+points. Same DPS, EHP 3,655 → 4,487 (4,604 with the lightning resistance quest reward).
+
+**Value per step** (live gear / target gear): Heavy Weaponry +2.9% DPS and +2.1% EHP for 1 point; General's Bindings +4.7% / +4.1% EHP for 3;
+Greatsword +15.9% DPS for 6; Cruel Methods +6.4% DPS for 3; Tempered Defences +7.1% / +15.6% EHP for 6; three Knights +20.5% / +27.2% EHP
+for 10. Tested and not taken: Afterimage, Escape Strategy, Smash, Champion of Theopolis, Unyielding, Giantslayer (6 points for +14.8%, rares and uniques only).
+
+### Skills and supports
+Nine skill gems (the cap): Perforate, Bloodied Blade, Eviscerate, Rending Dash, Engage, Bloodhound's Mark, War Banner, Herald of Blood,
+Combat Frenzy. Parry comes from the buckler, Blood of the Arena from the ascendancy. Fill supports from the left.
+
+| Skill | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Perforate | Brutality II | Concentrated Area | Heavy Swing (Close Combat I until owned) | Open Wound | Close Combat I |
+| Bloodied Blade | Open Wound | Rapid Attacks I | Close Combat I | Rage III | Defensive Stance |
+| Eviscerate | Brutality II | Concentrated Area | Heavy Swing | Close Combat I | free |
+| Rending Dash | Second Wind I | Cooldown Recovery I | Dismember I | Magnified Area I | Close Combat I |
+| Parry | Shattering Parry | Prolonged Duration I | Armour Demolisher I | Vanguard I | Steadfast I |
+| Engage | Charge Profusion I | Rapid Attacks I | Impaling Blade I | Stun I | Maim |
+| Bloodhound's Mark | Eternal Mark | Compound Fracture | Mark of Siphoning II | Brutality I | |
+| War Banner | Prolonged Duration II | Glorious Carnage | Refraction II | Daresso's Passion (from 04) | |
+| Herald of Blood | Magnified Area I | Pin (from 03, when Bushwhack goes) | Brutality II | Maim | Stun I |
+| Combat Frenzy | Charge Profusion I | | | | |
+| Blood of the Arena | Physical Mastery | Cannibalism II (30 Spirit) | Vitality I (20 Spirit) | | |
+
+- **Engage to level 16 at character level 66:** 3 Frenzy Charges per Parry instead of 2. It is half Strength, half Dexterity, so it fits.
+- **Dexterity:** only the Mark and Combat Frenzy are pure Dexterity gems; both stay at level 12 (82 Dex).
+- **Spirit:** live gear leaves 53 free, used by Cannibalism II and Vitality I. The target body has no Spirit, so both go in 03. When
+  Spirit allows, add in this order: Cannibalism II, Vitality II, Her Declaration, Herbalism II.
+- Pivots drop Combat Frenzy and Rending Dash for Intimidate and Ferocious Roar (level 10: 43 Int).
+
+### Combos
+- **Packs:** Bloodied Blade → Perforate → Rending Dash the survivors. With 3 charges, Eviscerate.
+- **Boss, once:** Bloodhound's Mark → War Banner (still in Set 3).
+- **Boss, loop:** Parry → Engage → Eviscerate → Parry → Bloodied Blade → Perforate → Rending Dash. Eviscerate before Bloodied Blade.
+
+### Ascendancy
+Manifold Master → Pit Fighter → **Bait and Switch** (03) → Vaal Artefacts (04).
+
+### Gear
+1. Boots (Bold Sabatons: 30% movement speed, 70 life, cold and lightning resistance, Dexterity), 2. belt (90 life, fire and lightning), 3. second
+ring (60 life, cold and lightning), 4. body (Golden Mail, 90 life, three resistances). Live resistances in maps: fire 65, cold 47, lightning 19.
+- Charms: Stone and Thawing; Valako's Roar with a third slot. Deflection suffixes only once resistances are capped.
 - No quality, sockets, anoint or exalts until a piece is long-term.
-- Charms: Stone Charm in the empty slot, Thawing Charm instead of Staunching (stuns and freezes are part of what kills the character).
-- Jewel: a Time-Lost Ruby in socket 2491 or 59740, about +6% DPS with good rolls `[PoB]`. No timeless jewel for now.
+- Loot filter: `builds/poe2/bleed_master_at_arms_1_0.yaml` (swords, armour + evasion gear, jewellery, the two charms, pivot unique bases).
 
-**Skills to test**
-- Blood Rage with Charge Profusion, Second Wind and Cooldown Recovery. Leave 3-4 s between casts to rebuild Rage `[Estimate]`.
-- Pin on Herald of Blood with other boots, so Bushwhack can go; fallback is Pin on Bloodied Blade.
+### Test in game
+1. Does the banner keep Set 3's aura and resistance bonuses after the swap to Set 1? 2. Does the Mark keep Marked for Sickness?
+3. Does Parried keep Set 2's magnitude? 4. Engage 16: 3 charges per Parry? 5. Pin on Herald of Blood feeding Combat Frenzy without Bushwhack.
+6. If stuns still kill with the Stone Charm: Unwavering Stance (4 points: 27439, 22975, 16845, 14540). 7. Blood Rage + Charge Profusion, Second Wind,
+Cooldown Recovery instead of Engage. 8. Pivots: two Greentusks at once, Giant's Blood requirement multiplier.
 
 ## Bleed rework (2026-12-19)
+
+**History since 2026-12-22:** evidence only. Loadouts, support order and point routes are in [Final build](#final-build-2026-12-22).
 
 Applied as loadout **06 Bleed trunk Lv 77** (PoB build "Bloodletter Duelist 2026-12-19"). Evidence and sources:
 [research/bleed-rework-2026-12-19.md](research/bleed-rework-2026-12-19.md). PoB is used for same-build comparisons only
@@ -301,6 +383,8 @@ whether Open Wound on Perforate or Bloodied Blade holds uptime, Compound Fractur
 Intimidate, the real cost of losing Tempered Defences / Backup Plan / Fortifying Blood / Goring (EHP −7.6% in PoB, leech nodes included).
 
 ## Current route (2026-12-18): Perforate + Eviscerate, Act 4 → early maps
+
+**History since 2026-12-22:** replaced by [Final build](#final-build-2026-12-22). Kept for its reasoning and measurements.
 
 What you play from about Act 3 end (character Koalkado, Lv 51 mid Act 4): Lowepe's Act 3-6 bleed Perforate base plus
 the weapon sets and Parry, with Eviscerate added as a boss burst **before** Greentusk. Evidence and every number:
@@ -420,7 +504,7 @@ Blood Waves hit a single boss · Eviscerate's reach with Concentrated Area in pa
 
 ## Current plan (full review 2026-12-14)
 
-**History since 2026-12-18:** the route is the section above; PoB loadouts, planner files and the public page no
+**History since 2026-12-18:** the route is [Final build](#final-build-2026-12-22); PoB loadouts, planner files and the public page no
 longer follow this one. Dated sections further down keep the reasoning and the older measurements; where a
 number or pick there disagrees with this section, this section wins. Evidence and test details:
 [research/review-2026-12-14.md](research/review-2026-12-14.md). All numbers `[PoB-dev]`, Standard Boss Lv 83 config per

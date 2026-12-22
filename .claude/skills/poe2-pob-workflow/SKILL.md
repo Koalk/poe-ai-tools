@@ -156,6 +156,12 @@ Fewer, bigger-in-intent calls beat small cheap ones.
   (level, DPS, life, EHP, Spirit, res, attributes), then restores the active loadout. Pass `list:[{name,group,statSet,
   config}]` only for a subset or per-loadout overrides. Never use `activate` per loadout for a comparison (its reply
   lists every notable) and never re-read the answer from a file.
+- **Compare whole trees in one call:** `treecmp` (`S.list=[{name, nodes:{id: set}, attr:{id: 1 Str, 2 Dex, 3 Int}, config}]`, `S.stats`,
+  `S.out`) prices full node lists and restores the tree; `treeset` applies the first and keeps it. `simlist` prices single nodes plus their
+  own path, so it over-counts branches.
+- **Planner files without touching the game folder:** `gameexport` (`S.exports=[{name, stages, description}]`, `S.out`) returns the data that
+  `build_export_game` would write to `BuildPlanner`; write it to the guide's `game/`.
+- **Reservation skills** (banners, auras) stay on all sets: bound to one set they turn off when you leave it (mechanics.md §3).
 - **One call per question, not per loadout.** Loop over loadouts/sets inside a `Stage.lua` hook (one spec JSON listing
   every loadout) instead of `activate` + `stats_get` + `main_skill_set` per loadout.
   If a hook for the loop is missing, add the mode to `Stage.lua` once instead of repeating manual calls.

@@ -5,6 +5,7 @@
 -- improve (iterations), keep[] (node ids never refunded), stats[].
 -- mode "delete": delete loadout S.name and activate S.copyTreeFrom (or the first loadout).
 -- mode "simlist": batch of build_simulate what-ifs (see the mode for its fields).
+-- modes "treecmp" / "treeset": compare or apply complete node lists (see the mode for its fields).
 -- mode "tree": skip loadout creation, gear, skills and config; rerun refunds/greedy/improve on the active loadout.
 local dkjson = require("dkjson")
 
@@ -962,6 +963,18 @@ return function(ctx, path, mode)
 		return { values = { written = S.out, length = #res.code } }
 	end
 
+	if mode == "gameexport" then
+		-- S.exports = [{name, stages=[{loadout, level}], description}]: planner data as JSON to S.out, without the
+		-- game's BuildPlanner folder (the build_export_game tool always writes there).
+		local out = {}
+		for _, a in ipairs(S.exports) do
+			local r = api.build_export_game(a)
+			for _, f in ipairs(r.files) do out[#out + 1] = f end
+		end
+		local fh = assert(io.open(S.out, "w")); fh:write(dkjson.encode(out)); fh:close()
+		return { values = { files = #out } }
+	end
+
 	if mode == "setnodes" then
 		-- Set the ACTIVE loadout's passive (non-ascendancy) nodes to exactly S.nodes = {"id": set} (0 = shared).
 		-- Ascendancy nodes and the class start are left alone. Returns counts, level and a connectivity check via ws.
@@ -978,6 +991,60 @@ return function(ctx, path, mode)
 		recalcNow(build)
 		mode = "ws"
 		S = { }
+	end
+
+	if mode == "treecmp" or mode == "treeset" then
+		-- Exact tree comparison. S.list = [{name, nodes = {"id": set}, attr = {"id": 1 Str | 2 Dex | 3 Int}, config}]: set the
+		-- active loadout's passives to exactly each list (no path guessing, unlike simlist), report S.stats, then restore the
+		-- tree and config. Attribute nodes without an entry in `attr` keep their choice, or become Strength when they had none.
+		-- mode "treeset": apply S.list[1] and keep it.
+		local spec = build.spec
+		local stats = S.stats or { "CombinedDPS", "TotalDPS", "TotalEHP", "Life" }
+		local state = spec:CreateUndoState()
+		local lines = {}
+		for _, e in ipairs(S.list) do
+			for id, n in pairs(spec.allocNodes) do
+				if isPassive(n) then n.alloc = false; n.allocMode = 0; spec.allocNodes[id] = nil end
+			end
+			local lost = {}
+			for sid, set in pairs(e.nodes) do
+				local id = tonumber(sid)
+				local n = spec.nodes[id]
+				if n then
+					if n.isAttribute then
+						local want = e.attr and e.attr[sid]
+						if want or not spec.hashOverrides[id] then spec:SwitchAttributeNode(id, want or 1) end
+						n = spec.nodes[id]
+					end
+					n.alloc = true; n.allocMode = set; spec.allocNodes[id] = n
+				else lost[#lost + 1] = sid end
+			end
+			spec:BuildAllDependsAndPaths()
+			local before = {}
+			for k in pairs(e.config or {}) do before[k] = build.configTab.input[k] or false end
+			if e.config then api.config_set({ values = e.config, reveal = false }) end
+			build.buildFlag = true
+			recalcNow(build)
+			local left = 0
+			for sid in pairs(e.nodes) do if not spec.allocNodes[tonumber(sid)] then lost[#lost + 1] = sid .. "(cut off)" else left = left + 1 end end
+			local _, _, _, _, w1, w2, w3 = spec:CountAllocNodes()
+			local o, t = outputOf(build), {}
+			for _, k in ipairs(stats) do t[#t + 1] = k .. "=" .. (type(o[k]) == "number" and string.format("%.0f", o[k]) or tostring(o[k])) end
+			lines[#lines + 1] = string.format("%s | shared %d sets %d/%d/%d | %s%s", e.name or "?", left - (w1 + w2 + w3), w1, w2, w3, table.concat(t, " "), #lost > 0 and (" | LOST " .. table.concat(lost, ",")) or "")
+			if mode == "treeset" then
+				build:EstimatePlayerProgress(); recalcNow(build)
+				return { values = { lines = lines, level = build.characterLevel } }
+			end
+			if e.config then api.config_set({ values = before, reveal = false }) end
+		end
+		spec:RestoreUndoState(state)
+		build.buildFlag = true
+		recalcNow(build)
+		if S.out then
+			local fh = assert(io.open(S.out, "w")); fh:write(table.concat(lines, "\n")); fh:close()
+			return { values = { written = #lines } }
+		end
+		return { values = { lines = lines } }
 	end
 
 	if mode == "setgreedy" then
