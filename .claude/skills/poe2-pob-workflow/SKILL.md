@@ -38,7 +38,7 @@ One PoB window only: the normal install `%APPDATA%\Path of Building Community (P
    fixed it and the data patch is gone. Then load a known build and compare its stats, because an update can change
    the tree: PoB silently drops allocated nodes that lost their connection. The "update ready" button has hung PoB
    before: check that files match `manifest.xml` and `bridge.log` shows the new version.
-5. **Bridge code changed** (`~/Git/poe2-pob-mcp-fork`): `install.ps1 -NoShortcut -NoHost`, then `bridge_reload`
+5. **Bridge code changed** (your fork checkout): `install.ps1 -NoShortcut -NoHost`, then `bridge_reload`
    (restart PoB only if `Bridge.lua` changed). Never stop a PoB you did not start, and check `pob_state` for
    `unsaved: true` first.
 6. **Testing the bridge itself** needs a separate PoB copy on another port (`POB_MCP_PORT=49101`); see the fork's
@@ -144,7 +144,7 @@ For each stage spec:
 
 - `build_save` under a clear name (`<Skill> <Ascendancy> <version>`), and only after the user agrees to save.
 - `build_export` code → `builds/poe2/guides/<class>/<ascendancy>/<build-slug>/pob.txt`. The same code imports into **Solved Exile**
-  (app.solvedexile.com/poe2), which the user also uses. Mention this in the guide header.
+  (app.solvedexile.com/poe2). Mention this in the guide header.
 - `build_export_game` → the in-game planner file. Tell the user where it was written.
 
 ## 4b. Token budget
@@ -169,7 +169,7 @@ Fewer, bigger-in-intent calls beat small cheap ones.
   get a capped candidate list per call (rule of thumb: a call that took >60 s once gets halved); batch cheap
   things (`activate`, `ws`, `mainall`, `dumpalloc`) fully, since they finish in seconds. Done 2026-12-18: `stats_get` now has a 310 s timeout in the fork (`host/pob_mcp/server.py`; the host install is
   editable, so a MCP host restart is enough). Heavy hooks still get capped candidate lists: PoB freezes while one runs.
-- **Subagents for long PoB tasks** (the user's idea, 2026-12-18). Worth it for a loop of 30+ PoB calls (a stage-by-stage
+- **Subagents for long PoB tasks** (2026-12-18). Worth it for a loop of 30+ PoB calls (a stage-by-stage
   re-verification, a support search, a full export): the subagent's calls re-read only its own small context and just
   its summary comes back. Rules: only **one** PoB agent at a time (one PoB window, shared state; don't run PoB agents
   in parallel, and the main thread must not touch PoB meanwhile); brief it fully (build, loadouts, what to return,

@@ -95,7 +95,7 @@ leveling playbook, classes, theorycraft heuristics, sources, and the guide templ
 ### MCP servers
 | Server | What it is |
 |---|---|
-| `pob` ([.mcp.json](.mcp.json)) | Bridge into the live PoB-PoE2 window (fork `Koalk/poe2-pob-mcp`, branch `all-fixes`, cloned at `~/Git/poe2-pob-mcp-fork`). Edits show in PoB at once; save only when asked. |
+| `pob` ([.mcp.json](.mcp.json)) | Bridge into the live PoB-PoE2 window (fork `Koalk/poe2-pob-mcp`, branch `all-fixes`, set `POB_MCP_EXE` to its `pob-mcp` executable if that is not on `PATH`). Edits show in PoB at once; save only when asked. |
 | `playwright` | JS-heavy pages (poe2db, Solved Exile) and rendering a page before publishing it. |
 | `claude-artifacts` | Publishing the public build pages. |
 
