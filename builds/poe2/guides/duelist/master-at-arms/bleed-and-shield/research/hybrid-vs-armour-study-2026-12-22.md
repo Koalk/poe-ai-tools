@@ -4,7 +4,7 @@ Written for: the session that maintains the rest of this build. It answers
 [hybrid-vs-armour-brief-2026-12-22.md](hybrid-vs-armour-brief-2026-12-22.md).
 
 **Status:** applied 2026-12-22. Merged with the damage changes in `guide.md`, section "Final build (2026-12-22)", which holds the final
-point order and numbers. The text below is the study as written.
+point order and numbers. The text below is the study as written; its open choice (Bait and Switch or Vaal) ended as Abundance, then Vaal.
 
 Labels: `[PoB]` = PoB 0.27.0 on the fresh Lv 66 import (Perforate / Blood Waves, Rage 30, Readied, enemy bleeding, leeching,
 Hit Recently, standard boss Lv 66). `[Estimate]` = my own streak / stun / freeze model fed with PoB stats.

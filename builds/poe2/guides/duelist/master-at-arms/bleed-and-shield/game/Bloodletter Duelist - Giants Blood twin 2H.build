@@ -228,7 +228,11 @@
     "jewel_slot1974",
     {
       "additional_text": "Choose <b>{Strength}",
-      "id": "strength81"
+      "id": "strength81",
+      "level_interval": [
+        52,
+        89
+      ]
     },
     "rage9",
     {
@@ -1051,6 +1055,14 @@
       "id": "attributes6",
       "level_interval": [
         80,
+        100
+      ]
+    },
+    {
+      "additional_text": "Choose <b>{Dexterity}",
+      "id": "strength81",
+      "level_interval": [
+        90,
         100
       ]
     },

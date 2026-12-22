@@ -3,13 +3,17 @@
 > **Update log (newest first).** This is the only change history. The public page ([site/index.html](site/index.html))
 > is a one-page sheet of the *current* plan with a single "Updated <date>" line: when the build changes, rewrite the
 > affected parts of the page (no log there) and re-embed `pob-leveling.txt`. Keep guide, page and PoB code in step.
+> - **2026-12-22 (late, your call: Abundance replaces Bait and Switch; every output refreshed again).** Ascendancy points 5-6 =
+>   **Abundance** (leech overflow), 7-8 = **Vaal Artefacts** with the last trial, and that trial is the **Giant's Blood gate**. Why: overflow
+>   gives up to +50% life and should keep the leech bonuses on at full life (leech on vs off: +17.8% DPS, +6% EHP at Lv 66 `[PoB]`); Bait and Switch
+>   helps one hit at most every 4 s. Vaal cuts a Sable Edge under Giant's Blood from 201 / 141 to 126 / 88 Str / Dex. 07 and 08 switch one attribute node to Dexterity.
 > - **2026-12-22 (FINAL version: study merged with the damage changes; tree, sets, loadouts, supports, PoB code, planner files,
 >   page and filter all rebuilt).** Section [Final build](#final-build-2026-12-22) replaces everything below it as the plan.
 >   PoB build `Bloodletter Duelist 2026-12-22 final` (8 loadouts), built from the live Lv 66 character on PoB 0.27.0.
 >   **New:** hybrid armour/evasion with Deflection; damage-only nodes moved from the shared tree to Set 1 (frees 16 shared points
 >   at no DPS cost); **Set 3 gets a job: Mark and Banner**; three Knights as the long-term defence.
->   **Reversed on purpose:** (1) ascendancy points 5-6 are now **Bait and Switch**, Vaal Artefacts moves to 7-8 (survival is the
->   problem now, and it feeds Frenzy Charges); (2) PoB Spirit is legal again, so the best-in-slot Blood of the Arena list waits for
+>   **Reversed on purpose:** (1) ascendancy points 5-6 went to Bait and Switch (replaced the same day, entry above), Vaal Artefacts moves to 7-8 (survival is the
+>   problem now); (2) PoB Spirit is legal again, so the best-in-slot Blood of the Arena list waits for
 >   Spirit; (3) **Pure Brutality is out**: PoB applies it instead of Brutality II, −24%; (4) Intimidate leaves the main loadouts
 >   (9 skill gems is the cap, the old loadouts had 10) and stays in the pivots.
 >   **Dropped by your call:** the whole Mass Hysteria cluster (half of it needs allies).
@@ -206,7 +210,8 @@
 > once upstream fixes this or PoB-PoE2 makes a 1.0 release.
 > **PoB code:** [pob-leveling.txt](pob-leveling.txt): one build, **8 loadouts** from Lv 52 (see [Final build](#final-build-2026-12-22)). Paste into
 > PoB-PoE2 (Import/Export → Import from code) or Solved Exile (app.solvedexile.com/poe2).
-> **In-game planner:** [game/](game/) has four Build Planner files: the main route and one per pivot.
+> **In-game planner:** [game/](game/) has four Build Planner files: the main route and one per pivot. They mark the Defensive Styles
+> node but not the option inside it: pick **Abundance** yourself.
 > **Patch theorycraft:** [theorycraft.md](theorycraft.md) (shortlist, verdicts, calculator output).
 > **Community research (2026-12-08/10):** [research/](research/): [knight](research/knight.md),
 > [master-at-arms](research/master-at-arms.md) (superseded by the official tree), [sword-gems](research/sword-gems.md),
@@ -257,8 +262,8 @@ one shared point. PoB shows "1 too many" on a full set because it counts the fre
 | **04 Maps Lv 88** (from 80) | 82 | Cruel Methods (82), Tempered Defences (88) | 44.1k / 19.1k; 45.0k / 19.5k | 2,185 / 10,080; 1,848 / 5,308 |
 | **05 Long-term Lv 98** (from 89) | 92 | Knights of Tarcus, Izaro, Chitus | 46.9k / 20.8k; 47.8k / 21.3k | 2,327 / 12,258; 2,000 / 6,522 |
 | **06 Pivot Greentusk twin Lv 88** | 82 | 2× Greentusk, talisman in Set 3 | 44.1k / 19.1k | 2,185 / 8,798 |
-| **07 Pivot Giant's Blood twin 2H Lv 90** | 84 | + Giant's Blood, two Sable Edge | 106k / 44.2k | 2,044 / 8,231 |
-| **08 Pivot Giant's Blood sword and board Lv 90** | 84 | + Sable Edge, Feathered Fortress | 106k / 44.2k | 2,071 / 11,485 |
+| **07 Pivot Giant's Blood twin 2H Lv 90** | 84 | + Giant's Blood, two Sable Edge | 106k / 44.2k | 2,038 / 8,206 |
+| **08 Pivot Giant's Blood sword and board Lv 90** | 84 | + Sable Edge, Feathered Fortress | 106k / 44.2k | 2,066 / 11,457 |
 
 - 01-02 wear the live gear. 03-05 wear target gear and have a second item set "(live gear)" for the honest number. 06-08 have target gear only.
 - Eviscerate is one Strike's DPS; its Strikes per charge are not in PoB.
@@ -302,7 +307,20 @@ Combat Frenzy. Parry comes from the buckler, Blood of the Arena from the ascenda
 - **Boss, loop:** Parry → Engage → Eviscerate → Parry → Bloodied Blade → Perforate → Rending Dash. Eviscerate before Bloodied Blade.
 
 ### Ascendancy
-Manifold Master → Pit Fighter → **Bait and Switch** (03) → Vaal Artefacts (04).
+Manifold Master → Pit Fighter → **Abundance** (03) → **Vaal Artefacts** (04, last trial).
+
+- **Abundance:** "Life Leech can Overflow maximum Life; 80% less amount of Life Leeched while on Full Life" `[poe2db]`. Overflow is capped at 1.5×
+  maximum life `[poe2db]`: 1,518 → about 2,280. Leech is normally removed at full life `[poe2db]`, which switches off Voracious, Readied Recovery and
+  Fortifying Blood; with overflow it should keep running `[Estimate]`. All DPS numbers here already assume leeching. PoB does not model overflow.
+  Perforate leeches roughly 200 life per hit `[PoB]`, about 40 at full life, so filling the buffer on one boss takes around 20 s `[Estimate]`.
+- **Blood of the Arena feeds it:** 20% of physical hit damage becomes Blood Loss, and part of that is leeched on kills and when Rending Dash consumes it
+  `[poe2db]`. Blood Loss is not Bleeding: the bleed comes from Perforate and Open Wound.
+- **Vaal Artefacts:** its fire-damage leech line does nothing here (no fire damage). It is for the requirements and the 10% aggravate.
+- **Bait and Switch** (rejected): stronger only against a single big first hit (+55% vs up to +50%) `[Estimate]`; five medium hits +9% vs up to +50%.
+
+**Giant's Blood gate:** last trial done, two-handed sword(s) level 65+, and the attributes. Sable Edge (84 Str / 59 Dex) × 3, minus 20% (Manifold
+Master) and 30% (Vaal) = **126 / 88** `[PoB]`, against 201 / 141 without Vaal. Loadouts 07 and 08 have 90 Dex before the swords' own bonus. If the swords and the
+trial come early, take it from loadout 03: 4 points (51561, 62498, 3446, 32349), Lv 83, with Cruel Methods later.
 
 ### Gear
 1. Boots (Bold Sabatons: 30% movement speed, 70 life, cold and lightning resistance, Dexterity), 2. belt (90 life, fire and lightning), 3. second
@@ -315,7 +333,8 @@ ring (60 life, cold and lightning), 4. body (Golden Mail, 90 life, three resista
 1. Does the banner keep Set 3's aura and resistance bonuses after the swap to Set 1? 2. Does the Mark keep Marked for Sickness?
 3. Does Parried keep Set 2's magnitude? 4. Engage 16: 3 charges per Parry? 5. Pin on Herald of Blood feeding Combat Frenzy without Bushwhack.
 6. If stuns still kill with the Stone Charm: Unwavering Stance (4 points: 27439, 22975, 16845, 14540). 7. Blood Rage + Charge Profusion, Second Wind,
-Cooldown Recovery instead of Engage. 8. Pivots: two Greentusks at once, Giant's Blood requirement multiplier.
+Cooldown Recovery instead of Engage. 8. Pivots: two Greentusks at once; Sable Edge tooltip shows 126 / 88 with Vaal. 9. Abundance: life above maximum, and leech
+buffs still on at full life.
 
 ## Bleed rework (2026-12-19)
 
