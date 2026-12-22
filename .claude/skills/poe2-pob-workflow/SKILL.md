@@ -24,18 +24,20 @@ and `stats_search` find ids and show what PoB models; don't cite them as the sou
 3. `snapshot_create` before any large edit. Use `build_edit_batch` for multi-step edits (all-or-nothing).
 
 ## 0b. Starting PoB with the MCP
-One PoB window only: the normal install `%APPDATA%\Path of Building Community (PoE2)` (0.26.0) with the bridge
+One PoB window only: the normal install `%APPDATA%\Path of Building Community (PoE2)` (0.27.0) with the bridge
 (files `PoBMCP.lua`, `PoBMCP\`, listening on `127.0.0.1:49100`). Never open a second PoB for tests unless asked.
 1. **Check first:** `pob_state`. If it answers, PoB is running with the bridge: do not start anything.
 2. **Start (PoB not running):** the MCP host starts it itself on the first tool call, or run
    `Start-Process "$env:APPDATA\Path of Building Community (PoE2)\Path of Building-PoE2.exe" -ArgumentList '"<same dir>\PoBMCP.lua"' -WorkingDirectory "<same dir>"`
    (what the "Path of Building (PoE2) + Claude" shortcut does). Wait ~15 s, then check the last lines of
-   `%APPDATA%\pob-mcp\bridge.log` for `PoB 0.26.0 master` and `server listening on 127.0.0.1:49100`.
+   `%APPDATA%\pob-mcp\bridge.log` for `PoB 0.27.0 master` and `server listening on 127.0.0.1:49100`.
 3. **PoB running without the bridge** (started from the plain shortcut): ask the user to close it, then start it as in 2.
-4. **After a PoB update or an MCP `install.ps1`:** close PoB, run `python tools/pob-local/apply_local.py "<PoB dir>"`
-   (refills the sword-skill `baseFlags` PoB 0.26.0 still ships empty, adds `Stage.lua` and the `stats_get` hooks), then
-   start as in 2. Without it Perforate etc. show ~60% too little DPS. The PoB "update ready" button has hung PoB once:
-   ask the user before using it.
+4. **After an MCP `install.ps1`:** run `python tools/pob-local/apply_local.py "<PoB dir>"` (adds `Stage.lua` and the
+   `stats_get` hooks), then `bridge_reload`. A **PoB update** leaves the bridge alone, but run the script anyway: it
+   lists attack skills with empty `baseFlags`, whose DPS would be wrong. 0.26.0 had that for the sword skills; 0.27.0
+   fixed it and the data patch is gone. Then load a known build and compare its stats, because an update can change
+   the tree: PoB silently drops allocated nodes that lost their connection. The "update ready" button has hung PoB
+   before: check that files match `manifest.xml` and `bridge.log` shows the new version.
 5. **Bridge code changed** (`~/Git/poe2-pob-mcp-fork`): `install.ps1 -NoShortcut -NoHost`, then `bridge_reload`
    (restart PoB only if `Bridge.lua` changed). Never stop a PoB you did not start, and check `pob_state` for
    `unsaved: true` first.
@@ -59,8 +61,12 @@ Older guides used tree specs named `S1 Act1 Lv15` … `S7 Final`; loadouts repla
   leveling items: rares with 2–4 plausible mods, not perfect ones. Two gear levels (playbook §3): the loadout's
   own item set may be **target gear** (what to hunt); an unlinked copy `<loadout> (baseline gear)` without the
   luck-dependent lines is what gates, skill timing and refunds are measured on. Report both, decide on baseline.
-- **Per-loadout feasibility** (validation 2026-12-14): untick the Configuration tab's quest-reward checkboxes for acts
-  the loadout hasn't reached (otherwise PoB shows 100 Spirit and all quest res from Lv 1); check `build_issues` for
+- **Per-loadout feasibility** (validation 2026-12-14): allocate the quest reward nodes of the
+  acts the loadout has finished. Since PoB 0.27.0 they are free nodes on the tree (off by default, 0 points), not
+  Configuration checkboxes, and older builds are **not** migrated: they open with no quest Spirit, res or life. Ids:
+  Act 1 34570 cold res, 46213 +30 Spirit, 17386 life; Act 2 49308 lightning res; Act 3 14354 +30 Spirit, 49123 fire
+  res; Act 4 9654 mana; interludes 48343 life, 55625 +40 Spirit; the other quest nodes are choices or endgame logbook
+  rewards. The `act` argument of `build_issues`/`build_simulate`/`gear_compare` sets the fixed ones itself. Check `build_issues` for
   unmet attributes (Int supports like Concentrated Area / Magnified Area need a few Int on gear); know that PoB doesn't
   parse Manifold Master's 20% reduced weapon requirements.
 - **Two point pools** (confirmed in game 2026-12-14): shared nodes must fit the **regular** points (level − 1 +

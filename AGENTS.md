@@ -20,7 +20,7 @@ The repo does two things:
 - **Raw game data comes from poe2db, not the PoB MCP** (user rule, 2026-12-18): gem/support text and per-level
   numbers, tags, uniques, bases, mods, passive node text, quest rewards. Fetch `https://poe2db.tw/us/<Page_Name>`
   (Playwright MCP if WebFetch returns little). PoB is the calculator (DPS/EHP/Spirit, tree/loadout edits, exports) and
-  its data can lag the patch or be patched locally (empty `baseFlags`). Use `tree_search`/`skills_list` only to find
+  its data can lag the patch (0.26.0 had empty sword `baseFlags` and a tree link that doesn't exist). Use `tree_search`/`skills_list` only to find
   node/gem ids or to see what PoB models, and don't quote them as the source of a fact.
 - **PoB ±0 is not "useless".** PoB leaves many mod lines out of its damage maths (shown red with a disclaimer in the
   PoB UI; the MCP does not flag them). Indirect effects (e.g. "Break X% increased Armour" lowers the boss's armour for
@@ -101,7 +101,7 @@ leveling playbook, classes, theorycraft heuristics, sources, and the guide templ
 
 ### Starting PoB with the MCP
 One PoB window only, with the bridge on `127.0.0.1:49100`; check `pob_state` first. Start/restart/patch steps: skill
-[poe2-pob-workflow](.claude/skills/poe2-pob-workflow/SKILL.md) §0b (`python tools/pob-local/apply_local.py "<PoB dir>"` after every PoB update).
+[poe2-pob-workflow](.claude/skills/poe2-pob-workflow/SKILL.md) §0b (`python tools/pob-local/apply_local.py "<PoB dir>"` after every bridge `install.ps1`).
 
 ### Utilities
 | Utility | Command / location |
@@ -109,7 +109,7 @@ One PoB window only, with the bridge on `127.0.0.1:49100`; check `pob_state` fir
 | Filter overlay CLI | `uv run poe-filter-overlay apply [--game poe2] --build <name> --strictness <s> [--check] --output out/...` (code in `src/poe_filter_overlay/`, build YAMLs in `builds/<game>/*.yaml`) |
 | Theorycraft calculator | `python .claude/skills/poe2-patch-theorycraft/scripts/theorycraft.py delta|gem ...` |
 | Patch summary page | `builds/poe2/patch-notes/1.0.0/_src/build_summary.py <out_dir>` (renders `summary*.html`) |
-| PoB local patches | `python tools/pob-local/apply_local.py "<PoB dir>"` (PoB closed); details in the skill §0b. |
+| Local bridge hooks | `python tools/pob-local/apply_local.py "<PoB dir>"`, then `bridge_reload`; details in the skill §0b. |
 
 ## Repo map
 ```

@@ -20,8 +20,8 @@ return function(ctx, path, mode)
 			if (sp.title or "Default") == title then return i end
 		end
 	end
-	local function isPassive(n)
-		return not n.ascendancyName and n.type ~= "ClassStart" and n.type ~= "AscendClassStart"
+	local function isPassive(n) -- quest reward nodes (PoB 0.27+) are free: not a point, not to be cleared
+		return not n.isQuestReward and not n.ascendancyName and n.type ~= "ClassStart" and n.type ~= "AscendClassStart"
 	end
 	local function usedPts()
 		local u = 0

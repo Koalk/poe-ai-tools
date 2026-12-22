@@ -6,7 +6,7 @@
 	if args.names[1] == "__clear" then -- local hook: unallocate all non-ascendancy passives
 		local spec, n = build.spec, 0
 		for id, node in pairs(spec.allocNodes) do
-			if not node.ascendancyName and node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then
+			if not node.isQuestReward and not node.ascendancyName and node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then
 				node.alloc = false
 				spec.allocNodes[id] = nil
 				n = n + 1
@@ -50,7 +50,7 @@
 		local picks = {}
 		local function usedPts()
 			local u = 0
-			for _, n in pairs(build.spec.allocNodes) do if not n.ascendancyName and n.type ~= "ClassStart" then u = u + 1 end end
+			for _, n in pairs(build.spec.allocNodes) do if not n.isQuestReward and not n.ascendancyName and n.type ~= "ClassStart" then u = u + 1 end end
 			return u
 		end
 		local budget = steps
@@ -77,7 +77,7 @@
 			t_insert(picks, { id = best, name = build.spec.nodes[tonumber(best)].dn, pts = bestPts, score = bestScore })
 		end
 		local used = 0
-		for _, n in pairs(build.spec.allocNodes) do if not n.ascendancyName and n.type ~= "ClassStart" then used = used + 1 end end
+		for _, n in pairs(build.spec.allocNodes) do if not n.isQuestReward and not n.ascendancyName and n.type ~= "ClassStart" then used = used + 1 end end
 		return { values = { picks = picks, used = used } }
 	end
 	if args.names[1] == "__dbg" then -- local debug hook (dev checkout only)

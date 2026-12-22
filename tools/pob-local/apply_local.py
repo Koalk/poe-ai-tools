@@ -1,17 +1,16 @@
-"""Re-apply this repo's local PoB changes to a PoB (PoE2) install that already has the pob-mcp bridge.
+"""Re-apply this repo's local bridge hooks to a PoB (PoE2) install that already has the pob-mcp bridge.
 
-    python tools/pob-local/apply_local.py "<PoB install dir>" [--dev-src <PathOfBuilding-PoE2-dev>/src] [--flags-only|--hooks-only]
+    python tools/pob-local/apply_local.py "<PoB install dir>"
 
-Run it after every `install.ps1` (which overwrites the bridge) and after every PoB update (which restores the
-data files). It is idempotent. Backups of changed data files go next to them as `*.orig`.
+Run it after every `install.ps1` (which overwrites the bridge). A PoB update does not touch the bridge files, so it
+is not needed after one, but it is safe to run: it also lists attack skills whose `baseFlags` are empty. It is
+idempotent.
 
-1. Sword skill baseFlags (data): PoB 0.26.0 still ships empty `baseFlags` for Perforate, Charged Slash,
-   Engage, Bloodied Blade, Rending Dash, Eviscerate, Earthrend, Sand Scour and 2H Sword Slash, so they ignore the
-   weapon (Perforate 24,979 DPS instead of 63,566 on the Storm Blade build). The correct flags are copied from a
-   patched dev checkout (`--dev-src`), only into blocks that are empty. Eviscerate was added to the dev checkout
-   on 2026-12-18 (attack, melee, area); a skill missing there stays empty, so check new sword skills first.
-2. Bridge hooks: `Stage.lua` (loadout generator) and the `__stage/__clear/__variant/__rank/__greedy/__dbg`
+1. Bridge hooks: `Stage.lua` (loadout generator) and the `__stage/__clear/__variant/__rank/__greedy/__dbg`
    hooks in the bridge's `stats_get`, see AGENTS.md.
+2. baseFlags check (read-only): PoB 0.26.0 shipped empty `baseFlags` for the sword skills, so they ignored the weapon
+   (Perforate 24,979 DPS instead of 63,566), and this script used to fill them in. PoB 0.27.0 fixed all of them
+   (checked 2026-12-22), so the data patch is gone. If a later version lists a skill here, its DPS is wrong.
 """
 
 import argparse
@@ -21,8 +20,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_DEV_SRC = Path.home() / "Git" / "PathOfBuilding-PoE2-dev" / "src"
-SKILL_FILES = ["act_str", "other"]
+HOOKS_START = '\tif args.names[1] == "__stage"'
+HOOKS_END = "\tlocal res, missing = {}, {}"
 
 
 def _read(path: Path) -> tuple[str, bool]:
@@ -30,43 +29,20 @@ def _read(path: Path) -> tuple[str, bool]:
     return raw.replace("\r\n", "\n"), "\r\n" in raw
 
 
-def _flag_blocks(text: str) -> dict[str, tuple[int, list[tuple[int, int, str]]]]:
-    out = {}
-    # The lookahead leaves the newline for the next skill's match; consuming it skipped every other skill.
-    for m in re.finditer(r'\nskills\["(\w+)"\] = \{(.*?)\n\}(?=\n)', text, re.S):
-        blocks = [(b.start(1), b.end(1), b.group(1))
-                  for b in re.finditer(r"baseFlags = \{(.*?)\n\t\t\t\},", m.group(2), re.S)]
-        out[m.group(1)] = (m.start(2), blocks)
-    return out
-
-
-def apply_flags(pob: Path, dev_src: Path) -> int:
-    changed = 0
-    for name in SKILL_FILES:
-        target = pob / "Data" / "Skills" / f"{name}.lua"
-        source = dev_src / "Data" / "Skills" / f"{name}.lua"
-        if not source.exists():
-            sys.exit(f"patched dev data not found: {source}")
-        text, crlf = _read(target)
-        dev_text, _ = _read(source)
-        have, want = _flag_blocks(text), _flag_blocks(dev_text)
-        edits = []
-        for skill, (offset, blocks) in have.items():
-            if skill not in want or len(want[skill][1]) != len(blocks):
+def empty_attack_flags(pob: Path) -> list[str]:
+    """Attack skills with a stat set whose baseFlags are empty (PoB then ignores the weapon)."""
+    found = []
+    for path in sorted((pob / "Data" / "Skills").glob("*.lua")):
+        text, _ = _read(path)
+        # The lookahead leaves the newline for the next skill's match; consuming it skips every other skill.
+        for m in re.finditer(r'\nskills\["(\w+)"\] = \{(.*?)\n\}(?=\n)', text, re.S):
+            types = re.search(r"skillTypes = \{(.*?)\}", m[2])
+            if not types or "SkillType.Attack]" not in types[1]:
                 continue
-            for (s, e, content), (_, _, dev_content) in zip(blocks, want[skill][1]):
-                if "= true" not in content and "= true" in dev_content:
-                    edits.append((offset + s, offset + e, dev_content))
-        for s, e, content in sorted(edits, reverse=True):
-            text = text[:s] + content + text[e:]
-        if edits:
-            backup = target.with_suffix(".lua.orig")
-            if not backup.exists():
-                shutil.copy(target, backup)
-            target.write_text(text.replace("\n", "\r\n") if crlf else text, encoding="utf-8", newline="")
-        print(f"{name}.lua: {len(edits)} empty baseFlags blocks filled")
-        changed += len(edits)
-    return changed
+            blocks = re.findall(r"baseFlags = \{(.*?)\n\t\t\t\},", m[2], re.S)
+            if any("= true" not in b for b in blocks):
+                found.append(f"{path.name}: {m[1]}")
+    return found
 
 
 def apply_hooks(pob: Path) -> None:
@@ -76,27 +52,21 @@ def apply_hooks(pob: Path) -> None:
     shutil.copy(HERE / "Stage.lua", bridge / "Stage.lua")
     api = bridge / "Api.lua"
     text, crlf = _read(api)
-    if '"__stage"' in text:
-        print("Api.lua: hooks already present")
-        return
     hooks = (HERE / "stats_hooks.lua.txt").read_text(encoding="utf-8")
     start = text.index("function api.stats_get")
-    anchor = text.index("\tlocal res, missing = {}, {}", start)
-    text = text[:anchor] + hooks + text[anchor:]
+    end = text.index(HOOKS_END, start)
+    begin = text.find(HOOKS_START, start, end)  # hooks from an earlier run are replaced
+    text = text[: begin if begin != -1 else end] + hooks + text[end:]
     api.write_text(text.replace("\n", "\r\n") if crlf else text, encoding="utf-8", newline="")
-    print("Api.lua: stats_get hooks inserted, Stage.lua copied")
+    print(f"Api.lua: stats_get hooks {'updated' if begin != -1 else 'inserted'}, Stage.lua copied")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("pob_dir", type=Path)
-    ap.add_argument("--dev-src", type=Path, default=DEFAULT_DEV_SRC)
-    ap.add_argument("--flags-only", action="store_true")
-    ap.add_argument("--hooks-only", action="store_true")
     a = ap.parse_args()
     if not (a.pob_dir / "Launch.lua").exists():
         sys.exit(f"Launch.lua not found in {a.pob_dir}")
-    if not a.hooks_only:
-        apply_flags(a.pob_dir, a.dev_src)
-    if not a.flags_only:
-        apply_hooks(a.pob_dir)
+    apply_hooks(a.pob_dir)
+    empty = empty_attack_flags(a.pob_dir)
+    print("attack skills with empty baseFlags:", ", ".join(empty) if empty else "none")
