@@ -3,6 +3,10 @@
 > **Update log (newest first).** This is the only change history. The public page ([site/index.html](site/index.html))
 > is a one-page sheet of the *current* plan with a single "Updated <date>" line: when the build changes, rewrite the
 > affected parts of the page (no log there) and re-embed `pob-leveling.txt`. Keep guide, page and PoB code in step.
+> - **2026-12-22 (survivability in tier 1 maps, decisions for the live character; loadouts, PoB code, planner files and page NOT
+>   changed yet):** direction is hybrid armour/evasion with Deflection, provisional until the
+>   [hybrid vs armour study](research/hybrid-vs-armour-brief-2026-12-22.md) is done. Section "Survivability in early maps (2026-12-22)".
+>   Still open from PoB 0.27.0: the tree link 58815-37084 (to Greatsword) never existed, so routes in 01-06 that use it need a fix.
 > - **2026-12-20 (pivots rebased on the trunk, you asked for the nodes in every version):** pivots 03-05 now sit on 06's tree
 >   (Bleeding Out, Slicing Stance, Staggering Wounds, Non Lethal, socket 24912 all in) plus **10 extra regular points** of their
 >   own nodes (03: Cruel Methods, Spirit of Daresso, Readied Stance Damage, Armour Break and Physical Damage, Bleeding Damage and
@@ -205,6 +209,33 @@
 > [Perforate as the boss payoff](#perforate-as-the-boss-payoff-on-the-2h-set-and-what-we-checked-about-cyclone-2026-12-13-late).
 > **Launch review 2026-12-12 (player feedback at Lv 12):** see [What changed on 2026-12-12](#what-changed-on-2026-12-12)
 > and [research/community-1.0-launch.md](research/community-1.0-launch.md) (poe.ninja + creator guides, with trust tags).
+
+## Survivability in early maps (2026-12-22)
+
+Decisions for Koalkado (Lv 66, tier 1 maps). Provisional: the [hybrid vs armour study](research/hybrid-vs-armour-brief-2026-12-22.md)
+has the numbers and can still change the tree part. The PoB loadouts below don't include any of this yet.
+
+**Tree** `[PoB 0.27]` (EHP 3,655 now; no DPS lost)
+
+| Step | Net points | EHP |
+|---|---|---|
+| 1. Refund the Tempered Defences branch (6), take Saqawal's Talon, Saqawal's Hide and Backup Plan (7) | 1 | 4,330 |
+| 2. Knight of Chitus and Knight of Izaro (24% Deflect chance) | +8 | 5,236 |
+
+- Don't take Iron Reflexes for now (better against one big physical hit, worse in EHP) or Glancing Blows (EHP drops).
+- Keep the 13-point bleed branch (Coagulation, Slicing Stance, Bleeding Out): 21.7% of DPS `[PoB]`.
+- Defiance only as filler. Hard to Kill rejected.
+- Loadout 06 cuts Backup Plan as well as Tempered Defences: revisit Backup Plan after the study.
+
+**Gear**
+- Order: boots, belt, second ring, then body. Life plus cold and lightning resistance first; Deflection suffixes once those are near the cap.
+- No quality, sockets, anoint or exalts until a piece is long-term.
+- Charms: Stone Charm in the empty slot, Thawing Charm instead of Staunching (stuns and freezes are part of what kills the character).
+- Jewel: a Time-Lost Ruby in socket 2491 or 59740, about +6% DPS with good rolls `[PoB]`. No timeless jewel for now.
+
+**Skills to test**
+- Blood Rage with Charge Profusion, Second Wind and Cooldown Recovery. Leave 3-4 s between casts to rebuild Rage `[Estimate]`.
+- Pin on Herald of Blood with other boots, so Bushwhack can go; fallback is Pin on Bloodied Blade.
 
 ## Bleed rework (2026-12-19)
 

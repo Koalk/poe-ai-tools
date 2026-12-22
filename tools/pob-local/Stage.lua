@@ -4,6 +4,7 @@
 -- config{}, ascRefund[], asc[], variants{nodeId:effectId}, refund[], budget, maxPts, w, metric, candFile,
 -- improve (iterations), keep[] (node ids never refunded), stats[].
 -- mode "delete": delete loadout S.name and activate S.copyTreeFrom (or the first loadout).
+-- mode "simlist": batch of build_simulate what-ifs (see the mode for its fields).
 -- mode "tree": skip loadout creation, gear, skills and config; rerun refunds/greedy/improve on the active loadout.
 local dkjson = require("dkjson")
 
@@ -1249,6 +1250,54 @@ return function(ctx, path, mode)
 			lines[#lines + 1] = "== " .. id .. " " .. tostring(n and n.dn)
 			if n then walk(n, 1, S.depth or 1) end
 		end
+		local fh = assert(io.open(S.out, "w")); fh:write(table.concat(lines, "\n")); fh:close()
+		return { values = { written = #lines } }
+	end
+
+	if mode == "simlist" then
+		-- S.list = [{name, addNodes, removeNodes, equip, slots, config, level, act, toggle}]: run build_simulate on each and
+		-- report S.stats (default DPS/EHP/life/max hits) as "after (pct)" lines. The build is unchanged.
+		-- S.removeEach = true: also try removing every allocated passive with at most S.maxDep (default 6) dependants.
+		-- S.addEach = {maxPath, match = [lua patterns on stat text], types = {Notable = true}}: try every reachable node.
+		local stats = S.stats or { "CombinedDPS", "TotalEHP", "Life", "PhysicalMaximumHitTaken", "FireMaximumHitTaken", "ColdMaximumHitTaken", "LightningMaximumHitTaken", "ChaosMaximumHitTaken" }
+		local list = S.list or {}
+		if S.removeEach then
+			for id, n in pairs(build.spec.allocNodes) do
+				local nd = 0
+				for _, d in ipairs(n.depends or {}) do if isPassive(d) then nd = nd + 1 end end
+				if isPassive(n) and nd <= (S.maxDep or 6) then
+					list[#list + 1] = { name = string.format("- %s %d ws%s dep%d", n.dn, id, tostring(n.allocMode or 0), nd), removeNodes = { tostring(id) } }
+				end
+			end
+		end
+		if S.addEach then
+			local A = S.addEach
+			for id, n in pairs(build.spec.nodes) do
+				if isPassive(n) and not n.alloc and n.path and #n.path <= A.maxPath and (not A.types or A.types[n.type]) then
+					local txt, hit = table.concat(n.sd or {}, "; "), not A.match
+					for _, p in ipairs(A.match or {}) do if txt:match(p) then hit = true end end
+					if hit then list[#list + 1] = { name = string.format("+ %s %d pts%d [%s]", n.dn, id, #n.path, txt), addNodes = { tostring(id) } } end
+				end
+			end
+		end
+		local lines = {}
+		for _, e in ipairs(list) do
+			local name = e.name
+			e.name, e.stats = nil, stats
+			local ok, r = pcall(api.build_simulate, e)
+			local t = {}
+			if ok then
+				for _, k in ipairs(stats) do
+					local v = r.stats[k] or {}
+					t[#t + 1] = string.format("%s=%s(%+.1f%%)", k, type(v.after) == "number" and string.format("%.0f", v.after) or tostring(v.after), type(v.pct) == "number" and v.pct or 0)
+				end
+				if r.unsupportedLines then t[#t + 1] = "UNSUPPORTED " .. dkjson.encode(r.unsupportedLines) end
+			else
+				t[1] = "ERR " .. (type(r) == "table" and dkjson.encode(r) or tostring(r))
+			end
+			lines[#lines + 1] = tostring(name) .. " | " .. table.concat(t, " ")
+		end
+		if not S.out then return { values = { lines = lines } } end
 		local fh = assert(io.open(S.out, "w")); fh:write(table.concat(lines, "\n")); fh:close()
 		return { values = { written = #lines } }
 	end
