@@ -1087,11 +1087,56 @@
     },
     {
       "additional_text": "Level 12",
-      "id": "Metadata/Items/Gems/SkillGemAscendancyBloodOfTheArena"
+      "id": "Metadata/Items/Gems/SkillGemAscendancyBloodOfTheArena",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemCannibalismTwo",
+        "Metadata/Items/Gems/SupportGemVitalityTwo",
+        "Metadata/Items/Gem/SupportGemHerDeclaration",
+        "Metadata/Items/Gems/SupportGemHerbalismTwo",
+        "Metadata/Items/Gems/SupportGemPhysicalMastery"
+      ]
     },
     {
       "additional_text": "Level 1",
       "id": "Metadata/Items/Gem/SkillGemParrySwordTwoHand"
+    },
+    {
+      "additional_text": "Level 16",
+      "id": "Metadata/Items/Gem/SkillGemWarBanner",
+      "level_interval": [
+        61,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemDaressosPassion",
+          "level_interval": [
+            61,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemPersistenceTwo",
+          "level_interval": [
+            61,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemGloriousCarnage",
+          "level_interval": [
+            61,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemRefractionTwo",
+          "level_interval": [
+            61,
+            100
+          ]
+        }
+      ]
     }
   ]
 }

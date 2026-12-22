@@ -87,7 +87,7 @@
       "slot_x": 3
     }
   ],
-  "name": "Bloodletter Duelist - Giants Blood sword + board",
+  "name": "Bloodletter Duelist - Giants Blood sword + board - 05 Giant's Blood sword+board Lv 87",
   "passives": [
     {
       "id": "warcries34",
@@ -96,6 +96,10 @@
     "AscendancyDuelist1Style3Choice1Notable1",
     "projectiles19",
     "jewel_slot1974",
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength81"
+    },
     "strength70",
     {
       "id": "warcries5",
@@ -131,11 +135,9 @@
       "id": "two_handed17",
       "weapon_set": 1
     },
+    "bleed32",
     "life_leech28_",
-    {
-      "id": "duelist52",
-      "weapon_set": 1
-    },
+    "duelist52",
     {
       "id": "cooldowns20",
       "weapon_set": 2
@@ -153,8 +155,7 @@
     "armour_break28",
     {
       "additional_text": "Choose <b>{Strength}",
-      "id": "dexterity70",
-      "weapon_set": 2
+      "id": "dexterity70"
     },
     {
       "id": "cooldowns2",
@@ -193,7 +194,11 @@
       "id": "warcries29",
       "weapon_set": 3
     },
-    "armour49",
+    "bleed18",
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "dexterity68"
+    },
     {
       "additional_text": "Choose <b>{Strength}",
       "id": "dexterity64",
@@ -203,6 +208,8 @@
       "id": "melee56",
       "weapon_set": 1
     },
+    "bleed47",
+    "bleed16",
     {
       "id": "armour_break11",
       "weapon_set": 3
@@ -229,6 +236,7 @@
       "weapon_set": 3
     },
     "life_leech25",
+    "bleed23",
     {
       "additional_text": "Choose <b>{Dexterity}",
       "id": "attributes85"
@@ -246,7 +254,6 @@
       "id": "duelist35",
       "weapon_set": 1
     },
-    "armour_break29",
     {
       "id": "dexterity82_",
       "weapon_set": 2
@@ -259,6 +266,7 @@
       "id": "attack_speed4",
       "weapon_set": 1
     },
+    "jewel_slot1995",
     {
       "additional_text": "Choose <b>{Strength}",
       "id": "attributes19",
@@ -279,8 +287,7 @@
     "life_leech4",
     {
       "additional_text": "Choose <b>{Strength}",
-      "id": "dexterity66",
-      "weapon_set": 2
+      "id": "dexterity66"
     },
     {
       "id": "attack_speed33",
@@ -301,6 +308,7 @@
       "additional_text": "Choose <b>{Strength}",
       "id": "strength85"
     },
+    "bleed38",
     {
       "additional_text": "Choose <b>{Strength}",
       "id": "attributes17_"
@@ -317,12 +325,12 @@
       "id": "buckler9",
       "weapon_set": 2
     },
-    "armour48",
     {
       "id": "duelist84",
       "weapon_set": 2
     },
     "life_leech3",
+    "bleed36",
     {
       "id": "two_handed3",
       "weapon_set": 1
@@ -353,6 +361,7 @@
       "id": "deflect20",
       "weapon_set": 2
     },
+    "bleed5",
     {
       "id": "deflect22",
       "weapon_set": 2
@@ -380,18 +389,14 @@
       "additional_text": "Choose <b>{Strength}",
       "id": "strength79"
     },
-    "life_leech13",
     "armour_and_evasion4",
     {
       "additional_text": "Choose <b>{Strength}",
       "id": "strength22",
       "weapon_set": 1
     },
-    {
-      "id": "duelist76",
-      "weapon_set": 1
-    },
-    "life_leech11",
+    "bleed30",
+    "duelist76",
     {
       "additional_text": "Choose <b>{Strength}",
       "id": "attributes18"
@@ -447,7 +452,6 @@
       "id": "dexterity65_",
       "weapon_set": 2
     },
-    "armour_break37",
     {
       "id": "armour_break13",
       "weapon_set": 3
@@ -483,16 +487,15 @@
       "id": "AscendancyDuelist1Style3Choice2Notable2",
       "weapon_set": 2
     },
-    "sword18",
     {
       "id": "armour_break12",
       "weapon_set": 3
     },
-    "life_leech16",
     {
       "id": "two_handed14",
       "weapon_set": 1
     },
+    "bleed26",
     {
       "id": "two_handed5_",
       "weapon_set": 1
@@ -529,15 +532,23 @@
       "id": "strength42"
     },
     {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "dexterity79"
+    },
+    {
       "id": "two_handed8",
       "weapon_set": 1
     },
-    "armour_and_evasion13",
+    {
+      "additional_text": "Choose <b>{Strength}",
+      "id": "strength83"
+    },
     "sword8",
     {
       "id": "bleed6",
       "weapon_set": 1
     },
+    "bleed11__",
     "bleed21_",
     {
       "id": "buckler5",
@@ -556,12 +567,11 @@
       "additional_text": "Choose <b>{Strength}",
       "id": "dexterity69"
     },
-    {
-      "id": "duelist105",
-      "weapon_set": 1
-    },
+    "duelist105",
     "projectiles6__",
+    "jewel_slot1980",
     "projectiles18",
+    "bleed34",
     "sword7_",
     {
       "additional_text": "Choose <b>{Strength}",
@@ -593,6 +603,7 @@
       "id": "warcries37",
       "weapon_set": 3
     },
+    "bleed4",
     {
       "id": "warcries32",
       "weapon_set": 3
@@ -668,7 +679,13 @@
     },
     {
       "additional_text": "Level 16",
-      "id": "Metadata/Items/Gem/SkillGemWarBanner"
+      "id": "Metadata/Items/Gem/SkillGemWarBanner",
+      "support_skills": [
+        "Metadata/Items/Gem/SupportGemDaressosPassion",
+        "Metadata/Items/Gems/SupportGemPersistenceTwo",
+        "Metadata/Items/Gems/SupportGemGloriousCarnage",
+        "Metadata/Items/Gem/SupportGemRefractionTwo"
+      ]
     },
     {
       "additional_text": "Level 16",
@@ -694,7 +711,14 @@
     },
     {
       "additional_text": "Level 12",
-      "id": "Metadata/Items/Gems/SkillGemAscendancyBloodOfTheArena"
+      "id": "Metadata/Items/Gems/SkillGemAscendancyBloodOfTheArena",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemCannibalismTwo",
+        "Metadata/Items/Gems/SupportGemVitalityTwo",
+        "Metadata/Items/Gem/SupportGemHerDeclaration",
+        "Metadata/Items/Gems/SupportGemHerbalismTwo",
+        "Metadata/Items/Gems/SupportGemPhysicalMastery"
+      ]
     },
     {
       "additional_text": "Level 1",
