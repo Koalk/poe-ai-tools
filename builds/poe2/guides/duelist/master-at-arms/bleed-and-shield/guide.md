@@ -3,10 +3,15 @@
 > **Update log (newest first).** This is the only change history. The public page ([site/index.html](site/index.html))
 > is a one-page sheet of the *current* plan with a single "Updated <date>" line: when the build changes, rewrite the
 > affected parts of the page (no log there) and re-embed `pob-leveling.txt`. Keep guide, page and PoB code in step.
+> - **2026-12-22 (night, your call: Blood Rage in, Engage out of loadouts 01-05).** Two sources of Frenzy Charges: **Combat Frenzy** fed by **Pin on Herald of
+>   Blood** (now from loadout 01), and **Blood Rage** (Charge Profusion I, Second Wind I, Cooldown Recovery I). Bloodied Blade takes Rage II in 01-02 instead of
+>   Close Combat I, to refill Rage. Set 2 is Parry only. DPS and EHP unchanged `[PoB]`. Pivots 06-08 keep Engage (the Greentusk loop) and have no free
+>   gem slot for Blood Rage. **Corrected:** at 30 Rage it gives about 1.8 charges, not the 2.5 of the earlier brief, which assumed Battle Trance (44 Rage).
 > - **2026-12-22 (late, your call: Abundance replaces Bait and Switch; every output refreshed again).** Ascendancy points 5-6 =
 >   **Abundance** (leech overflow), 7-8 = **Vaal Artefacts** with the last trial, and that trial is the **Giant's Blood gate**. Why: overflow
 >   gives up to +50% life and should keep the leech bonuses on at full life (leech on vs off: +17.8% DPS, +6% EHP at Lv 66 `[PoB]`); Bait and Switch
 >   helps one hit at most every 4 s. Vaal cuts a Sable Edge under Giant's Blood from 201 / 141 to 126 / 88 Str / Dex. 07 and 08 switch one attribute node to Dexterity.
+>   Planner files fixed the same night: Blood of the Arena and Parry (granted skills) were missing with their supports, and each skill now says its weapon set.
 > - **2026-12-22 (FINAL version: study merged with the damage changes; tree, sets, loadouts, supports, PoB code, planner files,
 >   page and filter all rebuilt).** Section [Final build](#final-build-2026-12-22) replaces everything below it as the plan.
 >   PoB build `Bloodletter Duelist 2026-12-22 final` (8 loadouts), built from the live Lv 66 character on PoB 0.27.0.
@@ -236,7 +241,7 @@ Enfeeble (4,604 → 4,129 without it at Lv 66). Evidence for the defence part:
 | Set | Weapon | Pinned skills | Nodes | Mastery |
 |---|---|---|---|---|
 | 1: damage | 2H sword | Perforate, Bloodied Blade, Eviscerate, Rending Dash | 30: Overwhelm, Colossal Weapon, Singular Purpose, Bleeding Out, Slicing Stance, Bloodletting, Heavy Blade, Ripping Blade, Spirit of Daresso | Conviction |
-| 2: Parry debuff | 1H sword + buckler | Parry, Engage | 29: Full Counter, Combatant, Reverberating Parry, Reprisal, Exposed Wounds. Parried magnitude +117%, duration +73% | Determination |
+| 2: Parry debuff | 1H sword + buckler | Parry (pivots: Engage) | 29: Full Counter, Combatant, Reverberating Parry, Reprisal, Exposed Wounds. Parried magnitude +117%, duration +73% | Determination |
 | 3: Mark and Banner | the same 2H sword | Bloodhound's Mark | 30: Inspiring Leader, Reinforced Rallying, Symbol of Defiance, Bannerman, Everlasting Glory, Marked for Sickness, Marked for Death | Ruin |
 
 - **Set 2** is worth about +28% damage against a Parried enemy over the live Set 2 (magnitude 25% → 117% on a base of 50% more
@@ -278,33 +283,42 @@ Greatsword +15.9% DPS for 6; Cruel Methods +6.4% DPS for 3; Tempered Defences +7
 for 10. Tested and not taken: Afterimage, Escape Strategy, Smash, Champion of Theopolis, Unyielding, Giantslayer (6 points for +14.8%, rares and uniques only).
 
 ### Skills and supports
-Nine skill gems (the cap): Perforate, Bloodied Blade, Eviscerate, Rending Dash, Engage, Bloodhound's Mark, War Banner, Herald of Blood,
+Nine skill gems (the cap): Perforate, Bloodied Blade, Eviscerate, Rending Dash, Blood Rage, Bloodhound's Mark, War Banner, Herald of Blood,
 Combat Frenzy. Parry comes from the buckler, Blood of the Arena from the ascendancy. Fill supports from the left.
 
 | Skill | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | Perforate | Brutality II | Concentrated Area | Heavy Swing (Close Combat I until owned) | Open Wound | Close Combat I |
-| Bloodied Blade | Open Wound | Rapid Attacks I | Close Combat I | Rage III | Defensive Stance |
+| Bloodied Blade | Open Wound | Rapid Attacks I | Close Combat I (Rage II in 01-02) | Rage III | Defensive Stance |
 | Eviscerate | Brutality II | Concentrated Area | Heavy Swing | Close Combat I | free |
 | Rending Dash | Second Wind I | Cooldown Recovery I | Dismember I | Magnified Area I | Close Combat I |
 | Parry | Shattering Parry | Prolonged Duration I | Armour Demolisher I | Vanguard I | Steadfast I |
-| Engage | Charge Profusion I | Rapid Attacks I | Impaling Blade I | Stun I | Maim |
+| Blood Rage | Charge Profusion I | Second Wind I | Cooldown Recovery I | | |
+| Engage (pivots only) | Charge Profusion I | Rapid Attacks I | Impaling Blade I | Stun I | Maim |
 | Bloodhound's Mark | Eternal Mark | Compound Fracture | Mark of Siphoning II | Brutality I | |
 | War Banner | Prolonged Duration II | Glorious Carnage | Refraction II | Daresso's Passion (from 04) | |
-| Herald of Blood | Magnified Area I | Pin (from 03, when Bushwhack goes) | Brutality II | Maim | Stun I |
+| Herald of Blood | Pin | Brutality II | Stun I | Magnified Area I | Maim |
 | Combat Frenzy | Charge Profusion I | | | | |
 | Blood of the Arena | Physical Mastery | Cannibalism II (30 Spirit) | Vitality I (20 Spirit) | | |
 
-- **Engage to level 16 at character level 66:** 3 Frenzy Charges per Parry instead of 2. It is half Strength, half Dexterity, so it fits.
+- **Blood Rage:** spends all Rage, 5% chance of a Frenzy Charge per Rage `[poe2db]`. At 30 Rage: 1.5, times Charge Profusion I (+30%) = about 1.8
+  `[Estimate]`; at 20 Rage about 1.2. Second Wind I stores two uses but halves recovery: 8.6 s / (1.3 × 0.5) = about 13 s per use at gem 14 `[Patch-math]`. Life cost
+  20 × 1.5 × 1.3 × 1.2 = about 47 `[Patch-math]`. It is not pinned to a set, so it does not swap weapons. Same attributes as Engage.
+- **Rage cost:** 30 → 0 Rage is −23.5% DPS `[PoB]`. Refill: three "+1 Rage on Melee Hit" nodes, plus 5 from Rage II/III on Bloodied Blade; only one hit per 0.5 s
+  counts `[poe2db]`. So use it right after a big hit or when a pack dies.
+- **Combat Frenzy:** Herald of Blood only hits on kills, so with Bushwhack gone a boss without adds gives no Pins. There Blood Rage carries the charges alone.
+- **Option, not taken: Battle Trance** (52556, 16347, 52373, 37276; 4 points from loadout 02, 03 or 04): maximum Rage 30 → 44, +11.0% DPS at full Rage `[PoB]`, and Blood Rage
+  gives about 2.5 charges `[Estimate]`. Per point about the same as Greatsword.
 - **Dexterity:** only the Mark and Combat Frenzy are pure Dexterity gems; both stay at level 12 (82 Dex).
 - **Spirit:** live gear leaves 53 free, used by Cannibalism II and Vitality I. The target body has no Spirit, so both go in 03. When
   Spirit allows, add in this order: Cannibalism II, Vitality II, Her Declaration, Herbalism II.
-- Pivots drop Combat Frenzy and Rending Dash for Intimidate and Ferocious Roar (level 10: 43 Int).
+- Pivots drop Combat Frenzy, Blood Rage and Rending Dash for Engage, Intimidate and Ferocious Roar (level 10: 43 Int). That is nine gems again.
 
 ### Combos
-- **Packs:** Bloodied Blade → Perforate → Rending Dash the survivors. With 3 charges, Eviscerate.
+- **Packs:** Bloodied Blade → Perforate → Rending Dash the survivors. Blood Rage when the pack dies. With 3 charges, Eviscerate.
 - **Boss, once:** Bloodhound's Mark → War Banner (still in Set 3).
-- **Boss, loop:** Parry → Engage → Eviscerate → Parry → Bloodied Blade → Perforate → Rending Dash. Eviscerate before Bloodied Blade.
+- **Boss, loop:** Parry → Bloodied Blade → Perforate → Rending Dash, then Blood Rage → Perforate until Rage is back → Parry → Eviscerate (charges last 15 s).
+  While you hold charges, Eviscerate before Bloodied Blade.
 
 ### Ascendancy
 Manifold Master → Pit Fighter → **Abundance** (03) → **Vaal Artefacts** (04, last trial).
@@ -331,9 +345,9 @@ ring (60 life, cold and lightning), 4. body (Golden Mail, 90 life, three resista
 
 ### Test in game
 1. Does the banner keep Set 3's aura and resistance bonuses after the swap to Set 1? 2. Does the Mark keep Marked for Sickness?
-3. Does Parried keep Set 2's magnitude? 4. Engage 16: 3 charges per Parry? 5. Pin on Herald of Blood feeding Combat Frenzy without Bushwhack.
-6. If stuns still kill with the Stone Charm: Unwavering Stance (4 points: 27439, 22975, 16845, 14540). 7. Blood Rage + Charge Profusion, Second Wind,
-Cooldown Recovery instead of Engage. 8. Pivots: two Greentusks at once; Sable Edge tooltip shows 126 / 88 with Vaal. 9. Abundance: life above maximum, and leech
+3. Does Parried keep Set 2's magnitude? 4. Is Blood Rage enough on a boss alone? If not, Engage back in place of Combat Frenzy. 5. Pin on Herald of Blood feeding Combat Frenzy without Bushwhack.
+6. If stuns still kill with the Stone Charm: Unwavering Stance (4 points: 27439, 22975, 16845, 14540). 7. Does Second Wind store two
+Blood Rage uses? 8. Pivots: two Greentusks at once; Sable Edge tooltip shows 126 / 88 with Vaal. 9. Abundance: life above maximum, and leech
 buffs still on at full life.
 
 ## Bleed rework (2026-12-19)

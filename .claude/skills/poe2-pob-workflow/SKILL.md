@@ -105,6 +105,10 @@ weapon-set plan in the guide anyway and mark the PoB numbers as "shared-tree app
 (loadout + starting level = previous loadout's level + 1, first = 1), since titles like "Act 1 to Lv 12" are ambiguous.
 A branching build (pivot vs stay) gets one file per route. Copy the `.build` files into the guide's `game/` folder.
 Limit: per-set nodes export with their set, but nodes taken in every set export as shared; list them in the guide.
+`build_export_game` also leaves out skills granted by gear or the ascendancy (Parry, Blood of the Arena). The local hook
+`__stage <spec.json> gameexport` includes them when they hold supports and adds the weapon set to each skill's hover text; use it.
+The game follows one file per character (`active_builds` in `poe2_production_Config.ini`, written when the game closes): after
+renaming or adding a file, tell the user to select it again, or the game keeps showing the old one.
 
 ## 2. Verification loop per stage
 

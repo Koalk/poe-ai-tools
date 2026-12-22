@@ -1,6 +1,6 @@
 {
   "ascendancy": "Duelist1",
-  "description": "Final 2026-12-22. Set 1 damage, Set 2 Parry + Engage, Set 3 Mark and Banner. Weapon set passives are per set. Optional pivot: needs the uniques.",
+  "description": "Final 2026-12-22. Set 1 damage, Set 2 Parry, Set 3 Mark and Banner. Frenzy Charges: Combat Frenzy and Blood Rage. At Defensive Styles pick Abundance. Weapon set passives are per set. Optional pivot: needs the uniques.",
   "inventory_slots": [
     {
       "additional_text": "<rgb(255, 255, 119)>{<b>{Honour Beak\nClaymore}}\n<rgb(184, 218, 241)>{36% increased Physical Damage}\n<rgb(184, 218, 241)>{Bonded: 40% increased effect of Fully Broken Armour}\n<rgb(240, 80, 80)>{Culling Strike against Unique Enemies (Not supported in PoB yet)}\n<rgb(136, 136, 255)>{47% increased Physical Damage}\n<rgb(136, 136, 255)>{+31 to Accuracy Rating}\n<rgb(136, 136, 255)>{Leeches 7.36% of Physical Damage as Life}\n<rgb(136, 136, 255)>{Leeches 6.2% of Physical Damage as Mana}\n<rgb(136, 136, 255)>{31% increased Critical Hit Chance}\n<rgb(184, 218, 241)>{Adds 28 to 43 Physical Damage}",
@@ -1091,6 +1091,7 @@
   ],
   "skills": [
     {
+      "additional_text": "Set 1",
       "id": "Metadata/Items/Gems/SkillGemPerforate",
       "support_skills": [
         "Metadata/Items/Gems/SupportGemBrutalityTwo",
@@ -1120,11 +1121,25 @@
       ]
     },
     {
+      "additional_text": "Set 1",
       "id": "Metadata/Items/Gems/SkillGemBloodiedBlade",
       "support_skills": [
         "Metadata/Items/Gems/SupportGemOpenWound",
         "Metadata/Items/Gems/SupportGemMartialTempo",
-        "Metadata/Items/Gems/SupportGemCloseCombat",
+        {
+          "id": "Metadata/Items/Gems/SupportGemRageTwo",
+          "level_interval": [
+            52,
+            66
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemCloseCombat",
+          "level_interval": [
+            67,
+            100
+          ]
+        },
         {
           "id": "Metadata/Items/Gems/SupportGemRageThree",
           "level_interval": [
@@ -1142,6 +1157,7 @@
       ]
     },
     {
+      "additional_text": "Set 1",
       "id": "Metadata/Items/Gems/SkillGemEviscerate",
       "support_skills": [
         "Metadata/Items/Gems/SupportGemBrutalityTwo",
@@ -1157,6 +1173,7 @@
       ]
     },
     {
+      "additional_text": "Set 1",
       "id": "Metadata/Items/Gems/SkillGemRendingDash",
       "level_interval": [
         52,
@@ -1201,34 +1218,37 @@
       ]
     },
     {
-      "id": "Metadata/Items/Gems/SkillGemEngage",
+      "id": "Metadata/Items/Gems/SkillGemBloodRage",
+      "level_interval": [
+        52,
+        87
+      ],
       "support_skills": [
-        "Metadata/Items/Gems/SupportGemProfusion",
-        "Metadata/Items/Gems/SupportGemMartialTempo",
         {
-          "id": "Metadata/Items/Gems/SupportGemImpalingBlade",
+          "id": "Metadata/Items/Gems/SupportGemProfusion",
           "level_interval": [
-            67,
-            100
+            52,
+            87
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemOverpower",
+          "id": "Metadata/Items/Gems/SupportGemSecondWind",
           "level_interval": [
-            67,
-            100
+            52,
+            87
           ]
         },
         {
-          "id": "Metadata/Items/Gems/SupportGemMaim",
+          "id": "Metadata/Items/Gems/SupportGemIngenuity",
           "level_interval": [
-            80,
-            100
+            52,
+            87
           ]
         }
       ]
     },
     {
+      "additional_text": "Set 3",
       "id": "Metadata/Items/Gem/SkillGemBloodhoundsMark",
       "support_skills": [
         "Metadata/Items/Gems/SupportGemEternalMark",
@@ -1244,6 +1264,7 @@
       ]
     },
     {
+      "additional_text": "all sets, place it from Set 3",
       "id": "Metadata/Items/Gem/SkillGemWarBanner",
       "support_skills": [
         {
@@ -1286,10 +1307,17 @@
     {
       "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",
       "support_skills": [
+        "Metadata/Items/Gems/SupportGemPin",
         "Metadata/Items/Gems/SupportGemBrutalityTwo",
-        "Metadata/Items/Gems/SupportGemMagnifiedEffect",
         {
-          "id": "Metadata/Items/Gems/SupportGemPin",
+          "id": "Metadata/Items/Gems/SupportGemOverpower",
+          "level_interval": [
+            67,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
           "level_interval": [
             67,
             100
@@ -1297,13 +1325,6 @@
         },
         {
           "id": "Metadata/Items/Gems/SupportGemMaim",
-          "level_interval": [
-            67,
-            100
-          ]
-        },
-        {
-          "id": "Metadata/Items/Gems/SupportGemOverpower",
           "level_interval": [
             80,
             100
@@ -1329,7 +1350,125 @@
       ]
     },
     {
-      "additional_text": "Level 19",
+      "additional_text": "Ascendancy",
+      "id": "Metadata/Items/Gems/SkillGemAscendancyBloodOfTheArena",
+      "support_skills": [
+        "Metadata/Items/Gems/SupportGemPhysicalMastery",
+        {
+          "id": "Metadata/Items/Gems/SupportGemCannibalismTwo",
+          "level_interval": [
+            52,
+            66
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemVitality",
+          "level_interval": [
+            52,
+            66
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemCannibalismTwo",
+          "level_interval": [
+            88,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "additional_text": "Set 2, from the buckler",
+      "id": "Metadata/Items/Gem/SkillGemParry",
+      "level_interval": [
+        52,
+        87
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemShatteringParry",
+          "level_interval": [
+            52,
+            87
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemPersistence",
+          "level_interval": [
+            52,
+            87
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDemolisher",
+          "level_interval": [
+            52,
+            87
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemVanguard",
+          "level_interval": [
+            67,
+            87
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemSteadfast",
+          "level_interval": [
+            80,
+            87
+          ]
+        }
+      ]
+    },
+    {
+      "additional_text": "Set 2, 2x Greentusk. Level 19",
+      "id": "Metadata/Items/Gems/SkillGemEngage",
+      "level_interval": [
+        88,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemProfusion",
+          "level_interval": [
+            88,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+          "level_interval": [
+            88,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemImpalingBlade",
+          "level_interval": [
+            88,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemOverpower",
+          "level_interval": [
+            88,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMaim",
+          "level_interval": [
+            88,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "additional_text": "Set 3. Level 19",
       "id": "Metadata/Items/Gems/SkillGemIntimidate",
       "level_interval": [
         88,

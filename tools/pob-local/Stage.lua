@@ -966,11 +966,37 @@ return function(ctx, path, mode)
 	if mode == "gameexport" then
 		-- S.exports = [{name, stages=[{loadout, level}], description}]: planner data as JSON to S.out, without the
 		-- game's BuildPlanner folder (the build_export_game tool always writes there).
-		local out = {}
-		for _, a in ipairs(S.exports) do
-			local r = api.build_export_game(a)
-			for _, f in ipairs(r.files) do out[#out + 1] = f end
+		-- Two additions to the tool: skills granted by gear or the ascendancy (Parry, Blood of the Arena) are included when
+		-- they hold supports, and each skill's hover text starts with the "(...)" part of its group label ("Set 1").
+		local out, hidden, where = {}, {}, {}
+		for _, setId in ipairs(build.skillsTab.skillSetOrderList) do
+			for _, group in ipairs(build.skillsTab.skillSets[setId].socketGroupList) do
+				local active, supports
+				for _, gem in ipairs(group.gemList or {}) do
+					local data = gem.gemData
+					if data and data.grantedEffect and data.grantedEffect.support then supports = true
+					elseif data and not active then active = data.gameId end
+				end
+				if group.source and supports then hidden[#hidden + 1] = { group, group.source }; group.source = nil end
+				local text = (group.label or ""):match("%((.-)%)%s*$")
+				if active and text and not where[active] then where[active] = text end
+			end
 		end
+		local ok, err = pcall(function()
+			for _, a in ipairs(S.exports) do
+				local r = api.build_export_game(a)
+				for _, f in ipairs(r.files) do
+					for i, sk in ipairs(f.build.skills or {}) do
+						if type(sk) == "string" then sk = { id = sk }; f.build.skills[i] = sk end
+						local text = where[sk.id]
+						if text then sk.additional_text = text .. (sk.additional_text and (". " .. sk.additional_text) or "") end
+					end
+					out[#out + 1] = f
+				end
+			end
+		end)
+		for _, e in ipairs(hidden) do e[1].source = e[2] end
+		if not ok then error(err, 0) end
 		local fh = assert(io.open(S.out, "w")); fh:write(dkjson.encode(out)); fh:close()
 		return { values = { files = #out } }
 	end
